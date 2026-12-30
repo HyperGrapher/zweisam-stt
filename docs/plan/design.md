@@ -32,6 +32,7 @@ Put these into `src/styles.css` in place of the starter's colours. Names follow 
 
 `--primary`, `--ring` and `--primary-tint` take the person's own colour, `--partner-tint` the other's pale one. Set them with `data-person="burak"` or `"susi"` on `<html>`. Before sign-in, a Turkish browser gets turquoise and any other browser gets tulip red. Dark follows the phone's setting.
 
+- **Logo:** `src/components/logo.tsx`. The mockups still show an older drawing.
 - **Font:** Figtree, from the package `@fontsource-variable/figtree`, including `latin-ext` for Turkish letters. Remove the Google Fonts import.
 - **Sizes:** body 16, message 16.5, translation in the preview 19, page title 18, sign-in title 28. Nothing under 13. Text fields at least 16, or iPhones zoom in.
 - **Corners:** buttons 14, fields and cards 16, bubbles 18 with one 5 px corner towards the speaker, dock and sheets 22.
