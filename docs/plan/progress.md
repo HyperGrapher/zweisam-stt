@@ -4,7 +4,7 @@ Update this in every milestone PR: the date, the PR, anything done differently f
 
 | Milestone | State | PR | Notes |
 |---|---|---|---|
-| M0 Foundation | done, 30 December 2026 | [#2](https://github.com/HyperGrapher/zweisam-stt/pull/2) | Clean starter, checks, CI, colours, font, logo and icons |
+| M0 Foundation | built 30 December 2026, CI has not run yet | [#2](https://github.com/HyperGrapher/zweisam-stt/pull/2) | Clean starter, checks, CI, colours, font, logo and icons |
 | M1 Sign-in | not started | | |
 | M2 Write, translate, copy | not started | | |
 | M3 Conversation | not started | | |
@@ -26,4 +26,4 @@ Update this in every milestone PR: the date, the PR, anything done differently f
 
 ## Open for Burak
 
-None yet.
+- **M0:** GitHub doesn't start the checks because of a payment or spending limit on the account. Fix it under Billing & plans, then re-run the checks on the pull request.
