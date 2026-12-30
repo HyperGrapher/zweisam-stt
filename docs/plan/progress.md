@@ -5,7 +5,7 @@ Update this in every milestone PR: the date, the PR, anything done differently f
 | Milestone | State | PR | Notes |
 |---|---|---|---|
 | M0 Foundation | done, 30 December 2026 | [#2](https://github.com/HyperGrapher/zweisam-stt/pull/2) | Clean starter, checks, CI, colours, font, logo and icons |
-| M1 Sign-in | built 30 December 2026, not live yet | PR_LINK | Sign-in, session, Convex token, limits, motion |
+| M1 Sign-in | built 30 December 2026, not live yet | [#3](https://github.com/HyperGrapher/zweisam-stt/pull/3) | Sign-in, session, Convex token, limits, motion |
 | M2 Write, translate, copy | not started | | |
 | M3 Conversation | not started | | |
 | M4 Voice | not started | | |
