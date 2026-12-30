@@ -9,7 +9,16 @@
  */
 
 import type * as lib_person from "../lib/person.js";
+import type * as settings from "../settings.js";
 import type * as signIn from "../signIn.js";
+import type * as translate from "../translate.js";
+import type * as translators_deepl from "../translators/deepl.js";
+import type * as translators_gemma from "../translators/gemma.js";
+import type * as translators_index from "../translators/index.js";
+import type * as translators_request from "../translators/request.js";
+import type * as translators_split from "../translators/split.js";
+import type * as translators_types from "../translators/types.js";
+import type * as usage from "../usage.js";
 
 import type {
   ApiFromModules,
@@ -19,7 +28,16 @@ import type {
 
 declare const fullApi: ApiFromModules<{
   "lib/person": typeof lib_person;
+  settings: typeof settings;
   signIn: typeof signIn;
+  translate: typeof translate;
+  "translators/deepl": typeof translators_deepl;
+  "translators/gemma": typeof translators_gemma;
+  "translators/index": typeof translators_index;
+  "translators/request": typeof translators_request;
+  "translators/split": typeof translators_split;
+  "translators/types": typeof translators_types;
+  usage: typeof usage;
 }>;
 
 /**

@@ -2,7 +2,7 @@
 
 import { getFunctionName } from "convex/server";
 import { convexTest } from "convex-test";
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import { api } from "./_generated/api";
 import { langOf, partnerOf, requirePerson } from "./lib/person";
 import schema from "./schema";
@@ -13,16 +13,45 @@ const files = import.meta.glob<Record<string, unknown>>(
 	{ eager: true },
 );
 
-const keys = { deviceKey: "a", emailKey: "b" };
+const people = ["burak", "susi"];
 
 /**
  * Every function a browser can reach, with valid arguments and who may call it.
  * The first test fails when a new one is missing here.
  */
 const publicFunctions = [
-	{ fn: api.signIn.begin, args: keys, allowed: ["server"] },
-	{ fn: api.signIn.succeeded, args: { attempt: [] }, allowed: ["server"] },
-];
+	{
+		kind: "mutation",
+		fn: api.signIn.begin,
+		args: { deviceKey: "a", emailKey: "b" },
+		allowed: ["server"],
+	},
+	{
+		kind: "mutation",
+		fn: api.signIn.succeeded,
+		args: { attempt: [] },
+		allowed: ["server"],
+	},
+	{ kind: "query", fn: api.settings.get, args: {}, allowed: people },
+	{
+		kind: "mutation",
+		fn: api.settings.setEngine,
+		args: { engine: "deepl" },
+		allowed: people,
+	},
+	{
+		kind: "query",
+		fn: api.translate.progress,
+		args: { jobId: "job" },
+		allowed: people,
+	},
+	{
+		kind: "action",
+		fn: api.translate.run,
+		args: { text: "a", engine: "gemma", jobId: "job", direction: "send" },
+		allowed: people,
+	},
+] as const;
 
 test("every public function is in the list above", () => {
 	const found = Object.entries(files).flatMap(([path, exports]) =>
@@ -36,16 +65,20 @@ test("every public function is in the list above", () => {
 });
 
 test.each(publicFunctions)("only $allowed may call function %#", async ({
+	kind,
 	fn,
 	args,
 	allowed,
 }) => {
+	vi.spyOn(console, "error").mockImplementation(() => {}); // no keys in tests
 	const t = convexTest(schema, modules);
-	await expect(t.mutation(fn, args as never)).rejects.toThrow(/^Not /);
-	for (const subject of ["burak", "susi", "server", "stranger", ""]) {
-		const call = t.withIdentity({ subject }).mutation(fn, args as never);
-		if (allowed.includes(subject)) await call;
-		else await expect(call).rejects.toThrow(/^Not /);
+	const call = (who: Pick<typeof t, "query" | "mutation" | "action">) =>
+		(who[kind] as (fn: unknown, args: unknown) => Promise<unknown>)(fn, args);
+	await expect(call(t)).rejects.toThrow(/^Not /);
+	for (const subject of [...people, "server", "stranger", ""]) {
+		const answer = call(t.withIdentity({ subject }));
+		if ((allowed as readonly string[]).includes(subject)) await answer;
+		else await expect(answer).rejects.toThrow(/^Not /);
 	}
 });
 

@@ -6,7 +6,7 @@ Update this in every milestone PR: the date, the PR, anything done differently f
 |---|---|---|---|
 | M0 Foundation | done, 30 December 2026 | [#2](https://github.com/HyperGrapher/zweisam-stt/pull/2) | Clean starter, checks, CI, colours, font, logo and icons |
 | M1 Sign-in | done and live, 30 December 2026 | [#3](https://github.com/HyperGrapher/zweisam-stt/pull/3) | Sign-in, session, Convex token, limits, motion |
-| M2 Write, translate, copy | not started | | |
+| M2 Write, translate, copy | built, real keys not tried yet, 30 December 2026 | [#5](https://github.com/HyperGrapher/zweisam-stt/pull/5) | Dock, editor, both translators, compare, check back, copy |
 | M3 Conversation | not started | | |
 | M4 Voice | not started | | |
 | M5 Names and settings | not started | | |
@@ -41,6 +41,25 @@ Update this in every milestone PR: the date, the PR, anything done differently f
 - The password field has an eye that shows and hides the password.
 - In Vercel the framework is set to Nitro, not TanStack Start.
 
+**M2**
+
+- Gemma gets `max_completion_tokens`. Cloudflare has deprecated `max_tokens`.
+- If a part of a long text has no full stop at all, as spoken text sometimes does, it is cut at a comma or a space. Otherwise it would never fit.
+- When a long text is said differently, each part only gets its own share of the old wording.
+- The button in the header still signs out, and the desktop menu has only the chat and sign-out. Names and settings join in M5.
+- When an engine is used up, "compare" is hidden, and so is "say it differently" if that engine is Gemma. The mockup still shows them, but they couldn't work.
+- The logo's bubbles take turns while translating, instead of the mockup's ring.
+- "Cancel" clears the text and offers to undo it. Unfinished text stays on the phone and is there again after a reload.
+- Not in the mockups, so worded by us: "En fazla 8.000 karakter çevirebilirim." / "Ich kann höchstens 8.000 Zeichen übersetzen.", "Yazı silindi" / "Text gelöscht" and "Metin seçili, şimdi elle kopyala" / "Text ist markiert, jetzt von Hand kopieren".
+
+Times with real keys (from `pnpm translate:try` and `pnpm translate:try --long`):
+
+| | Gemma | DeepL |
+|---|---|---|
+| short sentence, median | not measured | not measured |
+| 5,000 characters | not measured | not measured |
+
 ## Open for Burak
 
-Nothing.
+- M2: put the three translator keys into Convex, run `pnpm translate:try` and `pnpm translate:try --long`, and fill in the times above.
+- M2: let Susi judge the German, and check the editor with the keyboard open on both phones.
