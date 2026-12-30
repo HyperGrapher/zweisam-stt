@@ -43,6 +43,7 @@ export const Bubble = memo(function Bubble({
 	last,
 	waiting,
 	picked,
+	fresh,
 	focusable,
 	onPick,
 	onToggle,
@@ -54,6 +55,8 @@ export const Bubble = memo(function Bubble({
 	last: boolean;
 	waiting: boolean;
 	picked: boolean;
+	/** It came in and was unread. */
+	fresh: boolean;
 	focusable: boolean;
 	onPick: Pick;
 	onToggle: Toggle;
@@ -77,6 +80,7 @@ export const Bubble = memo(function Bubble({
 			data-unread={
 				"at" in message || mine || message.readAt ? undefined : message._id
 			}
+			data-fresh={fresh || undefined}
 			tabIndex={focusable ? 0 : -1}
 			aria-haspopup="menu"
 			onKeyDown={(event) => {
@@ -90,7 +94,7 @@ export const Bubble = memo(function Bubble({
 				"relative max-w-[86%] rounded-xl px-3.5 pt-2.5 pb-2 [overflow-wrap:anywhere] transition-[background-color,color,outline-color] duration-200 [-webkit-touch-callout:none] lg:max-w-[70%] pointer-coarse:select-none",
 				mine
 					? "mr-10 self-end rounded-br-[5px]"
-					: "ml-10 self-start rounded-bl-[5px] bg-partner-tint",
+					: "ringable ml-10 self-start rounded-bl-[5px] bg-partner-tint",
 				mine &&
 					(waiting
 						? "border border-dashed border-primary bg-card"

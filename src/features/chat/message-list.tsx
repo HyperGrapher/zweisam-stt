@@ -17,9 +17,11 @@ import { showUnread } from "#/features/phone/push";
 import { api } from "../../../convex/_generated/api";
 import type { Person } from "../../../convex/lib/person";
 import { authorOf, Bubble, type Message, type Pick, timeOf } from "./bubble";
+import { useClick } from "./click";
 import { dayLabel, dayOf } from "./days";
 import { MessageMenu } from "./message-menu";
 import type { Unsent } from "./outbox";
+import { useFresh } from "./use-fresh";
 import { usePlace } from "./use-place";
 import { useRead } from "./use-read";
 
@@ -57,6 +59,7 @@ export function MessageList({
 	}, [results, unsent]);
 
 	useUnreadTitle(isAuthenticated);
+	useClick(results, status === "LoadingFirstPage", me);
 
 	if (messages.length > 0) {
 		return (
@@ -115,6 +118,7 @@ function Messages({
 		below,
 	} = usePlace(ref, keys, unread[0]);
 	useRead(ref, active ? unread : NOTHING);
+	const fresh = useFresh(ref, unread, active);
 
 	const older = useRef(loadOlder);
 	older.current = loadOlder;
@@ -178,6 +182,7 @@ function Messages({
 									last={last}
 									waiting={waiting && "at" in message}
 									picked={isPicked}
+									fresh={fresh.has(message.clientId)}
 									focusable={index === messages.length - 1}
 									onPick={pick}
 									onToggle={toggle}

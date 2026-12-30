@@ -127,7 +127,15 @@ One example for each kind of name:
 - Without the three `VAPID_` values everything else works, and the app offers no notifications.
 - Not in the mockups, so worded by us: the steps for the other phone in each language, "Installieren", and "Bildirimler açılamadı" / "Benachrichtigungen gehen gerade nicht".
 
+**After M6**
+
+- Asked for by Burak on 30 December 2026, the same as in the Android app:
+  - A short click when a message from the other one arrives while the app is on screen. Browsers allow it only after the page was touched once. On an iPhone, the silent switch mutes it.
+  - Unread messages from the other one have a ring. 5 seconds after they are on screen the rings fade, one after the other, the oldest first.
+
 ## Open for Burak
+
+- Try the click and the rings on both phones. The click was not heard on a real phone yet.
 
 - M6: run `pnpm push:setup`, put the three values into Convex, install the app on both phones and send a message each way while the other phone is locked.
 - M6, last pass on both phones: keyboard, also in the full-height editor, the edges of the screen, dark mode and a slow network.
