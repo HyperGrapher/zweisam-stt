@@ -122,3 +122,198 @@
 		line-height: 1.45;
 	}
 }
+
+/*
+ * Motion. Only transform and opacity, so the old phone keeps up.
+ * Everything here is switched off by "reduce motion" at the end of the file.
+ */
+:root {
+	--spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+	--ease-soft: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@layer components {
+	.logo path {
+		transform-box: fill-box;
+		transform-origin: 50% 90%;
+	}
+
+	.logo[data-motion="meet"] path {
+		animation: meet 700ms var(--spring) backwards;
+		--from: -9px;
+	}
+
+	.logo[data-motion="meet"] path:last-child {
+		--from: 9px;
+		animation-delay: 90ms;
+	}
+
+	.logo[data-motion="talk"] path {
+		animation: talk 1100ms ease-in-out infinite;
+	}
+
+	.logo[data-motion="talk"] path:last-child {
+		animation-delay: 550ms;
+	}
+
+	.rise-children > * {
+		animation: rise 520ms var(--ease-soft) backwards;
+		animation-delay: calc(60ms * var(--step, 0));
+	}
+
+	.rise-children > :nth-child(2) {
+		--step: 1;
+	}
+
+	.rise-children > :nth-child(3) {
+		--step: 2;
+	}
+
+	.rise-children > :nth-child(4) {
+		--step: 3;
+	}
+
+	.rise-children > :nth-child(5) {
+		--step: 4;
+	}
+
+	.fade-down {
+		animation: fade-down 360ms var(--ease-soft) backwards;
+	}
+
+	/* Opens and closes a note without a jump. */
+	.fold {
+		display: grid;
+		grid-template-rows: 0fr;
+		opacity: 0;
+		visibility: hidden;
+		transition:
+			grid-template-rows 280ms var(--ease-soft),
+			opacity 200ms ease-out,
+			visibility 280ms;
+	}
+
+	.fold > * {
+		min-height: 0;
+		overflow: hidden;
+	}
+
+	.fold[data-open="true"] {
+		grid-template-rows: 1fr;
+		opacity: 1;
+		visibility: visible;
+	}
+
+	.spinner {
+		animation: turn 1s linear infinite;
+	}
+
+	/* Both our colours, very soft, behind the sign-in card. */
+	.glow {
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+	}
+
+	.glow::before,
+	.glow::after {
+		content: "";
+		position: absolute;
+		z-index: -1;
+		width: max(90vmin, 420px);
+		aspect-ratio: 1;
+		border-radius: 50%;
+		opacity: 0.75;
+		animation: drift 16s ease-in-out infinite alternate;
+	}
+
+	.glow::before {
+		top: -22%;
+		left: -30vmin;
+		background: radial-gradient(
+			closest-side,
+			var(--turquoise-tint),
+			transparent
+		);
+	}
+
+	.glow::after {
+		right: -30vmin;
+		bottom: -22%;
+		background: radial-gradient(closest-side, var(--tulip-tint), transparent);
+		animation-direction: alternate-reverse;
+	}
+}
+
+@keyframes meet {
+	from {
+		opacity: 0;
+		transform: translateX(var(--from)) scale(0.7);
+	}
+}
+
+@keyframes talk {
+	0%,
+	60%,
+	100% {
+		transform: none;
+	}
+	30% {
+		transform: translateY(-2.5px) scale(1.05);
+	}
+}
+
+@keyframes rise {
+	from {
+		opacity: 0;
+		transform: translateY(12px);
+	}
+}
+
+@keyframes fade-down {
+	from {
+		opacity: 0;
+		transform: translateY(-10px);
+	}
+}
+
+@keyframes turn {
+	to {
+		transform: rotate(1turn);
+	}
+}
+
+@keyframes drift {
+	to {
+		transform: translate(7vmin, 5vmin) scale(1.12);
+	}
+}
+
+/* Between pages: a short fade, while the logo travels to its new place. */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation-duration: 220ms;
+}
+
+/* biome-ignore lint/correctness/noUnknownTypeSelector: the name from the Logo */
+::view-transition-group(logo) {
+	animation-duration: 420ms;
+	animation-timing-function: var(--ease-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	::before,
+	::after,
+	::view-transition-group(*),
+	::view-transition-old(*),
+	::view-transition-new(*) {
+		animation: none !important;
+		transition: none !important;
+	}
+
+	/* Still has to show that something is happening. */
+	.spinner {
+		animation: turn 4s linear infinite !important;
+	}
+}

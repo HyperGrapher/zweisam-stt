@@ -8,13 +8,19 @@
  * @module
  */
 
+import type * as lib_person from "../lib/person.js";
+import type * as signIn from "../signIn.js";
+
 import type {
   ApiFromModules,
   FilterApi,
   FunctionReference,
 } from "convex/server";
 
-declare const fullApi: ApiFromModules<{}>;
+declare const fullApi: ApiFromModules<{
+  "lib/person": typeof lib_person;
+  signIn: typeof signIn;
+}>;
 
 /**
  * A utility for referencing Convex functions in your app's public API.

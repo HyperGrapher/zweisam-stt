@@ -5,8 +5,7 @@ import { z } from "zod";
 export const env = createEnv({
 	clientPrefix: "VITE_",
 	client: {
-		// Optional until M1, so the app and CI run without a Convex deployment.
-		VITE_CONVEX_URL: z.url().optional(),
+		VITE_CONVEX_URL: z.url(),
 	},
 	runtimeEnv: import.meta.env,
 	emptyStringAsUndefined: true,

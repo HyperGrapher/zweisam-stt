@@ -1,7 +1,2 @@
-import type { ClassValue } from "clsx";
-import { clsx } from "clsx";
-import { twMerge } from "tailwind-merge";
-
-export function cn(...inputs: ClassValue[]) {
-	return twMerge(clsx(inputs));
-}
+/** Joins class names, the last Tailwind class wins. The package is by shadcn. */
+export { cn } from "cn";
