@@ -8,12 +8,13 @@ Built with TanStack Start, Convex, Tailwind and shadcn/ui.
 
 Needs Node 22 or newer and pnpm.
 
-```bash
-pnpm install
-pnpm dev
-```
+1. Install: `pnpm install`
+2. Make test accounts and keys: `node scripts/auth-setup.mjs`
+3. Set the script's `AUTH_JWKS` line in the Convex **development** deployment, and put its other lines into `.env.local`.
+4. Start Convex with `pnpm exec convex dev`. It also writes its address into `.env.local`.
+5. In a second terminal, start the app with `pnpm dev` and open http://localhost:3000.
 
-Then open http://localhost:3000. No keys are needed yet. Later milestones use the variables in [environment.md](docs/plan/environment.md).
+What each variable is for: [environment.md](docs/plan/environment.md).
 
 ## Check it
 

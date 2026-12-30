@@ -5,7 +5,7 @@ import {
 	Scripts,
 } from "@tanstack/react-router";
 import { lazy, type ReactNode } from "react";
-import { AppConvexProvider } from "#/components/convex-provider";
+import { loadViewer, useViewer } from "#/features/auth/viewer";
 import { copy } from "#/lib/copy";
 import appCss from "../styles.css?url";
 
@@ -14,6 +14,7 @@ const Devtools = import.meta.env.DEV
 	: null;
 
 export const Route = createRootRoute({
+	beforeLoad: async () => ({ viewer: await loadViewer() }),
 	head: () => ({
 		meta: [
 			{ charSet: "utf-8" },
@@ -32,15 +33,15 @@ export const Route = createRootRoute({
 	shellComponent: RootDocument,
 });
 
-// M1 sets `lang` and `data-person` from the browser and the signed-in person.
 function RootDocument({ children }: { children: ReactNode }) {
+	const { lang, look } = useViewer();
 	return (
-		<html lang="de">
+		<html lang={lang} data-person={look}>
 			<head>
 				<HeadContent />
 			</head>
 			<body>
-				<AppConvexProvider>{children}</AppConvexProvider>
+				{children}
 				{Devtools && (
 					<ClientOnly>
 						<Devtools />

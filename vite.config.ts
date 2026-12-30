@@ -21,7 +21,12 @@ export default defineConfig({
 			routeRules: { "/**": { headers: crossOriginIsolation } },
 		}),
 		tailwindcss(),
-		tanstackStart(),
+		tanstackStart({
+			// The build fails if anything from here would reach the browser.
+			importProtection: {
+				client: { files: ["**/*.server.*", "**/src/server/**"] },
+			},
+		}),
 		viteReact(),
 	],
 });

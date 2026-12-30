@@ -1,15 +1,29 @@
+import { cn } from "#/lib/utils";
+
 /**
  * Two speech bubbles, drawn exactly as in the mockups. `public/icon.svg` has the
  * same shapes in a wider frame, because this one trims their outer edges.
+ *
+ * - `meet`: the bubbles come in from both sides, once
+ * - `talk`: they take turns, while something is loading
  */
-export function Logo({ size = 34 }: { size?: number }) {
+export function Logo({
+	size = 34,
+	motion,
+	className,
+}: {
+	size?: number;
+	motion?: "meet" | "talk";
+	className?: string;
+}) {
 	return (
 		<svg
 			width={size}
 			height={size}
 			viewBox="0 0 40 40"
 			aria-hidden="true"
-			className="block flex-none"
+			data-motion={motion}
+			className={cn("logo block flex-none", className)}
 		>
 			<path
 				d="M15 5a12 12 0 1 0-6 22.4L8 34l7-5a12 12 0 0 0 0-24z"

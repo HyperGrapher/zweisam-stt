@@ -4,8 +4,8 @@ Update this in every milestone PR: the date, the PR, anything done differently f
 
 | Milestone | State | PR | Notes |
 |---|---|---|---|
-| M0 Foundation | built 30 December 2026, CI has not run yet | [#2](https://github.com/HyperGrapher/zweisam-stt/pull/2) | Clean starter, checks, CI, colours, font, logo and icons |
-| M1 Sign-in | not started | | |
+| M0 Foundation | done, 30 December 2026 | [#2](https://github.com/HyperGrapher/zweisam-stt/pull/2) | Clean starter, checks, CI, colours, font, logo and icons |
+| M1 Sign-in | built 30 December 2026, not live yet | PR_LINK | Sign-in, session, Convex token, limits, motion |
 | M2 Write, translate, copy | not started | | |
 | M3 Conversation | not started | | |
 | M4 Voice | not started | | |
@@ -24,6 +24,18 @@ Update this in every milestone PR: the date, the PR, anything done differently f
 - `convex/schema.ts` is empty. Each milestone adds its own tables.
 - `@tailwindcss/typography` is gone too, only the starter's styles used it.
 
+**M1**
+
+- **Motion and polish**, asked for by Burak on 30 December 2026: layout, wording and colours still follow the mockups. On top there are a soft glow in both colours behind the sign-in, fields that rise in, a logo whose bubbles meet and take turns while loading, a shake for a wrong password, and a logo that travels into the header. Only CSS, only `transform` and `opacity` for anything that keeps running, and all of it off with "reduce motion". Later screens should reuse the classes in `src/styles.css`.
+- A sign-in try counts as a failure when it starts and is taken back when the password is right (`signIn.begin` and `signIn.succeeded`). Asking first and recording later would let many tries at the same moment slip past the limit.
+- The keys for the limits are an HMAC with `SESSION_SECRET`, not a plain SHA-256, so nobody can test guessed emails against them.
+- `_app` uses `ssr: "data-only"` instead of `false`. The page is still drawn only on the phone, but the server already sends strangers to `/sign-in`, without a flash of an empty page.
+- The Convex client is only in the signed-in part, so the sign-in page neither loads it nor opens a connection.
+- Without signal, the app keeps asking for a Convex token. Only a clear "not signed in" leads back to the sign-in page.
+- If Convex can't be reached, nobody can sign in, and the form says "Bir şeyler ters gitti." The mockups have no state for this.
+- shadcn's components now come with its own package `cn`, which replaces `clsx` and `tailwind-merge`.
+- `convex/_generated/api.d.ts` was extended by hand, in the generator's format. The next `convex dev` writes it again.
+
 ## Open for Burak
 
-- **M0:** GitHub doesn't start the checks because of a payment or spending limit on the account. Fix it under Billing & plans, then re-run the checks on the pull request.
+- **M1:** the steps under "For Burak" in [m1-sign-in.md](m1-sign-in.md), before merging. Then check that both phones sign in on the live site.
