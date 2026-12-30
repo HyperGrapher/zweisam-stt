@@ -34,7 +34,7 @@ The translation keys go to Convex because Convex makes those calls. Vercel never
 | `AUTH_JWKS` | Convex | M1 | same script. The public half of the key, set it before the first M1 deploy |
 | `CONVEX_DEPLOY_KEY` | Vercel, Production only | M1 | Convex dashboard, production deployment, a deploy key with permission to deploy |
 | `DEEPL_API_URL` | Convex, only if needed | M2 | set it if the key doesn't work with the host the app picks |
-| `VAPID_PUBLIC_KEY` | Convex | M6 | a script in M6 |
+| `VAPID_PUBLIC_KEY` | Convex | M6 | `pnpm push:setup` |
 | `VAPID_PRIVATE_KEY` | Convex | M6 | same script |
 | `VAPID_SUBJECT` | Convex | M6 | `mailto:` and your email |
 

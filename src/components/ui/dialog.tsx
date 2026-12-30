@@ -21,6 +21,14 @@ export function Sheet({
 				<Veil>
 					<Primitive.Content
 						aria-describedby={undefined}
+						// A field gets the focus. Without one it is the sheet, because a
+						// ring around a button would look like advice.
+						onOpenAutoFocus={(event) => {
+							const sheet = event.currentTarget as HTMLElement;
+							if (sheet.querySelector("input:not([type=range])")) return;
+							event.preventDefault();
+							sheet.focus();
+						}}
 						className="dock-up grid !max-h-full w-full gap-3.5 overflow-y-auto bg-card px-4 pt-5 pb-[calc(18px+env(safe-area-inset-bottom))] outline-none lg:max-w-105 lg:!rounded-2xl"
 					>
 						<div className="flex min-h-6 items-center justify-between gap-2.5">

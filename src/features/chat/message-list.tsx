@@ -13,6 +13,7 @@ import { Spinner } from "#/components/spinner";
 import { Button } from "#/components/ui/button";
 import { Skeleton } from "#/components/ui/skeleton";
 import { useCopy, useViewer } from "#/features/auth/viewer";
+import { showUnread } from "#/features/phone/push";
 import { api } from "../../../convex/_generated/api";
 import type { Person } from "../../../convex/lib/person";
 import { authorOf, Bubble, type Message, type Pick, timeOf } from "./bubble";
@@ -271,8 +272,10 @@ function useToday() {
 }
 
 function useUnreadTitle(ready: boolean) {
-	const count = useQuery(api.messages.unread, ready ? {} : "skip") ?? 0;
+	const count = useQuery(api.messages.unread, ready ? {} : "skip");
 	useEffect(() => {
+		if (count === undefined) return;
+		showUnread(count);
 		document.title = count > 0 ? `(${count}) Zweisam` : "Zweisam";
 		return () => {
 			document.title = "Zweisam";

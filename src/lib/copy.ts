@@ -164,6 +164,27 @@ const tr = {
 	adjustPhoto: "Fotoğrafı ayarla",
 	zoom: "Yakınlaştır",
 	photoFailed: "Fotoğraf kaydedilemedi",
+	installTitle: "Zweisam'ı ana ekrana ekle",
+	installSteps: {
+		android: [
+			"Chrome menüsünü aç",
+			'"Uygulamayı yükle" seç',
+			"Zweisam'ı oradan aç",
+		],
+		iphone: [
+			"Safari'de Paylaş'a dokun",
+			'"Ana Ekrana Ekle" seç',
+			"Zweisam'ı oradan aç ve giriş yap",
+		],
+	},
+	install: "Yükle",
+	notNow: "Şimdi değil",
+	notifyTitle: "Yeni mesaj gelince haber verelim mi?",
+	notifyText: "Kilit ekranında mesajın içeriği görünmez.",
+	notifyOn: "Bildirimleri aç",
+	notify: "Yeni mesaj bildirimi",
+	notifyBlocked: "Bildirimler kapalı. Telefonun ayarlarından açabilirsin.",
+	notifyFailed: "Bildirimler açılamadı",
 };
 
 /** Every language has exactly the Turkish keys, checked by the compiler. */
@@ -299,6 +320,29 @@ const de: Copy = {
 	adjustPhoto: "Foto anpassen",
 	zoom: "Vergrößern",
 	photoFailed: "Das Foto konnte nicht gespeichert werden",
+	installTitle: "Zweisam auf den Home-Bildschirm",
+	installSteps: {
+		android: [
+			"Öffne das Menü von Chrome",
+			"Wähle „App installieren“",
+			"Öffne Zweisam dort",
+		],
+		iphone: [
+			"Tippe in Safari auf Teilen",
+			"Wähle „Zum Home-Bildschirm“",
+			"Öffne Zweisam dort und melde dich an",
+		],
+	},
+	install: "Installieren",
+	notNow: "Nicht jetzt",
+	notifyTitle: "Bei neuen Nachrichten Bescheid sagen?",
+	notifyText:
+		"Auf dem Sperrbildschirm steht nicht, was in der Nachricht steht.",
+	notifyOn: "Benachrichtigungen einschalten",
+	notify: "Bei neuer Nachricht melden",
+	notifyBlocked:
+		"Benachrichtigungen sind aus. Du kannst sie in den Handy-Einstellungen einschalten.",
+	notifyFailed: "Benachrichtigungen gehen gerade nicht",
 };
 
 export const copy: Readonly<Record<Lang, Copy>> = { tr, de };

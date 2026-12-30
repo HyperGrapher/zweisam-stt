@@ -76,6 +76,23 @@ const publicFunctions = [
 	{ kind: "mutation", fn: api.avatars.remove, args: {}, allowed: people },
 	{ kind: "query", fn: api.usage.summary, args: {}, allowed: people },
 	{ kind: "mutation", fn: api.usage.refresh, args: {}, allowed: people },
+	{ kind: "query", fn: api.push.config, args: {}, allowed: people },
+	{
+		kind: "mutation",
+		fn: api.push.subscribe,
+		args: {
+			endpoint: "https://fcm.googleapis.com/fcm/send/a",
+			p256dh: "a".repeat(87),
+			auth: "a".repeat(22),
+		},
+		allowed: people,
+	},
+	{
+		kind: "mutation",
+		fn: api.push.unsubscribe,
+		args: { endpoint: "https://fcm.googleapis.com/fcm/send/a" },
+		allowed: people,
+	},
 	{ kind: "query", fn: api.settings.get, args: {}, allowed: people },
 	{
 		kind: "mutation",

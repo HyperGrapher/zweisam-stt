@@ -1,6 +1,8 @@
+import { useState } from "react";
 import { Alert } from "#/components/ui/alert";
 import { useCopy, useViewer } from "#/features/auth/viewer";
 import { Dock } from "#/features/dock/dock";
+import { PhoneHints } from "#/features/phone/hints";
 import { cn } from "#/lib/utils";
 import { ChatHeader } from "./header";
 import { MessageList } from "./message-list";
@@ -15,6 +17,7 @@ export function Chat({ active }: { active: boolean }) {
 	const me = useViewer().person ?? "burak";
 	const { unsent, send, stuck } = useOutbox(me);
 	const offline = useOffline();
+	const [idle, setIdle] = useState(false);
 	return (
 		<div
 			inert={!active}
@@ -34,7 +37,8 @@ export function Chat({ active }: { active: boolean }) {
 				unsent={unsent}
 				waiting={offline || stuck}
 			/>
-			<Dock active={active} onSend={send} />
+			<Dock active={active} onIdle={setIdle} onSend={send} />
+			<PhoneHints calm={active && idle} />
 		</div>
 	);
 }

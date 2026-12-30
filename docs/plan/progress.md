@@ -9,8 +9,8 @@ Update this in every milestone PR: the date, the PR, anything done differently f
 | M2 Write, translate, copy | done, 30 December 2026 | [#5](https://github.com/HyperGrapher/zweisam-stt/pull/5) | Dock, editor, both translators, compare, check back, copy |
 | M3 Conversation | done, 30 December 2026 | [#7](https://github.com/HyperGrapher/zweisam-stt/pull/7) | Messages, outbox, long texts, menu, ratings |
 | M4 Voice | done, 30 December 2026. Times on both phones are open | [#8](https://github.com/HyperGrapher/zweisam-stt/pull/8) | Speech engine on the phone, recorder, speed test |
-| M5 Names and settings | built, 30 December 2026 | [#9](https://github.com/HyperGrapher/zweisam-stt/pull/9) | Name list, settings, scores, speed test, profile pictures |
-| M6 Install and notifications | not started | | |
+| M5 Names and settings | done, 30 December 2026 | [#9](https://github.com/HyperGrapher/zweisam-stt/pull/9) | Name list, settings, scores, speed test, profile pictures |
+| M6 Install and notifications | built, 30 December 2026. Keys and the test on both phones are open | [#10](https://github.com/HyperGrapher/zweisam-stt/pull/10) | Manifest, service worker, hints, notifications, switch |
 
 ## Differences from the plan
 
@@ -65,7 +65,7 @@ In the first run Gemma added hearts, wrote "sie/ihn" and took two idioms literal
 
 - Unsent messages wait in an outbox in `localStorage`. A message goes there first and is shown from there, so it appears at once, and it leaves only when the server has it. `clientId` stops doubles.
 - The notice about the connection comes after 3 seconds without one, or at once when the phone itself says it is offline.
-- Until the app is installable (M6), it can't be opened without a connection. Messages that wait are sent the next time it opens.
+- The app can't be opened without a connection, also when it is installed: the service worker keeps no pages (M6). Messages that wait are sent the next time it opens.
 - The translation of a message may have 16,000 characters. With 8,000 for both, a long Turkish text could be translated but not sent, because German is longer.
 - `messages` has one more index, `by_author_read`, to count unread messages. `messages.unread` is a new query for the page title.
 - The list keeps its place with our own code (`use-place.ts`), because iPhones don't do it themselves.
@@ -113,7 +113,23 @@ One example for each kind of name:
 - Speech, with a real recording: "Es ist Martellis fünftes CEP" without a list, "Martellys fünftes CEP" with "Martellys" in it. `engine.test.ts` checks this.
 - Translation: `pnpm translate:try --names` shows a sentence without and with a pet name. It needs the real keys, so Burak runs it.
 
+**M6**
+
+- `convex/push.ts` holds the queries and mutations, and `convex/pushSend.ts` the Node action, because Convex allows only actions in a Node file.
+- A notification goes out 2 seconds after the message, and only if the message is still unread. So nobody is disturbed while the conversation is open. If a push service has a problem, it is tried again after 10 seconds and after a minute.
+- The payload has the title, the language and the number of unread messages. Not who wrote, and not what.
+- Convex sends only to the push services of Google, Apple, Mozilla and Microsoft, never to any other address a browser might send.
+- Several messages share one notification. It goes away on its own when everything is read.
+- Signing out also ends the notifications on that phone. If a new password signs a phone out, they end there the next time the app is opened. Until then it still shows "Neue Nachricht", without any content.
+- One hint per visit: installing first, notifications another time. Both wait until nothing is being written, said or translated.
+- In Safari on the iPhone, the switch in the settings explains how to install the app, because notifications work only there.
+- Without the three `VAPID_` values everything else works, and the app offers no notifications.
+- Not in the mockups, so worded by us: the steps for the other phone in each language, "Installieren", and "Bildirimler açılamadı" / "Benachrichtigungen gehen gerade nicht".
+
 ## Open for Burak
+
+- M6: run `pnpm push:setup`, put the three values into Convex, install the app on both phones and send a message each way while the other phone is locked.
+- M6, last pass on both phones: keyboard, also in the full-height editor, the edges of the screen, dark mode and a slow network.
 
 - M5: add your pet names together with Susi, choose a photo on each phone, and run `pnpm translate:try --names`.
 

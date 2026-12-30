@@ -71,7 +71,7 @@ export default defineSchema({
 		["key", "at"],
 	),
 
-	// M6
+	// One row per phone or browser that wants notifications.
 	pushSubscriptions: defineTable({
 		person,
 		endpoint: v.string(),

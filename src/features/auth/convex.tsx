@@ -2,6 +2,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { ConvexProviderWithAuth, ConvexReactClient } from "convex/react";
 import { type ReactNode, useCallback, useMemo } from "react";
 import { env } from "#/env";
+import { leavePush } from "#/features/phone/push";
 import { getConvexToken } from "./functions";
 import { forgetViewer } from "./viewer";
 
@@ -27,6 +28,7 @@ function useAuth() {
 		const token = await fetchToken();
 		if (token === null) {
 			forgetViewer();
+			void leavePush(); // the next person here must not get my notifications
 			await navigate({ to: "/sign-in" });
 		}
 		return token;

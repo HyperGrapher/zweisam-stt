@@ -51,6 +51,16 @@ export const SettingsIcon = icon(
 		<circle cx="9" cy="17" r="2" />
 	</>,
 );
+export const BellIcon = icon(
+	<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20h4" />,
+);
+export const ShareIcon = icon(<path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8" />);
+export const HomeIcon = icon(
+	<>
+		<rect x="4" y="4" width="16" height="16" rx="4" />
+		<path d="M12 8v8M8 12h8" />
+	</>,
+);
 export const BackIcon = icon(<path d="m15 5-7 7 7 7" />);
 export const NextIcon = icon(<path d="m9 5 7 7-7 7" />);
 export const PlusIcon = icon(<path d="M12 5v14M5 12h14" />);
