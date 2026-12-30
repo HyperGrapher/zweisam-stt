@@ -92,6 +92,17 @@ On the client, wrap the app in `ConvexProviderWithAuth` from `convex/react`. Its
 
 **Our server talking to Convex.** The functions in `convex/signIn.ts` must not be open to browsers. The server calls them through `ConvexHttpClient` with a token whose `sub` is `server`, valid for one minute. They check for that with `requireServer(ctx)`. `getConvexToken` can never return such a token.
 
+## Android app
+
+The Android app (`HyperGrapher/zweisam-android`) has no cookie. It keeps its session itself and uses two addresses, in `src/routes/api/app/`. The code is in `src/server/app-api.ts`.
+
+| Address | Send | Answer |
+|---|---|---|
+| `POST /api/app/sign-in` | JSON `{ email, password }` | 200 `{ person, session, token }`. 401 `{ reason: "wrong" }`. 429 `{ reason: "locked" }`. 400 or 503 `{ reason: "failed" }` |
+| `POST /api/app/token` | header `Authorization: Bearer <session>` | 200 `{ person, token }`, and `session` when the old one is due for renewal. 401 `{ reason: "signed_out" }` |
+
+`session` is the cookie's value and `token` the one for Convex. So the 90 days, the renewal after 7 days, the limits for wrong tries and signing out by a new password hold there too. No cookie is read or set, and there are no CORS headers, so other websites can't read the answers.
+
 ## Done when
 
 - Every public Convex function refuses calls without a token, with an expired one, and with `sub: "server"` or anything else.
