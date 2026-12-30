@@ -11,6 +11,8 @@ import { changeScore } from "./lib/scores";
 import schema, { engine } from "./schema";
 
 const MAX_UNREAD = 99;
+/** Few enough for one transaction. */
+const CLEAR_AT_ONCE = 200;
 /** Who has the conversation open reads it in this time and isn't disturbed. */
 const PUSH_AFTER_MS = 2000;
 const { input } = schema.tables.messages.validator.fields;
@@ -45,6 +47,27 @@ export const unread = query({
 			)
 			.take(MAX_UNREAD);
 		return rows.length;
+	},
+});
+
+/**
+ * Deletes the conversation for both, to clear away test chats. Only the Android
+ * app has a button for it. Call it again while it answers true.
+ */
+export const clear = mutation({
+	args: {},
+	returns: v.boolean(),
+	handler: async (ctx) => {
+		if ((await requirePerson(ctx)) !== "burak") throw new Error("Not allowed");
+		const some = await ctx.db.query("messages").take(CLEAR_AT_ONCE);
+		for (const message of some) {
+			// The scores only count messages that are there.
+			if (message.rating) {
+				await changeScore(ctx, message.engine, message.rating, undefined);
+			}
+			await ctx.db.delete(message._id);
+		}
+		return some.length === CLEAR_AT_ONCE;
 	},
 });
 

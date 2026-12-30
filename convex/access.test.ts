@@ -57,6 +57,7 @@ const publicFunctions = [
 		args: { ids: [] },
 		allowed: people,
 	},
+	{ kind: "mutation", fn: api.messages.clear, args: {}, allowed: ["burak"] },
 	// `messages.rate` needs a real message, see messages.test.ts
 	{ kind: "query", fn: api.phrases.list, args: {}, allowed: people },
 	{

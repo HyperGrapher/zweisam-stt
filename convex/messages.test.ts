@@ -127,3 +127,14 @@ test("the receiver can rate, the author can't", async () => {
 	}
 	expect(await rating()).toBe("none");
 });
+
+test("only Burak clears the conversation, and it is gone for both", async () => {
+	const { t, burak, susi } = setup();
+	await burak.mutation(api.messages.send, { clientId: "1", ...text });
+	await expect(susi.mutation(api.messages.clear)).rejects.toThrow(
+		"Not allowed",
+	);
+	await expect(t.mutation(api.messages.clear)).rejects.toThrow("Not signed in");
+	expect(await burak.mutation(api.messages.clear)).toBe(false);
+	expect((await susi.query(api.messages.list, first)).page).toHaveLength(0);
+});
