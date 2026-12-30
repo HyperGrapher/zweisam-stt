@@ -9,8 +9,21 @@ const file = new URL("../docs/plan/sentences.json", import.meta.url);
 /** @type {{ tr: string[], de: string[] }} */
 const sentences = JSON.parse(readFileSync(file, "utf8"));
 const long = process.argv.includes("--long");
-const SPOKEN =
-	"Bugün sabah erkenden pazara gittim, portakallar tam mevsimindeydi. Sonra nehrin kenarında yürüdüm ve seni düşündüm. ";
+// Every sentence has its own number, so a missing or doubled one shows.
+const NUMBERS = Array.from({ length: 59 }, (_, i) => 101 + i);
+const LONG_TEXT = NUMBERS.map(
+	(n) =>
+		`Defterime ${n} numaralı notu yazdım, sonra nehrin kenarında yürüdüm ve seni düşündüm.`,
+).join(" ");
+
+/** @param {string} answer */
+function checkNumbers(answer) {
+	/** @type {string[]} */
+	const found = answer.match(/\b1\d\d\b/g) ?? [];
+	const missing = NUMBERS.filter((n) => !found.includes(String(n)));
+	const doubled = found.filter((n, i) => found.indexOf(n) !== i);
+	return `missing: ${missing.join(" ") || "none"}, doubled: ${doubled.join(" ") || "none"}`;
+}
 
 /** @param {string} text @param {string} source @param {string} engine */
 function translate(text, source, engine) {
@@ -29,7 +42,7 @@ function translate(text, source, engine) {
 }
 
 const texts = long
-	? [{ source: "tr", text: SPOKEN.repeat(43).trim() }]
+	? [{ source: "tr", text: LONG_TEXT }]
 	: ["tr", "de"].flatMap((source) =>
 			sentences[/** @type {"tr" | "de"} */ (source)].map((text) => ({
 				source,
@@ -43,7 +56,10 @@ for (const { source, text } of texts) {
 	for (const engine of ["gemma", "deepl"]) {
 		const { ok, answer, ms } = translate(text, source, engine);
 		if (ok) times[engine].push(ms);
-		const shown = long && ok ? `${answer.length} characters` : answer;
+		const shown =
+			long && ok
+				? `${answer.length} characters, ${checkNumbers(answer)}`
+				: answer;
 		console.log(`${engine}  ${ok ? "" : "FAILED: "}${shown}  (${ms} ms)`);
 	}
 }

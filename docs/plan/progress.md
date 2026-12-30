@@ -6,7 +6,7 @@ Update this in every milestone PR: the date, the PR, anything done differently f
 |---|---|---|---|
 | M0 Foundation | done, 30 December 2026 | [#2](https://github.com/HyperGrapher/zweisam-stt/pull/2) | Clean starter, checks, CI, colours, font, logo and icons |
 | M1 Sign-in | done and live, 30 December 2026 | [#3](https://github.com/HyperGrapher/zweisam-stt/pull/3) | Sign-in, session, Convex token, limits, motion |
-| M2 Write, translate, copy | built, real keys not tried yet, 30 December 2026 | [#5](https://github.com/HyperGrapher/zweisam-stt/pull/5) | Dock, editor, both translators, compare, check back, copy |
+| M2 Write, translate, copy | done, 30 December 2026 | [#5](https://github.com/HyperGrapher/zweisam-stt/pull/5) | Dock, editor, both translators, compare, check back, copy |
 | M3 Conversation | not started | | |
 | M4 Voice | not started | | |
 | M5 Names and settings | not started | | |
@@ -52,14 +52,16 @@ Update this in every milestone PR: the date, the PR, anything done differently f
 - "Cancel" clears the text and offers to undo it. Unfinished text stays on the phone and is there again after a reload.
 - Not in the mockups, so worded by us: "En fazla 8.000 karakter çevirebilirim." / "Ich kann höchstens 8.000 Zeichen übersetzen.", "Yazı silindi" / "Text gelöscht" and "Metin seçili, şimdi elle kopyala" / "Text ist markiert, jetzt von Hand kopieren".
 
-Times with real keys (from `pnpm translate:try` and `pnpm translate:try --long`):
+Times with real keys, measured by Burak on 30 December 2026 with `pnpm translate:try` and `pnpm translate:try --long`. Most of Gemma's answers took about a second, but three of twelve took 3 to 11 seconds.
 
 | | Gemma | DeepL |
 |---|---|---|
-| short sentence, median | not measured | not measured |
-| 5,000 characters | not measured | not measured |
+| short sentence, median of 12 | 1.0 s | 0.3 s |
+| 4,987 characters | 8.1 s | 0.9 s |
+
+After that first run, Gemma's instructions got stricter: it added hearts, wrote "sie/ihn" and took two idioms literally. Emoji that nobody wrote are now removed in code. Its long text was 7,149 characters against DeepL's 6,167, maybe because it translated the end of the part before again. The long test now numbers its sentences, so a missing or doubled one shows.
 
 ## Open for Burak
 
-- M2: put the three translator keys into Convex, run `pnpm translate:try` and `pnpm translate:try --long`, and fill in the times above.
+- M2: run both commands again after this change.
 - M2: let Susi judge the German, and check the editor with the keyboard open on both phones.
