@@ -1,75 +1,53 @@
 import {
-  HeadContent,
-  Scripts,
-  createRootRouteWithContext,
-} from '@tanstack/react-router'
-import { TanStackRouterDevtoolsPanel } from '@tanstack/react-router-devtools'
-import { TanStackDevtools } from '@tanstack/react-devtools'
+	ClientOnly,
+	createRootRoute,
+	HeadContent,
+	Scripts,
+} from "@tanstack/react-router";
+import { lazy, type ReactNode } from "react";
+import { AppConvexProvider } from "#/components/convex-provider";
+import { copy } from "#/lib/copy";
+import appCss from "../styles.css?url";
 
-import ConvexProvider from '../integrations/convex/provider'
+const Devtools = import.meta.env.DEV
+	? lazy(() => import("#/components/devtools"))
+	: null;
 
-import TanStackQueryDevtools from '../integrations/tanstack-query/devtools'
+export const Route = createRootRoute({
+	head: () => ({
+		meta: [
+			{ charSet: "utf-8" },
+			{
+				name: "viewport",
+				content: "width=device-width, initial-scale=1, viewport-fit=cover",
+			},
+			{ title: copy.de.appName },
+		],
+		links: [
+			{ rel: "stylesheet", href: appCss },
+			{ rel: "icon", type: "image/svg+xml", href: "/icon.svg" },
+			{ rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+		],
+	}),
+	shellComponent: RootDocument,
+});
 
-import appCss from '../styles.css?url'
-
-import type { QueryClient } from '@tanstack/react-query'
-
-interface MyRouterContext {
-  queryClient: QueryClient
-}
-
-export const Route = createRootRouteWithContext<MyRouterContext>()({
-  head: () => ({
-    meta: [
-      {
-        charSet: 'utf-8',
-      },
-      {
-        name: 'viewport',
-        content: 'width=device-width, initial-scale=1',
-      },
-      {
-        title: 'TanStack Start Starter',
-      },
-    ],
-    links: [
-      {
-        rel: 'icon',
-        href: 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22/%3E',
-      },
-      {
-        rel: 'stylesheet',
-        href: appCss,
-      },
-    ],
-  }),
-  shellComponent: RootDocument,
-})
-
-function RootDocument({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en">
-      <head>
-        <HeadContent />
-      </head>
-      <body>
-        <ConvexProvider>
-          {children}
-          <TanStackDevtools
-            config={{
-              position: 'bottom-right',
-            }}
-            plugins={[
-              {
-                name: 'Tanstack Router',
-                render: <TanStackRouterDevtoolsPanel />,
-              },
-              TanStackQueryDevtools,
-            ]}
-          />
-        </ConvexProvider>
-        <Scripts />
-      </body>
-    </html>
-  )
+// M1 sets `lang` and `data-person` from the browser and the signed-in person.
+function RootDocument({ children }: { children: ReactNode }) {
+	return (
+		<html lang="de">
+			<head>
+				<HeadContent />
+			</head>
+			<body>
+				<AppConvexProvider>{children}</AppConvexProvider>
+				{Devtools && (
+					<ClientOnly>
+						<Devtools />
+					</ClientOnly>
+				)}
+				<Scripts />
+			</body>
+		</html>
+	);
 }

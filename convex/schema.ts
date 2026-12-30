@@ -1,14 +1,4 @@
-import { defineSchema, defineTable } from 'convex/server'
-import { v } from 'convex/values'
+import { defineSchema } from "convex/server";
 
-export default defineSchema({
-  products: defineTable({
-    title: v.string(),
-    imageId: v.string(),
-    price: v.number(),
-  }),
-  todos: defineTable({
-    text: v.string(),
-    completed: v.boolean(),
-  }),
-})
+// The tables come with the milestones that use them. See docs/plan/architecture.md.
+export default defineSchema({});

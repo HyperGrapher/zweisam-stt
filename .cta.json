@@ -1,6 +1,6 @@
 {
   "bundler": "vite",
-  "projectName": "sttapp",
+  "projectName": "zweisam-stt",
   "mode": "file-router",
   "typescript": true,
   "packageManager": "pnpm",
@@ -23,8 +23,6 @@
     "nitro",
     "convex",
     "shadcn",
-    "t3env",
-    "tanstack-query",
-    "better-auth"
+    "t3env"
   ]
 }
