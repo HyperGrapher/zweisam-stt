@@ -145,3 +145,5 @@ One example for each kind of name:
 - M2: let Susi judge the German, and check the editor with the keyboard open on both phones.
 - M3: send a few messages between both phones, and turn on flight mode once.
 - M4: fill in the table above. If the S7 Edge stays over about 8 seconds for the short recording, choose a way out in `later.md` before M5. While recording 3 minutes on it, check that no words are missing.
+
+**The voice orb (30 December 2026, not in the mockups).** While recording, a WebGL shader draws an orb in both colours that ripples with the voice, instead of the bars. Without WebGL or with reduced motion the bars stay. `src/features/speech/voice.frag` is the same file as in the Android app, `app/src/main/res/raw/voice.frag`: change both. Not tried on a phone.

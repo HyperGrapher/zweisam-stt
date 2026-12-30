@@ -1,9 +1,10 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { CheckIcon, MicIcon } from "#/components/icons";
 import { Logo } from "#/components/logo";
 import { Alert } from "#/components/ui/alert";
 import { Button } from "#/components/ui/button";
 import { useCopy } from "#/features/auth/viewer";
+import { startOrb } from "./orb";
 import { MAX_RECORDING } from "./recorder";
 import type { Speech } from "./use-speech";
 
@@ -115,7 +116,7 @@ function Listening({ speech }: { speech: Speech }) {
 			<output className="block text-center text-[14px] font-[650] text-muted-foreground">
 				{t.listening}
 			</output>
-			<Wave speech={speech} />
+			<Voice speech={speech} />
 			<p className="text-center text-[32px] leading-none font-bold tabular-nums">
 				{clock(seconds)}
 			</p>
@@ -134,6 +135,34 @@ function Listening({ speech }: { speech: Speech }) {
 				</Button>
 			</div>
 		</>
+	);
+}
+
+/**
+ * The voice as light and liquid. Without WebGL, or when motion is to be
+ * reduced, the plain bars.
+ */
+function Voice({ speech }: { speech: Speech }) {
+	const canvas = useRef<HTMLCanvasElement>(null);
+	const [plain, setPlain] = useState(
+		() => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+	);
+	const { onLevel } = speech;
+	useEffect(() => {
+		if (plain || !canvas.current) return;
+		const orb = startOrb(canvas.current);
+		if (!orb) return setPlain(true);
+		onLevel.current = orb.hear;
+		return () => {
+			onLevel.current = undefined;
+			orb.stop();
+		};
+	}, [plain, onLevel]);
+	if (plain) return <Wave speech={speech} />;
+	return (
+		<div aria-hidden="true">
+			<canvas ref={canvas} className="voice-orb" />
+		</div>
 	);
 }
 
