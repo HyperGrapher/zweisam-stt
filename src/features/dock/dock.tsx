@@ -1,7 +1,13 @@
 import { type RefObject, useEffect, useRef } from "react";
+import { MicIcon } from "#/components/icons";
+import { Button } from "#/components/ui/button";
 import { useCopy, useViewer } from "#/features/auth/viewer";
+import { SpeechPanel } from "#/features/speech/speech-panel";
+import { type Speech, useSpeech } from "#/features/speech/use-speech";
 import { Compare, Failed, Preview, Translating } from "./panels";
+import { insert, isLong, type Selection } from "./reducer";
 import { type Dock as DockType, type Draft, useDock } from "./use-dock";
+import { showCursor } from "./viewport";
 import { Writer } from "./writer";
 
 const PANELS = {
@@ -15,35 +21,78 @@ const PANELS = {
 export function Dock({ onSend }: { onSend: (message: Draft) => void }) {
 	const person = useViewer().person ?? "burak";
 	const dock = useDock(person, onSend);
-	const { mode } = dock.state;
+	const { mode, text } = dock.state;
+	/** Where the cursor goes when the text box opens. At the end without one. */
+	const cursor = useRef<number>(undefined);
+	const target = useRef<Selection>(undefined);
+	const speech = useSpeech((spoken) => {
+		const at = target.current;
+		// A long text is read from its beginning.
+		if (at) cursor.current = insert(text, spoken, at).cursor;
+		else cursor.current = isLong(spoken) ? 0 : undefined;
+		dock.dispatch({ type: "heard", text: spoken, at });
+	});
+	const talk = (at?: Selection) => {
+		target.current = at;
+		cursor.current = at?.end;
+		speech.talk();
+	};
+	const view = speech.state.phase === "off" ? mode : speech.state.phase;
 	const field = useRef<HTMLTextAreaElement>(null);
 	const panel = useRef<HTMLElement>(null);
 	const box = useRef<HTMLButtonElement>(null);
 
 	// The focus follows, so a keyboard or a screen reader is never left behind.
-	const before = useRef(mode);
+	const before = useRef<string>(view);
 	useEffect(() => {
-		if (before.current === mode) return;
-		before.current = mode;
-		if (mode === "typing" && field.current) {
-			const end = field.current.value.length;
+		if (before.current === view) return;
+		before.current = view;
+		if (view === "typing" && field.current) {
+			const at = cursor.current ?? field.current.value.length;
+			cursor.current = undefined;
 			field.current.focus({ preventScroll: true });
-			field.current.setSelectionRange(end, end);
+			field.current.setSelectionRange(at, at);
+			showCursor(field.current);
 		} else {
-			(mode === "idle" ? box : panel).current?.focus({ preventScroll: true });
+			(view === "idle" ? box : panel).current?.focus({ preventScroll: true });
 		}
-	}, [mode]);
+	}, [view]);
 
 	useEffect(() => {
 		const onKey = (event: KeyboardEvent) => {
-			if (event.key === "Escape") stepBack(dock);
+			if (event.key !== "Escape") return;
+			// What is being said right now is never thrown away by a key.
+			if (view === mode) stepBack(dock);
+			else if (view !== "recording" && view !== "writing") speech.close();
 		};
 		window.addEventListener("keydown", onKey);
 		return () => window.removeEventListener("keydown", onKey);
-	}, [dock]);
+	}, [dock, speech, view, mode]);
 
-	if (mode === "idle") return <Idle dock={dock} box={box} />;
-	if (mode === "typing") return <Writer dock={dock} field={field} />;
+	if (speech.state.phase !== "off") {
+		return (
+			<section
+				key={speech.state.phase}
+				ref={panel}
+				tabIndex={-1}
+				className="dock dock-up !outline-none"
+			>
+				<SpeechPanel
+					speech={speech}
+					onWrite={() => {
+						speech.close();
+						dock.dispatch({ type: "open" });
+					}}
+				/>
+			</section>
+		);
+	}
+	if (mode === "idle") {
+		return <Idle dock={dock} box={box} speech={speech} onTalk={talk} />;
+	}
+	if (mode === "typing") {
+		return <Writer dock={dock} field={field} onTalk={talk} />;
+	}
 
 	const Panel = PANELS[mode];
 	return (
@@ -70,22 +119,38 @@ function stepBack({ state, dispatch }: DockType) {
 function Idle({
 	dock,
 	box,
+	speech,
+	onTalk,
 }: {
 	dock: DockType;
+	speech: Speech;
+	onTalk: (at?: Selection) => void;
 	box: RefObject<HTMLButtonElement | null>;
 }) {
 	const t = useCopy();
 	const { text } = dock.state;
 	return (
-		<section className="dock">
+		<section className="dock !flex-row items-center !gap-2.5">
 			<button
 				ref={box}
 				type="button"
 				onClick={() => dock.dispatch({ type: "open" })}
-				className="min-h-13 w-full cursor-text truncate rounded-lg border border-input bg-background px-3.5 py-3 text-left text-[16.5px] leading-[1.4] text-muted-foreground transition-colors duration-150 hover:border-primary"
+				className="min-h-13 min-w-0 flex-1 cursor-text truncate rounded-lg border border-input bg-background px-3.5 py-3 text-left text-[16.5px] leading-[1.4] text-muted-foreground transition-colors duration-150 hover:border-primary"
 			>
 				{text || t.write}
 			</button>
+			<Button
+				className="size-14 rounded-full"
+				aria-label={t.speak}
+				title={t.speak}
+				aria-busy={speech.opening}
+				// Unfinished text stays, the speech is added to it.
+				onClick={() =>
+					onTalk(text ? { start: text.length, end: text.length } : undefined)
+				}
+			>
+				<MicIcon size={26} />
+			</Button>
 		</section>
 	);
 }

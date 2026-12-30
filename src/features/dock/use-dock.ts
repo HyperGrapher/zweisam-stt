@@ -18,15 +18,23 @@ const newId = () => crypto.randomUUID();
 /** Everything between writing and copying: the state, and what talks to Convex. */
 export function useDock(person: string, onSend: (message: Draft) => void) {
 	const draftKey = `zweisam:draft:${person}`;
-	const [state, dispatch] = useReducer(reducer, draftKey, (key) =>
-		startState(localStorage.getItem(key) ?? ""),
+	const voiceKey = `${draftKey}:voice`;
+	const [state, dispatch] = useReducer(reducer, null, () =>
+		startState(
+			localStorage.getItem(draftKey) ?? "",
+			localStorage.getItem(voiceKey) !== null,
+		),
 	);
 	const { isAuthenticated } = useConvexAuth();
 	const settings = useQuery(api.settings.get, isAuthenticated ? {} : "skip");
 	const saveEngine = useMutation(api.settings.setEngine);
 	const translate = useAction(api.translate.run);
 
-	const { text } = state;
+	const { text, voice } = state;
+	useEffect(() => {
+		if (voice) localStorage.setItem(voiceKey, "1");
+		else localStorage.removeItem(voiceKey);
+	}, [voiceKey, voice]);
 	useEffect(() => {
 		if (text) localStorage.setItem(draftKey, text);
 		else localStorage.removeItem(draftKey);
@@ -119,7 +127,7 @@ export function useDock(person: string, onSend: (message: Draft) => void) {
 				original: text.trim(),
 				translated,
 				engine: state.engine,
-				input: "typed",
+				input: voice ? "voice" : "typed",
 			});
 			dispatch({ type: "discard" });
 		},

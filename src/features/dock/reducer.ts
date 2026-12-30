@@ -19,6 +19,8 @@ export type CheckBack =
 export interface DockState {
 	mode: Mode;
 	text: string;
+	/** At least a part of the text was spoken. */
+	voice: boolean;
 	/** The text takes the full height. Only while typing. */
 	full: boolean;
 	/** Whose translation is shown or asked for. */
@@ -34,11 +36,19 @@ export interface DockState {
 	keptOld: boolean;
 }
 
+/** A place in the text, or a marked part of it. */
+export interface Selection {
+	start: number;
+	end: number;
+}
+
 export type DockAction =
 	| { type: "open" }
 	| { type: "fold" }
 	| { type: "discard" }
-	| { type: "restore"; text: string }
+	| { type: "restore"; text: string; voice?: boolean }
+	/** Spoken text, at the cursor or, without `at`, instead of the old text. */
+	| { type: "heard"; text: string; at?: Selection }
 	| { type: "edit"; text: string }
 	| { type: "full"; full: boolean }
 	| { type: "write" }
@@ -65,6 +75,22 @@ export const otherEngine = (engine: EngineId): EngineId =>
 export const isLong = (text: string) =>
 	text.length > 240 || text.split("\n").length > 6;
 
+/** Puts spoken text into a written one, with spaces where they belong. */
+export function insert(
+	text: string,
+	spoken: string,
+	{ start, end }: Selection,
+) {
+	const before = text.slice(0, start);
+	const after = text.slice(end);
+	const left = /\S$/.test(before) ? `${before} ` : before;
+	const upTo = left + spoken;
+	return {
+		text: /^[\p{L}\p{N}]/u.test(after) ? `${upTo} ${after}` : upTo + after,
+		cursor: upTo.length,
+	};
+}
+
 const nothing = {
 	results: {},
 	waiting: {},
@@ -74,9 +100,10 @@ const nothing = {
 } satisfies Partial<DockState>;
 
 /** A text that was not finished last time is there again. */
-export const startState = (draft: string): DockState => ({
+export const startState = (draft: string, voice = false): DockState => ({
 	mode: draft ? "typing" : "idle",
 	text: draft,
+	voice: voice && draft !== "",
 	full: false,
 	engine: "gemma",
 	...nothing,
@@ -102,12 +129,37 @@ export function reducer(state: DockState, action: DockAction): DockState {
 			// Something new may have been written in the meantime.
 			return state.text
 				? state
-				: { ...state, mode: "typing", text: action.text };
+				: {
+						...state,
+						mode: "typing",
+						text: action.text,
+						voice: action.voice ?? false,
+					};
+
+		case "heard": {
+			const text = action.at
+				? insert(state.text, action.text, action.at).text
+				: action.text;
+			return {
+				...state,
+				...nothing,
+				mode: "typing",
+				text,
+				voice: true,
+				full: state.full || isLong(text),
+			};
+		}
 
 		case "edit":
 			return action.text === state.text
 				? state
-				: { ...state, ...nothing, text: action.text };
+				: {
+						...state,
+						...nothing,
+						text: action.text,
+						// An emptied box starts from the beginning.
+						voice: state.voice && action.text !== "",
+					};
 
 		case "full":
 			return state.mode === "typing" ? { ...state, full: action.full } : state;

@@ -15,10 +15,20 @@ export default defineConfig({
 	resolve: { tsconfigPaths: true },
 	// In development Vite serves the files itself, without Nitro's rules.
 	server: { headers: crossOriginIsolation },
+	worker: { format: "es" },
 	plugins: [
 		devtools(),
 		nitro({
-			routeRules: { "/**": { headers: crossOriginIsolation } },
+			routeRules: {
+				"/**": { headers: crossOriginIsolation },
+				// The folder's name has the version in it, so files never change.
+				"/asr/**": {
+					headers: {
+						...crossOriginIsolation,
+						"Cache-Control": "public, max-age=31536000, immutable",
+					},
+				},
+			},
 		}),
 		tailwindcss(),
 		tanstackStart({
