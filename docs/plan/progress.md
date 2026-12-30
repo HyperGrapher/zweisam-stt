@@ -5,7 +5,7 @@ Update this in every milestone PR: the date, the PR, anything done differently f
 | Milestone | State | PR | Notes |
 |---|---|---|---|
 | M0 Foundation | done, 30 December 2026 | [#2](https://github.com/HyperGrapher/zweisam-stt/pull/2) | Clean starter, checks, CI, colours, font, logo and icons |
-| M1 Sign-in | built 30 December 2026, not live yet | [#3](https://github.com/HyperGrapher/zweisam-stt/pull/3) | Sign-in, session, Convex token, limits, motion |
+| M1 Sign-in | done and live, 30 December 2026 | [#3](https://github.com/HyperGrapher/zweisam-stt/pull/3) | Sign-in, session, Convex token, limits, motion |
 | M2 Write, translate, copy | not started | | |
 | M3 Conversation | not started | | |
 | M4 Voice | not started | | |
@@ -17,7 +17,6 @@ Update this in every milestone PR: the date, the PR, anything done differently f
 **M0**
 
 - Nitro's `routeRules` reach files such as images and scripts only in the built app. In development Vite serves those itself, so `vite.config.ts` sets the two cross-origin headers in `server.headers` as well.
-- The logo in the mockups is slightly wider than its frame, which trims the outer edges of both bubbles. The app shows it exactly like that. The app icons show the whole drawing.
 - `VITE_CONVEX_URL` is optional for now, so the app and CI run without a deployment. M1 makes it required.
 - `<html>` has a fixed `lang="de"` and the tulip colours. M1 sets both from the browser and the person.
 - The mockups have no text for an unknown page or an unexpected error, and the router's own is English. Both now show a short line in Turkish and German, worded by us.
@@ -36,6 +35,12 @@ Update this in every milestone PR: the date, the PR, anything done differently f
 - shadcn's components now come with its own package `cn`, which replaces `clsx` and `tailwind-merge`.
 - `convex/_generated/api.d.ts` was extended by hand, in the generator's format. The next `convex dev` writes it again.
 
+**After M1**, asked for by Burak
+
+- The logo is redrawn: the mockups' version was cut off on both sides and had a kink in each bubble. `src/components/logo.tsx` is the one to follow, not the mockups.
+- The password field has an eye that shows and hides the password.
+- In Vercel the framework is set to Nitro, not TanStack Start.
+
 ## Open for Burak
 
-- **M1:** the steps under "For Burak" in [m1-sign-in.md](m1-sign-in.md), before merging. Then check that both phones sign in on the live site.
+Nothing.

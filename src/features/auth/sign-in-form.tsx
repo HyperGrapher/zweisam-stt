@@ -1,6 +1,7 @@
 import { useNavigate, useRouter } from "@tanstack/react-router";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { Brand } from "#/components/brand";
+import { PasswordInput } from "#/components/password-input";
 import { Spinner } from "#/components/spinner";
 import { Alert } from "#/components/ui/alert";
 import { Button } from "#/components/ui/button";
@@ -107,21 +108,21 @@ export function SignInForm() {
 					onChange={() => locked && setProblem(null)}
 				/>
 			</label>
-			<label
-				htmlFor="password"
-				className="grid gap-1.5 text-[15px] font-semibold"
-			>
-				{t.password}
-				<Input
+			<div className="grid gap-1.5">
+				<label htmlFor="password" className="text-[15px] font-semibold">
+					{t.password}
+				</label>
+				<PasswordInput
 					ref={password}
 					id="password"
 					name="password"
-					type="password"
 					autoComplete="current-password"
 					maxLength={512}
 					required
+					showLabel={t.showPassword}
+					hideLabel={t.hidePassword}
 				/>
-			</label>
+			</div>
 			<Button
 				type="submit"
 				aria-disabled={busy || locked}
