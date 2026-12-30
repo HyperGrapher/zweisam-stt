@@ -1,5 +1,11 @@
 import { expect, test } from "vitest";
-import { type DockAction, isLong, reducer, startState } from "./reducer";
+import {
+	type DockAction,
+	insert,
+	isLong,
+	reducer,
+	startState,
+} from "./reducer";
 
 const after = (...actions: DockAction[]) =>
 	actions.reduce(reducer, startState(""));
@@ -223,4 +229,48 @@ test("the saved engine only counts before there is a translation", () => {
 	expect(after(prefer).engine).toBe("deepl");
 	expect(after(...shown, prefer).engine).toBe("gemma");
 	expect(after(prefer, { type: "discard" }).engine).toBe("deepl");
+});
+
+test("speech opens the text to be checked, never the translation", () => {
+	expect(after({ type: "heard", text: "Merhaba canım" })).toMatchObject({
+		mode: "typing",
+		text: "Merhaba canım",
+		voice: true,
+		full: false,
+	});
+	const long = "Merhaba canım. ".repeat(20);
+	expect(after({ type: "heard", text: long }).full).toBe(true);
+});
+
+test("speech replaces the text or joins it, and makes translations old", () => {
+	expect(after(...shown, { type: "heard", text: "Yeni" })).toMatchObject({
+		text: "Yeni",
+		results: {},
+	});
+	const at = { start: 7, end: 7 };
+	expect(after(...typed, { type: "heard", text: "canım", at }).text).toBe(
+		"Merhaba canım",
+	);
+});
+
+test("spoken text gets its spaces, and the cursor goes behind it", () => {
+	const spoken = (text: string, start: number, end = start) =>
+		insert(text, "canım", { start, end });
+	expect(spoken("Merhaba nasılsın?", 8)).toEqual({
+		text: "Merhaba canım nasılsın?",
+		cursor: 13,
+	});
+	expect(spoken("Merhaba, iyi misin?", 7).text).toBe(
+		"Merhaba canım, iyi misin?",
+	);
+	expect(spoken("Merhaba Susi!", 8, 12).text).toBe("Merhaba canım!");
+	expect(spoken("Merhaba\n", 8).text).toBe("Merhaba\ncanım");
+});
+
+test("a text counts as spoken until the box is empty", () => {
+	const heard: DockAction = { type: "heard", text: "Merhaba" };
+	expect(after(heard, { type: "edit", text: "Merhaba!" }).voice).toBe(true);
+	expect(after(heard, { type: "edit", text: "" }).voice).toBe(false);
+	expect(after(heard, { type: "discard" }).voice).toBe(false);
+	expect(startState("Merhaba", true).voice).toBe(true);
 });

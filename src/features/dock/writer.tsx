@@ -1,11 +1,12 @@
 import { type RefObject, useLayoutEffect, useRef } from "react";
-import { GrowIcon, ShrinkIcon } from "#/components/icons";
+import { GrowIcon, MicIcon, ShrinkIcon } from "#/components/icons";
 import { sayWithUndo } from "#/components/toaster";
 import { Alert } from "#/components/ui/alert";
 import { Button } from "#/components/ui/button";
 import { useCopy, useViewer } from "#/features/auth/viewer";
 import { cn } from "#/lib/utils";
 import { MAX_TEXT } from "../../../convex/lib/limits";
+import type { Selection } from "./reducer";
 import { useBackButton } from "./use-back-button";
 import type { Dock } from "./use-dock";
 import { showCursor } from "./viewport";
@@ -19,14 +20,17 @@ const countWords = (text: string) => text.match(/\S+/g)?.length ?? 0;
 export function Writer({
 	dock,
 	field,
+	onTalk,
 }: {
 	dock: Dock;
+	/** Speech goes to the selection, or without one it replaces the text. */
+	onTalk: (at?: Selection) => void;
 	field: RefObject<HTMLTextAreaElement | null>;
 }) {
 	const t = useCopy();
 	const { lang } = useViewer();
 	const { state, dispatch } = dock;
-	const { text, full } = state;
+	const { text, full, voice } = state;
 	const tooLong = text.trim().length > MAX_TEXT;
 	const ready = text.trim() !== "" && !tooLong;
 
@@ -48,7 +52,7 @@ export function Writer({
 		dispatch({ type: "discard" });
 		if (text.trim()) {
 			sayWithUndo(t.discarded, t.undo, () =>
-				dispatch({ type: "restore", text }),
+				dispatch({ type: "restore", text, voice }),
 			);
 		}
 	}
@@ -80,6 +84,17 @@ export function Writer({
 						</small>
 					</h2>
 				</header>
+			)}
+			{voice && !full && (
+				<div className="flex items-center justify-between gap-2.5">
+					<span className="text-[14px] font-[650] text-muted-foreground">
+						{t.checkText}
+					</span>
+					<Button variant="ghost" size="sm" onClick={() => onTalk()}>
+						<MicIcon size={18} />
+						{t.speakAgain}
+					</Button>
+				</div>
 			)}
 			<div key="field" className={full ? "min-h-0 flex-1" : "relative"}>
 				<textarea
@@ -131,7 +146,19 @@ export function Writer({
 				)}
 				<div className="flex items-center justify-between gap-2.5">
 					{full ? (
-						<span />
+						<Button
+							variant="ghost"
+							onClick={() => {
+								const box = field.current;
+								onTalk({
+									start: box?.selectionStart ?? text.length,
+									end: box?.selectionEnd ?? text.length,
+								});
+							}}
+						>
+							<MicIcon size={20} />
+							{t.speakMore}
+						</Button>
 					) : (
 						<Button variant="ghost" size="sm" onClick={discard}>
 							{t.cancel}

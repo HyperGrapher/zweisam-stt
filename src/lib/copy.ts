@@ -13,6 +13,10 @@ const TURKISH_ENDING = [
 	"i",
 	"u",
 ] as const;
+// 10, 20, 30 ... by the word for the ten.
+const TURKISH_TENS = ["ı", "u", "si", "u", "ı", "si"] as const;
+const turkishEnding = (number: number) =>
+	number % 10 === 0 ? TURKISH_TENS[number / 10] : TURKISH_ENDING[number % 10];
 
 /** All text on screen, in both languages. The wording comes from the mockups. */
 const tr = {
@@ -48,6 +52,30 @@ const tr = {
 	tooLong: "En fazla 8.000 karakter çevirebilirim.",
 	discarded: "Yazı silindi",
 	undo: "Geri al",
+
+	speak: "Konuş",
+	listening: "Dinliyorum",
+	secondsLeft: (seconds: number) => `${seconds} saniye kaldı`,
+	done: "Bitir",
+	writingDown: "Yazıya dökülüyor",
+	voiceStays: "Sesin telefonundan çıkmıyor.",
+	written: (done: string, total: string) =>
+		`${total} sürenin ${done}'${turkishEnding(Number(done.slice(-2)))} yazıldı`,
+	checkText: "Yazıyı kontrol et",
+	speakAgain: "Yeniden konuş",
+	speakMore: "Konuşarak ekle",
+	modelLoading: "Türkçe konuşma modeli iniyor",
+	modelReady: "Türkçe konuşma modeli hazır",
+	modelFailed: "Konuşma modeli inmedi",
+	modelNote: (size: number) =>
+		`${size} MB, sadece bir kez. Bu sırada yazabilirsin.`,
+	keepWriting: "Yazarak devam et",
+	nothingHeard: "Bir şey duyamadım",
+	speakCloser: "Telefona biraz daha yakın konuş.",
+	micBlocked: "Mikrofona izin yok",
+	micAllow: "Tarayıcı ayarlarından mikrofona izin ver ya da yazarak devam et.",
+	micBroken: "Mikrofon açılmadı",
+	writingFailed: "Yazıya dökemedim",
 
 	translating: "Almancaya çevriliyor",
 	parts: (done: number, total: number) =>
@@ -124,6 +152,30 @@ const de: Copy = {
 	tooLong: "Ich kann höchstens 8.000 Zeichen übersetzen.",
 	discarded: "Text gelöscht",
 	undo: "Rückgängig",
+
+	speak: "Sprechen",
+	listening: "Ich höre zu",
+	secondsLeft: (seconds) =>
+		seconds === 1 ? "Noch 1 Sekunde" : `Noch ${seconds} Sekunden`,
+	done: "Fertig",
+	writingDown: "Wird aufgeschrieben",
+	voiceStays: "Deine Stimme bleibt auf dem Handy.",
+	written: (done, total) => `${done} von ${total} aufgeschrieben`,
+	checkText: "Text prüfen",
+	speakAgain: "Neu aufnehmen",
+	speakMore: "Weitersprechen",
+	modelLoading: "Deutsches Sprachmodell wird geladen",
+	modelReady: "Deutsches Sprachmodell ist bereit",
+	modelFailed: "Das Sprachmodell konnte nicht geladen werden",
+	modelNote: (size) => `${size} MB, nur einmal. Du kannst solange schreiben.`,
+	keepWriting: "Lieber schreiben",
+	nothingHeard: "Ich habe nichts gehört",
+	speakCloser: "Sprich etwas näher am Handy.",
+	micBlocked: "Kein Zugriff aufs Mikrofon",
+	micAllow:
+		"Erlaube das Mikrofon in den Browser-Einstellungen oder schreib einfach.",
+	micBroken: "Das Mikrofon geht gerade nicht",
+	writingFailed: "Das Aufschreiben hat nicht geklappt",
 
 	translating: "Wird ins Türkische übersetzt",
 	parts: (done, total) => `${done} von ${total} Abschnitten übersetzt`,

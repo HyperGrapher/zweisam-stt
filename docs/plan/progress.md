@@ -8,7 +8,7 @@ Update this in every milestone PR: the date, the PR, anything done differently f
 | M1 Sign-in | done and live, 30 December 2026 | [#3](https://github.com/HyperGrapher/zweisam-stt/pull/3) | Sign-in, session, Convex token, limits, motion |
 | M2 Write, translate, copy | done, 30 December 2026 | [#5](https://github.com/HyperGrapher/zweisam-stt/pull/5) | Dock, editor, both translators, compare, check back, copy |
 | M3 Conversation | done, 30 December 2026 | [#7](https://github.com/HyperGrapher/zweisam-stt/pull/7) | Messages, outbox, long texts, menu, ratings |
-| M4 Voice | not started | | |
+| M4 Voice | built, 30 December 2026. Times on both phones are open | [#8](https://github.com/HyperGrapher/zweisam-stt/pull/8) | Speech engine on the phone, recorder, speed test |
 | M5 Names and settings | not started | | |
 | M6 Install and notifications | not started | | |
 
@@ -73,7 +73,30 @@ In the first run Gemma added hearts, wrote "sie/ihn" and took two idioms literal
 - On phones, text in a message can't be selected, because a long press opens the menu. Copying is in the menu.
 - Not in the mockups, so worded by us, and only read out by screen readers: "Gönderildi" / "Gesendet" and "Yükleniyor" / "Wird geladen".
 
+**M4**
+
+- The download is 35 MB for Turkish and 36 MB for German, and the app says so. The mockups' 31 and 32 MB are the language model alone, without the three smaller files.
+- When the download is finished, the panel offers "Konuş" / "Sprechen". Recording never starts by itself. The mockups have no screen for this moment.
+- The number of threads is found once, in the background, after the download. If somebody starts to speak, the test stops and comes back another day. Until then the app uses half the phone's cores, at most four. The result is in `localStorage` under `zweisam:speech-speed`, ready for the settings page in M5.
+- If the worker crashes, the kept sound goes to a new one with a single thread. After a second crash the app says so.
+- If the microphone gives only silence for 2 seconds, it is opened again with the phone's own filters, as in TinyASR's example.
+- Recording goes on for 0.2 seconds after "Bitir" / "Fertig", because people tap while they say the last word.
+- Escape doesn't end a recording, so nothing that was said gets lost by a key.
+- The threaded build also runs with one thread, so a phone that blocks threads needs no second download.
+- Names for the speech recognition (`_set_context`) are connected, but the list stays empty until M5.
+- The two test clips are read sentences from Google's FLEURS, licence CC BY 4.0, see `public/asr/clips/README.md`.
+- `pnpm test` feeds 45 seconds in one-second pieces. The 5 minutes from the plan take a minute and a half: `LONG_SPEECH=1 pnpm vitest run engine-long`. Same text as in one go, 148 MB.
+- Not in the mockups, so worded by us: "Türkçe konuşma modeli hazır" / "Deutsches Sprachmodell ist bereit", "Konuşma modeli inmedi" / "Das Sprachmodell konnte nicht geladen werden", "Mikrofon açılmadı" / "Das Mikrofon geht gerade nicht", "Yazıya dökemedim" / "Das Aufschreiben hat nicht geklappt" and "30 saniye kaldı" / "Noch 30 Sekunden".
+
+Waiting time after the tap on "Bitir" / "Fertig":
+
+| | 10 seconds | 3 minutes |
+|---|---|---|
+| S7 Edge | | |
+| Susi's iPhone | | |
+
 ## Open for Burak
 
 - M2: let Susi judge the German, and check the editor with the keyboard open on both phones.
 - M3: send a few messages between both phones, and turn on flight mode once.
+- M4: fill in the table above. If the S7 Edge stays over about 8 seconds for the short recording, choose a way out in `later.md` before M5. While recording 3 minutes on it, check that no words are missing.

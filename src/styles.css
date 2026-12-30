@@ -241,6 +241,24 @@
 		animation: menu-in 160ms var(--ease-soft) backwards;
 	}
 
+	/* Follows the voice, so it keeps moving with "reduce motion". */
+	.wave {
+		display: flex;
+		height: 64px;
+		align-items: center;
+		justify-content: center;
+		gap: 4px;
+	}
+
+	.wave i {
+		width: 5px;
+		height: 100%;
+		border-radius: 3px;
+		background: var(--primary);
+		transform: scaleY(0.08);
+		transition: transform 90ms linear;
+	}
+
 	/* A new text: rises a little while it fades in. */
 	.reveal {
 		animation: rise 320ms var(--ease-soft) backwards;
