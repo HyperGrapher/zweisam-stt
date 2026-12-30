@@ -30,20 +30,27 @@ Burak's phone loads only `tr-az` with language `tr`. Susi's loads only `fr-de` w
 ```ts
 type ToWorker =
   | { type: "load"; files: AsrFiles; threads: number }
-  | { type: "transcribe"; id: number; pcm: Float32Array; lang: "tr" | "de"; names: string[] }
-  | { type: "cancel" };
+  | { type: "start"; id: number; lang: "tr" | "de"; names: string[] }
+  | { type: "audio"; id: number; pcm: Float32Array } // 16 kHz mono, about one second
+  | { type: "finish"; id: number }
+  | { type: "cancel"; id: number };
 type FromWorker =
   | { type: "ready"; build: string; threads: number; ms: number }
+  | { type: "progress"; id: number; writtenMs: number; audioMs: number }
   | { type: "result"; id: number; text: string; ms: number; audioMs: number }
   | { type: "failed"; id?: number; reason: "load" | "memory" | "engine" };
 ```
 
 - Choose the build: relaxed if `WebAssembly.validate` accepts it, otherwise the plain one. Threaded only when `crossOriginIsolated` is true. If threads fail to start within 10 seconds, go on with one.
-- Use the recorded-file functions: `tinyasr_file_new`, `_set_context`, `_push` in pieces of 80,000 samples, `_next` until it returns null, `_finish`, `_next` again, `_free`. Beam width 1. Don't use the live session, which is three to five times slower.
+- Use the recorded-file functions: `tinyasr_file_new`, `_set_context`, `_push`, `_next` until it returns null, `_finish`, `_next` again, `_free`. Beam width 1. Don't use the live session, which is three to five times slower.
+- **Work while the person speaks.** Send one second of sound at a time to the worker during the recording and call `_push` and `_next` right away. The engine writes in blocks of about 20 seconds, so after a 3-minute recording only the last block is left instead of all three minutes. Don't show this text while recording.
+- If the phone is slower than speech, the rest waits in a queue. Show how much is written, as in `m4/transcribing-long`.
 - Join the words with a space unless `join` is true.
 - Give `_set_context` the names and pet names from the phrase list in the person's own language, as the title argument.
 
-**`recorder.ts`** opens the microphone when the person taps, records at the device's own rate, turns it into 16 kHz mono in an AudioWorklet and reports the loudness for the bars. Create or resume the `AudioContext` inside the tap, or iPhones stay silent. Ask for sound without echo cancellation, noise suppression and automatic gain, as the example does. Stop the tracks as soon as recording ends, so the phone's microphone sign goes off. Longest recording: 2 minutes.
+**`recorder.ts`** opens the microphone when the person taps, records at the device's own rate, turns it into 16 kHz mono in an AudioWorklet and reports the loudness for the bars. Create or resume the `AudioContext` inside the tap, or iPhones stay silent. Ask for sound without echo cancellation, noise suppression and automatic gain, as the example does. Stop the tracks as soon as recording ends, so the phone's microphone sign goes off. Longest recording: 5 minutes (`MAX_RECORDING`). Show the time left for the last 30 seconds, then stop and keep everything. Keep the screen on with a wake lock while recording, because a phone that locks itself ends the recording.
+
+Keep the sound in memory until the text is there, so a crash of the worker can be answered with one new try. Five minutes are about 19 MB. Then let it go.
 
 **`speed-test.ts`** transcribes a short clip with 1, 2 and 4 threads, keeps the fastest number in `localStorage` and returns the time for 10 seconds of speech. The S7 Edge has four fast and four slow cores, and mixing them can be slower. Record the clip yourself or use a text-to-speech voice you may ship.
 
@@ -61,6 +68,8 @@ Set them already in M0. From then on, fonts, images and scripts from other sites
 ## What to expect
 
 - Measured on a 2.1 GHz server, not on a phone: 6 times faster than speech with one thread, 11 to 13 times with four. About 90 MB of memory.
+- A 5-minute recording on the same server: 58 seconds for Turkish and 63 for German on one thread, when done afterwards in one go. Memory stayed under 95 MB from start to end.
+- On the S7 Edge this is unknown. If it is only twice as fast as speech, three minutes done afterwards would mean a wait of a minute and a half. Working while the person speaks brings that down to the last block.
 - Burak tried TinyASR's demo page: a bit slow, but it works.
 - The makers report about 7.5% wrong words for Turkish and 7.7% for German on read-aloud sentences. Everyday talk will be worse, which is why editing comes before translating.
 

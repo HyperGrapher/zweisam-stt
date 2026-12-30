@@ -13,7 +13,7 @@
 - `convex/push.ts`: a Node action with the `web-push` package, scheduled by `messages.send`. Remove a subscription when the push service answers 404 or 410.
 - A notification says only "Yeni mesaj" or "Neue Nachricht". The text of the message stays out of the lock screen. Tapping it opens the conversation. Show the unread count on the icon where supported.
 - The switch in settings, and the note for blocked notifications.
-- A last pass on both phones: keyboard, safe areas, slow network, dark mode.
+- A last pass on both phones: keyboard, also in the full-height editor, safe areas, slow network, dark mode.
 
 ## Good to know
 

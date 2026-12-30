@@ -41,6 +41,7 @@ Put these into `src/styles.css` in place of the starter's colours. Names follow 
 
 | In the mockup | shadcn/ui |
 |---|---|
+| `.more` | Button, link style, with `aria-expanded` |
 | `.btn` primary, outline, ghost, icon | Button, with these variants |
 | `.field` | Input and Textarea |
 | `.seg` (Gemma, DeepL) | ToggleGroup, single |
@@ -56,6 +57,7 @@ Put these into `src/styles.css` in place of the starter's colours. Names follow 
 
 - Smallest width is 360 px. Nothing scrolls sideways.
 - Use `100dvh` and `env(safe-area-inset-*)`, with `viewport-fit=cover`. The dock sits above the keyboard and above the iPhone's home bar.
+- In long messages only the other language starts short, see [M3](m3-conversation.md). The full-height editor and its keyboard rules are in [architecture.md](architecture.md#full-height-editor).
 - The message list keeps its place when older messages load, and jumps to the newest one after sending.
 - From 1024 px the side menu appears and the dock floats, 720 px wide.
 - Motion: the dock rises in 200 ms. No effects while recording or transcribing, because the old phone needs its strength for the speech. Respect `prefers-reduced-motion`.

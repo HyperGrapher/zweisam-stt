@@ -8,7 +8,7 @@ A chat for exactly two people, Burak (Turkish) and Susi (German).
 
 1. Speak or type in your own language.
 2. The phone turns speech into text by itself, with TinyASR.
-3. Fix the text if needed.
+3. Fix the text if needed. Long texts have a full-height editor.
 4. Translate it with Gemma or DeepL. A switch shows either one, or both side by side.
 5. Send it in the app, or copy it for another messenger.
 6. Both phones show the message with original and translation. Each person sees their own language large.
@@ -24,6 +24,7 @@ A chat for exactly two people, Burak (Turkish) and Susi (German).
 | Better Auth | Removed. It is in the starter without a database, so it can't keep accounts, and two fixed people don't need it |
 | Speech | TinyASR in the browser, on the phone. See [speech.md](speech.md) |
 | Translation | Gemma 4 on Cloudflare Workers AI, and DeepL. Both in the first version, with a switch. See [architecture.md](architecture.md#translators) |
+| Long messages | Up to 5 minutes of speech or 8,000 characters. In the conversation your own language always shows whole, only the other one starts short |
 | Recordings | Not kept in this version |
 | Live text while speaking | No. Burak's phone is too slow for it, so text appears after recording |
 | Look | [docs/mockups](../mockups/) and [design.md](design.md) |

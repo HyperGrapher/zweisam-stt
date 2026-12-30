@@ -12,7 +12,8 @@ export const I = {
   odd: s => svg('<circle cx="12" cy="12" r="9"/><path d="M8 16c2-2 6 1 8-1M9 9h.01M15 9h.01"/>', s),
   bell: s => svg('<path d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 7H4s2-1 2-7M10 20h4"/>', s),
   share: s => svg('<path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/>', s), home: s => svg('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>', s),
-  chat: s => svg('<path d="M4 5h16v11H9l-5 4z"/>', s), tag: s => svg('<path d="M4 6h16M4 12h16M4 18h9"/>', s), out: s => svg('<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>', s),
+  chat: s => svg('<path d="M4 5h16v11H9l-5 4z"/>', s), tag: s => svg('<path d="M4 6h16M4 12h16M4 18h9"/>', s), grow: s => svg('<path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/>', s), shrink: s => svg('<path d="M20 10h-6V4M14 10l6-6M4 14h6v6M10 14l-6 6"/>', s),
+  out: s => svg('<path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/>', s),
 };
 export const logo = (s = 34) => `<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 5a12 12 0 1 0-6 22.4L8 34l7-5a12 12 0 0 0 0-24z" fill="#0b6e79"/><path d="M25 9a12 12 0 1 1 6 22.4L32 38l-7-5a12 12 0 0 1 0-24z" fill="#bf3c2c" fill-opacity=".88"/></svg>`;
 
@@ -28,6 +29,7 @@ const L = {
     names: "İsimler ve sözler", namesI: "Konuşma tanıma ve çeviri bu sözleri tanır.", add: "Ekle", tr: "Türkçe", de: "Almanca", note: "Not (isteğe bağlı)", save: "Kaydet", none: "Henüz söz yok", none2: "Birbirinize taktığınız isimleri ekle, çeviri onları doğru yazsın.", noteX: "Sadece Susi için",
     def: "Mesajlarımı kim çevirsin?", which: "Hangisi daha iyi çeviriyor?", scoreI: "İkinizin verdiği notlar", okN: "güzel", oddN: "tuhaf", quota: "DeepL hakkı: 1.000.000 karakterin 12.480'i kullanıldı", notif: "Yeni mesaj bildirimi", speech: "Konuşma tanıma", speed: "Hız testi", speedR: "10 saniyelik konuşma 4,2 saniyede yazıldı", signout: "Çıkış yap",
     inst: "Zweisam'ı ana ekrana ekle", instS: ["Chrome menüsünü aç", "\"Uygulamayı yükle\" seç", "Zweisam'ı oradan aç"], instB: "Yükle", later: "Şimdi değil", ntf: "Yeni mesaj gelince haber verelim mi?", ntf2: "Kilit ekranında mesajın içeriği görünmez.", ntfB: "Bildirimleri aç", ntfNo: "Bildirimler kapalı. Telefonun ayarlarından açabilirsin.", chat: "Sohbet",
+    full: "Tam ekran düzenle", shrink: "Küçült", editT: "Metni düzenle", count: "85 kelime", moreV: "Konuşarak ekle", moreO: "Almancasının tamamı", lessO: "Almancasını kısalt", part: "3 bölümden 2'si çevrildi", wrote: "3:10 sürenin 2:40'ı yazıldı",
     draft: "Ararım canım, sekiz gibi. Seni çok özledim.", heard: "Ararım canım sekiz gibi, seni çok özledim.", gem: "Ich ruf dich an, Schatz, so gegen acht. Ich vermisse dich sehr.", dee: "Ich rufe dich an, mein Liebling, gegen acht Uhr. Ich vermisse dich sehr.", bk: "Seni ararım canım, sekiz gibi. Seni çok özlüyorum." },
   s: { me: "Susi", other: "Burak", cls: "susi", lang: "de",
     hi: "Schön, dass du da bist", mail: "E-Mail", pass: "Passwort", login: "Anmelden", logging: "Wird angemeldet", bad: "E-Mail oder Passwort stimmt nicht.", lock: "Zu viele Versuche. Probier es in 15 Minuten noch einmal.",
@@ -40,8 +42,19 @@ const L = {
     names: "Namen und Wörter", namesI: "Spracherkennung und Übersetzung kennen diese Wörter.", add: "Hinzufügen", tr: "Türkisch", de: "Deutsch", note: "Notiz (optional)", save: "Speichern", none: "Noch keine Wörter", none2: "Trag eure Kosenamen ein, damit die Übersetzung sie richtig schreibt.", noteX: "Nur für Susi",
     def: "Wer übersetzt meine Nachrichten?", which: "Wer übersetzt besser?", scoreI: "Eure Bewertungen", okN: "gut", oddN: "komisch", quota: "DeepL: 12.480 von 1.000.000 Zeichen verbraucht", notif: "Bei neuer Nachricht melden", speech: "Spracherkennung", speed: "Tempo testen", speedR: "10 Sekunden Sprache in 1,1 Sekunden aufgeschrieben", signout: "Abmelden",
     inst: "Zweisam auf den Home-Bildschirm", instS: ["Tippe in Safari auf Teilen", "Wähle „Zum Home-Bildschirm“", "Öffne Zweisam dort und melde dich an"], instB: "", later: "Nicht jetzt", ntf: "Bei neuen Nachrichten Bescheid sagen?", ntf2: "Auf dem Sperrbildschirm steht nicht, was in der Nachricht steht.", ntfB: "Benachrichtigungen einschalten", ntfNo: "Benachrichtigungen sind aus. Du kannst sie in den Handy-Einstellungen einschalten.", chat: "Chat",
+    full: "In voller Höhe bearbeiten", shrink: "Verkleinern", editT: "Text bearbeiten", count: "137 Wörter", moreV: "Weitersprechen", moreO: "Türkisch ganz zeigen", lessO: "Türkisch kürzen", part: "2 von 3 Abschnitten übersetzt", wrote: "2:40 von 3:10 aufgeschrieben",
     draft: "Super, dann koch ich vorher. Ich freu mich auf dich!", heard: "Super dann koch ich vorher, ich freu mich auf dich.", gem: "Harika, o zaman önce yemeği yaparım. Seninle konuşmayı iple çekiyorum!", dee: "Harika, o zaman önceden yemek yaparım. Seni görmek için sabırsızlanıyorum!", bk: "Super, dann mache ich vorher das Essen. Ich kann es kaum erwarten, mit dir zu reden!" },
 };
+const longText = {
+  tr: ["Günaydın canım! Dün akşam anlatamadım, şimdi uzun uzun anlatayım. Sabah erkenden pazara gittim, portakallar tam mevsiminde, tezgâhlar rengârenkti. Yaşlı bir amca bana üç portakal hediye etti, \u201csevdiğine götür\u201d dedi. Ben de \u201co biraz uzakta\u201d dedim, güldü.",
+    "Sonra nehrin kenarında yürüdüm. Hava o kadar güzeldi ki montumu çıkardım. Aklıma planımız geldi: birlikte o küçük kahvaltıcıya gidecektik. Bu yaz kesin gidiyoruz, söz.",
+    "Akşam da mercimek çorbası yaptım. Tarifini yazdım, sana da göndereceğim. Bir de şunu sormak istiyordum: haftaya hangi gün daha rahatsın? Uzun uzun konuşalım, acelemiz olmasın."],
+  de: ["Guten Morgen, Schatz! Gestern Abend kam ich nicht dazu, deshalb erzähle ich es dir jetzt in Ruhe. Ich war ganz früh auf dem Markt, die Orangen sind gerade richtig reif und die Stände waren kunterbunt. Ein älterer Herr hat mir drei Orangen geschenkt und gesagt: \u201eBring sie deinem Schatz.\u201c Ich meinte: \u201eMein Schatz ist ein bisschen weit weg\u201c, da hat er gelacht.",
+    "Danach bin ich am Fluss entlangspaziert. Das Wetter war so schön, dass ich die Jacke ausgezogen habe. Da fiel mir unser Plan wieder ein: Wir wollten doch zusammen in das kleine Frühstückslokal. Diesen Sommer gehen wir ganz bestimmt hin, versprochen.",
+    "Abends habe ich Linsensuppe gekocht. Das Rezept habe ich aufgeschrieben, ich schicke es dir auch. Und noch eine Frage: An welchem Tag passt es dir nächste Woche besser? Lass uns mal ganz in Ruhe reden."],
+};
+const other = p => p === "b" ? "s" : "b";
+const own = t => longText[t.lang].join("\n\n"), theirs = t => longText[t.lang === "tr" ? "de" : "tr"].join("\n\n");
 const talk = [
   ["b", "Günaydın! İyi uyudun mu?", "Guten Morgen! Hast du gut geschlafen?", "08:12", 0],
   ["s", "Evet, çok iyi. Burada şu an kar yağıyor.", "Ja, sehr gut. Hier schneit es gerade.", "08:20", 1],
@@ -67,13 +80,23 @@ const none = t => opts.filled ? chatty(t.lang === "tr" ? "b" : "s", 3) : blank(t
 const blank = t => `<main class="list"><div class="empty">${logo(56)}<b>${t.e1}</b><p>${t.e2}</p></div></main>`;
 
 const idle = t => `<footer class="dock"><div class="row"><button type="button" class="field ph grow" data-go="typing" style="text-align:left;cursor:text">${t.ph}</button><button type="button" class="mic" data-go="recording" aria-label="${t.speak}">${I.mic(26)}</button></div></footer>`;
-const typing = (t, text = t.draft, top = "") => `<footer class="dock up">${top}<textarea class="field on" rows="3" aria-label="${t.ph}">${text}</textarea><div class="row">${btn("ghost", t.cancel, "chat")}<span class="grow"></span>${btn("primary", t.go, "translating")}</div></footer>`;
+const typing = (t, text = t.draft, top = "") => `<footer class="dock up">${top}<div class="box"><textarea class="field on" rows="${text.length > 200 ? 6 : 3}" aria-label="${t.ph}">${text}</textarea><button type="button" class="btn icon expand" data-go="editor" aria-label="${t.full}" title="${t.full}">${I.grow(20)}</button></div><div class="row">${btn("ghost", t.cancel, "chat")}<span class="grow"></span>${btn("primary", t.go, text.length > 200 ? "translating-long" : "translating")}</div></footer>`;
 const seg = (on, dead) => `<div class="seg" role="group" aria-label="Gemma / DeepL"><button type="button" aria-pressed="${on === "g"}"${dead ? ' aria-disabled="true"' : ' data-go="preview"'}>Gemma</button><button type="button" aria-pressed="${on === "d"}" data-go="preview-deepl">DeepL</button></div>`;
 const orig = t => `<div class="orig"><span lang="${t.lang}">${t.draft}</span>${btn("ghost", I.pen(18) + t.edit, "typing")}</div>`;
 const preview = (t, e, o = {}) => `<footer class="dock up">${o.top || ""}<div class="row" style="justify-content:space-between"><span class="lab">${t.will}</span>${seg(e, o.dead)}</div>
 <p class="trans" lang="${t.lang === "tr" ? "de" : "tr"}">${e === "g" ? t.gem : t.dee}</p>${o.back ? `<div class="backbox"><span class="lab">${t.askL}</span>${t.bk}</div>` : ""}${orig(t)}
 <div class="tools">${o.back ? "" : btn("ghost", t.ask, "check-back")}${btn("ghost", t.other2, "translating")}${btn("ghost", t.cmp, "compare")}</div>
 <div class="row">${btn("outline", I.copy(20) + t.copy, "copied")}${btn("primary grow", I.send(20) + t.send, "sent")}</div></footer>`;
+const editor = (t, kb) => `<header class="top back">${btn("icon", I.shrink(), "typing-long", ` aria-label="${t.shrink}" title="${t.shrink}"`)}<h1>${t.editT}<small>${t.count}</small></h1></header><textarea class="full" aria-label="${t.editT}"${kb ? ' data-cursor' : ""}>${own(t)}</textarea>
+<footer class="dock"><div class="row">${btn("ghost", I.mic(20) + t.moreV, "recording")}<span class="grow"></span>${btn("primary", t.go, "translating-long")}</div></footer>${kb ? keyboard : ""}`;
+// stands for the phone's own keyboard. Not part of the app
+const keyboard = `<div class="kb" aria-hidden="true">${["qwertyuıop", "asdfghjkl", "zxcvbnm"].map(l => `<div>${[...l].map(c => `<i>${c}</i>`).join("")}</div>`).join("")}<div><i class="sp"></i></div></div>`;
+const previewLong = t => `<footer class="dock up tall"><div class="row" style="justify-content:space-between"><span class="lab">${t.will}</span>${seg("g", 1)}</div>
+<div class="scroll" tabindex="0"><p class="trans long" lang="${t.lang === "tr" ? "de" : "tr"}">${theirs(t)}</p></div><div class="orig"><span class="one" lang="${t.lang}">${own(t)}</span>${btn("ghost", I.pen(18) + t.edit, "editor")}</div>
+<div class="tools">${btn("ghost", t.ask, "")}${btn("ghost", t.other2, "translating-long")}${btn("ghost", t.cmp, "")}</div>
+<div class="row">${btn("outline", I.copy(20) + t.copy, "")}${btn("primary grow", I.send(20) + t.send, "chat-long")}</div></footer>`;
+// the reader's own language is always whole, the other one starts short. open: the other language is open
+const longMsg = (p, author, open) => { const t = L[p]; return `<div class="msg long${author === p ? " mine" : ""}"><p class="big" lang="${t.lang}">${own(t)}</p><p class="small${open ? "" : " cut"}" lang="${t.lang === "tr" ? "de" : "tr"}">${theirs(t)}</p><button type="button" class="more" aria-expanded="${!!open}" data-more="${t.moreO}" data-less="${t.lessO}">${open ? t.lessO : t.moreO}</button><p class="meta">${I.mic(14)}08:40</p></div>`; };
 const loading = (t, label, note = "") => `<footer class="dock up"><div class="row"><span class="spin"></span><b>${label}</b></div>${note}</footer>`;
 const wave = [18, 40, 66, 34, 80, 100, 58, 30, 72, 92, 46, 24, 60, 84, 38, 20, 52, 76, 44, 22].map(h => `<i style="--h:${h}"></i>`).join("");
 const problem = (t, a, b, acts) => `<footer class="dock up"><div class="note bad"><b>${a}</b>${b ? `<br>${b}` : ""}</div><div class="row">${acts}</div></footer>`;
@@ -103,8 +126,13 @@ export const groups = [
   ["m2", "M2 Write, translate, copy", "write-translate.html", [
     ["empty", "Empty. In M2 this is always the background, because messages arrive in M3.", (p, t) => head(t) + blank(t) + idle(t)],
     ["typing", "Typing or editing. The dock rises and the field grows up to 6 lines.", (p, t) => head(t) + none(t) + typing(t)],
+    ["typing-long", "Long text in the small box: it stops at 6 lines and scrolls. The corner button opens the editor.", (p, t) => head(t) + none(t) + typing(t, own(t))],
+    ["editor", "Full-height editor. The corner button at the top makes it small again and keeps the text. The microphone arrives in M4.", (p, t) => editor(t)],
+    ["editor-keyboard", "The same with the phone's keyboard open: the bar with the translate button sits on top of it.", (p, t) => editor(t, 1)],
     ["translating", "Loading: the original stays visible.", (p, t) => head(t) + none(t) + loading(t, t.tring, `<p class="intro">${t.draft}</p>`)],
     ["preview", "Preview from Gemma, with the switch.", (p, t) => head(t) + none(t) + preview(t, "g")],
+    ["translating-long", "Loading a long text, with progress when it is translated in parts.", (p, t) => head(t) + none(t) + loading(t, t.tring, `<div class="bar" role="progressbar" aria-valuenow="67" aria-valuemin="0" aria-valuemax="100"><i style="--w:67%"></i></div><p class="intro">${t.part}</p>`)],
+    ["preview-long", "Preview of a long text: only the translation scrolls, the buttons stay in place.", (p, t) => head(t) + none(t) + previewLong(t)],
     ["preview-deepl", "Preview from DeepL. Switching back is instant, both results are kept.", (p, t) => head(t) + none(t) + preview(t, "d")],
     ["compare", "Both at once. Picking one returns to the preview.", (p, t) => head(t) + none(t) + `<footer class="dock up"><span class="lab">${t.cmpL}</span>${[["Gemma", t.gem, "preview"], ["DeepL", t.dee, "preview-deepl"]].map(([n, x, g]) => `<div class="opt"><p class="trans" style="font-size:17px" lang="${t.lang === "tr" ? "de" : "tr"}">${x}</p><div class="row"><span class="lab">${n}</span>${btn("outline", t.take, g)}</div></div>`).join("")}</footer>`],
     ["check-back", "Check back: the translation, translated back.", (p, t) => head(t) + none(t) + preview(t, "g", { back: 1 })],
@@ -117,14 +145,18 @@ export const groups = [
     ["chat-loading", "Loading.", (p, t) => head(t) + `<main class="list" aria-busy="true"><div class="sk"></div><div class="sk r"></div><div class="sk l"></div><div class="sk r"></div></main>` + idle(t)],
     ["sent", "Just sent. It appears at once and the dock closes.", (p, t) => head(t) + list(p, [...talk.slice(2), mineNew(p, t)]) + idle(t)],
     ["received", "The same moment on the other phone.", (p, t) => head(t) + list(p, [...talk.slice(2), theirsNew(p)]) + idle(t)],
+    ["chat-long", "The end of a long message you sent. Your own language is always whole. Only the other one starts short, at 2 lines.", (p, t) => head(t) + `<main class="list">${longMsg(p, p)}</main>` + idle(t)],
+    ["received-long", "The same message on the other phone, again whole in the reader's own language.", (p, t) => head(t) + `<main class="list">${longMsg(p, other(p))}</main>` + idle(t)],
+    ["received-long-other", "The other language opened. The same button shortens it again.", (p, t) => head(t) + `<main class="list">${longMsg(p, other(p), true)}</main>` + idle(t)],
     ["offline", "No connection: the message waits, dashed, and goes out later.", (p, t) => head(t) + `<p class="note warn" style="margin:10px 12px 0">${t.off}</p>` + list(p, talk.slice(3), bubble(p, mineNew(p, t), t.wait, " waiting")) + idle(t)],
     ["menu", "Tap or long-press a message. The two rating lines show only on messages you received.", (p, t) => head(t) + `<main class="list">${bubble(p, p === "b" ? talk[3] : talk[2], "", " picked")}<div class="menu" role="menu"><button type="button" data-go="chat">${I.copy(20)}${t.cT}</button><button type="button" data-go="chat">${I.copy(20)}${t.cB}</button><hr><button type="button" data-go="chat">${I.up(20)}${t.good}</button><button type="button" data-go="chat">${I.odd(20)}${t.odd}</button></div></main>` + idle(t)],
   ]],
   ["m4", "M4 Voice", "voice.html", [
     ["model-download", "First use: the speech model downloads once.", (p, t) => head(t) + chatty(p, 3) + `<footer class="dock up"><b>${t.dl}</b><div class="bar" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"><i style="--w:62%"></i></div><div class="orig"><span>${t.dl2}</span><span style="white-space:nowrap">${t.dlp}</span></div><div class="row">${btn("ghost", t.write, "typing")}</div></footer>`],
-    ["recording", "Recording. Bars follow the loudness. Stops by itself after 2 minutes.", (p, t) => head(t) + chatty(p, 3) + `<footer class="dock up"><p class="center lab">${t.listen}</p><div class="wave" aria-hidden="true">${wave}</div><p class="time">0:06</p><div class="row">${btn("outline", t.cancel, "chat")}${btn("primary grow", I.check(20) + t.done, "transcribing")}</div></footer>`],
+    ["recording", "Recording. Bars follow the loudness. Stops by itself after 5 minutes and keeps everything said.", (p, t) => head(t) + chatty(p, 3) + `<footer class="dock up"><p class="center lab">${t.listen}</p><div class="wave" aria-hidden="true">${wave}</div><p class="time">0:06</p><div class="row">${btn("outline", t.cancel, "chat")}${btn("primary grow", I.check(20) + t.done, "transcribing")}</div></footer>`],
     ["transcribing", "Loading: writing down what was said.", (p, t) => head(t) + chatty(p, 3) + loading(t, t.trans, `<p class="intro">${t.stay}</p>`)],
-    ["edit-heard", "The recognised text, ready to fix.", (p, t) => head(t) + chatty(p, 2) + typing(t, t.heard, `<div class="row" style="justify-content:space-between"><span class="lab">${t.check}</span>${btn("ghost", I.mic(18) + t.redo, "recording")}</div>`)],
+    ["transcribing-long", "After a long recording. Most of it was written down while speaking, so only the rest is left.", (p, t) => head(t) + chatty(p, 3) + loading(t, t.trans, `<div class="bar" role="progressbar" aria-valuenow="84" aria-valuemin="0" aria-valuemax="100"><i style="--w:84%"></i></div><p class="intro">${t.wrote}</p>`)],
+    ["edit-heard", "The recognised text, ready to fix. More than 6 lines open in m2/editor straight away.", (p, t) => head(t) + chatty(p, 2) + typing(t, t.heard, `<div class="row" style="justify-content:space-between"><span class="lab">${t.check}</span>${btn("ghost", I.mic(18) + t.redo, "recording")}</div>`)],
     ["nothing-heard", "Error: silence.", (p, t) => head(t) + chatty(p, 3) + problem(t, t.noHear, t.noHear2, btn("outline", t.write, "typing") + btn("primary grow", t.redo, "recording"))],
     ["mic-blocked", "Error: microphone not allowed.", (p, t) => head(t) + chatty(p, 3) + problem(t, t.noMic, t.noMic2, btn("outline", t.again, "recording") + btn("primary grow", t.write, "typing"))],
   ]],
@@ -142,6 +174,7 @@ export const groups = [
 ];
 export const desktop = [
   ["desk-chat", "m3", "Desktop conversation with a preview open. The dock floats, 720 px wide.", (p, t) => `<div class="app desk ${t.cls}" lang="${t.lang}">${side(t, "chat")}<div class="main">${list(p, talk.slice(1))}${preview(t, "g")}</div></div>`],
+  ["desk-editor", "m2", "Desktop editor: the text takes the whole height of the main area. Escape makes it small again.", (p, t) => `<div class="app desk ${t.cls}" lang="${t.lang}">${side(t, "chat")}<div class="main">${editor(t)}</div></div>`],
   ["desk-settings", "m5", "Desktop settings.", (p, t) => `<div class="app desk ${t.cls}" lang="${t.lang}">${side(t, "settings")}<div class="main">${settingsBody(t)}</div></div>`],
   ["desk-sign-in", "m1", "Desktop sign-in: the same card, centred.", (p, t) => app(p, sign(t))],
 ];
