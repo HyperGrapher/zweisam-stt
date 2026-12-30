@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { randomUUID } from "node:crypto";
 import { createLocalJWKSet, decodeJwt, jwtVerify } from "jose";
 import { afterEach, beforeAll, expect, test, vi } from "vitest";
 import { verifyPassword } from "./password";
@@ -12,7 +13,8 @@ import {
 	ISSUER,
 } from "./token";
 
-const PASSWORDS = { burak: "çok gizli bir söz", susi: "ganz geheimes Wort" };
+// Made up on every run. The first one has a letter that can be written two ways.
+const PASSWORDS = { burak: `ç${randomUUID()}`, susi: randomUUID() };
 let env: ServerEnv;
 let jwks: ReturnType<typeof createLocalJWKSet>;
 
@@ -139,7 +141,7 @@ test("a new password signs that person out, not the other", async () => {
 
 test("made-up cookies are refused", async () => {
 	const cookie = await createSession(env, "susi");
-	const other = { ...env, SESSION_SECRET: "another secret of enough length" };
+	const other = { ...env, SESSION_SECRET: randomUUID() };
 	expect(await readSession(env, undefined)).toBeNull();
 	expect(await readSession(env, "nonsense")).toBeNull();
 	expect(await readSession(other, cookie)).toBeNull();
