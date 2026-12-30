@@ -12,6 +12,7 @@ import { useKeepViewer } from "#/features/auth/viewer";
 import { Chat } from "#/features/chat/chat";
 import { SideMenu } from "#/features/chat/side-menu";
 import { useVisibleArea } from "#/features/dock/viewport";
+import { PushKeeper } from "#/features/phone/push-keeper";
 import { AvatarProvider } from "#/features/profile/avatar";
 import { SpeechEngineProvider } from "#/features/speech/speech-engine";
 
@@ -44,6 +45,7 @@ function App() {
 							<Outlet />
 						</div>
 					</div>
+					<PushKeeper />
 					<Toaster />
 				</SpeechEngineProvider>
 			</AvatarProvider>

@@ -11,9 +11,12 @@
 import type * as avatars from "../avatars.js";
 import type * as lib_limits from "../lib/limits.js";
 import type * as lib_person from "../lib/person.js";
+import type * as lib_push from "../lib/push.js";
 import type * as lib_scores from "../lib/scores.js";
 import type * as messages from "../messages.js";
 import type * as phrases from "../phrases.js";
+import type * as push from "../push.js";
+import type * as pushSend from "../pushSend.js";
 import type * as settings from "../settings.js";
 import type * as signIn from "../signIn.js";
 import type * as translate from "../translate.js";
@@ -35,9 +38,12 @@ declare const fullApi: ApiFromModules<{
   avatars: typeof avatars;
   "lib/limits": typeof lib_limits;
   "lib/person": typeof lib_person;
+  "lib/push": typeof lib_push;
   "lib/scores": typeof lib_scores;
   messages: typeof messages;
   phrases: typeof phrases;
+  push: typeof push;
+  pushSend: typeof pushSend;
   settings: typeof settings;
   signIn: typeof signIn;
   translate: typeof translate;

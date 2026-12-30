@@ -21,6 +21,10 @@ export default defineConfig({
 		nitro({
 			routeRules: {
 				"/**": { headers: crossOriginIsolation },
+				// A new version of it has to arrive at once.
+				"/sw.js": {
+					headers: { ...crossOriginIsolation, "Cache-Control": "no-cache" },
+				},
 				// The folder's name has the version in it, so files never change.
 				"/asr/**": {
 					headers: {

@@ -4,10 +4,12 @@ import { useEffect } from "react";
 import { NextIcon, SignOutIcon } from "#/components/icons";
 import { ROW_BUTTON, Rows, SubPage } from "#/components/sub-page";
 import { say } from "#/components/toaster";
+import { Alert } from "#/components/ui/alert";
 import { Button } from "#/components/ui/button";
 import { useSignOut } from "#/features/auth/sign-out";
 import { useCopy, useViewer } from "#/features/auth/viewer";
 import { ENGINE_NAME, EngineSwitch } from "#/features/dock/engine-switch";
+import { NotifyRow, useNotify } from "#/features/phone/notify-row";
 import { PhotoRow } from "#/features/profile/photo-row";
 import { useSpeedTest } from "#/features/speech/speech-engine";
 import { api } from "../../../convex/_generated/api";
@@ -24,6 +26,7 @@ export function SettingsPage() {
 	const setEngine = useMutation(api.settings.setEngine).withOptimisticUpdate(
 		(store, next) => store.setQuery(api.settings.get, {}, next),
 	);
+	const notify = useNotify();
 	const summary = useQuery(api.usage.summary, args);
 	const refresh = useMutation(api.usage.refresh);
 	useEffect(() => {
@@ -59,8 +62,14 @@ export function SettingsPage() {
 					<b className="flex-1 font-semibold">{t.names}</b>
 					<NextIcon size={20} />
 				</Link>
+				<NotifyRow notify={notify} />
 				<SpeedTest />
 			</Rows>
+			{notify.state === "blocked" && (
+				<Alert variant="warning" role="status" className="flex-none">
+					{t.notifyBlocked}
+				</Alert>
+			)}
 			<Button
 				variant="outline"
 				className="w-full flex-none"

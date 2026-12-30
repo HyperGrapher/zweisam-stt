@@ -3,6 +3,7 @@ import {
 	paginationResultValidator,
 } from "convex/server";
 import { v } from "convex/values";
+import { internal } from "./_generated/api";
 import { mutation, query } from "./_generated/server";
 import { MAX_TEXT, MAX_TRANSLATION } from "./lib/limits";
 import { langOf, partnerOf, requirePerson } from "./lib/person";
@@ -10,6 +11,8 @@ import { changeScore } from "./lib/scores";
 import schema, { engine } from "./schema";
 
 const MAX_UNREAD = 99;
+/** Who has the conversation open reads it in this time and isn't disturbed. */
+const PUSH_AFTER_MS = 2000;
 const { input } = schema.tables.messages.validator.fields;
 
 export const list = query({
@@ -74,13 +77,24 @@ export const send = mutation({
 			.withIndex("by_client_id", (q) => q.eq("clientId", args.clientId))
 			.unique();
 		if (known) return known._id;
-		return await ctx.db.insert("messages", {
+		const id = await ctx.db.insert("messages", {
 			...args,
 			original,
 			translated,
 			author,
 			sourceLang: langOf(author),
 		});
+		const device = await ctx.db
+			.query("pushSubscriptions")
+			.withIndex("by_person", (q) => q.eq("person", partnerOf(author)))
+			.first();
+		if (device) {
+			await ctx.scheduler.runAfter(PUSH_AFTER_MS, internal.pushSend.send, {
+				message: id,
+				attempt: 0,
+			});
+		}
+		return id;
 	},
 });
 

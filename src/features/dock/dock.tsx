@@ -21,9 +21,12 @@ const PANELS = {
 /** Everything between writing and copying happens here, without a new page. */
 export function Dock({
 	active,
+	onIdle,
 	onSend,
 }: {
 	active: boolean;
+	/** Whether nothing is being written, said or translated. */
+	onIdle: (idle: boolean) => void;
 	onSend: (message: Draft) => void;
 }) {
 	const viewer = useViewer();
@@ -52,6 +55,7 @@ export function Dock({
 		speech.talk();
 	};
 	const view = speech.state.phase === "off" ? mode : speech.state.phase;
+	useEffect(() => onIdle(view === "idle"), [onIdle, view]);
 	const field = useRef<HTMLTextAreaElement>(null);
 	const panel = useRef<HTMLElement>(null);
 	const box = useRef<HTMLButtonElement>(null);

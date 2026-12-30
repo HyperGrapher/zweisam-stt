@@ -24,7 +24,7 @@ convex/
   translate.ts         the public action, engine choice, limits
   translators/         gemma.ts, deepl.ts, types.ts
   phrases.ts  settings.ts  usage.ts  signIn.ts
-  push.ts              M6
+  push.ts  pushSend.ts  M6
 scripts/auth-setup.mjs
 public/asr/<commit>/   TinyASR files, M4
 src/
