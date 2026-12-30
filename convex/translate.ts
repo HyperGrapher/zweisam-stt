@@ -7,7 +7,7 @@ import {
 	internalQuery,
 	query,
 } from "./_generated/server";
-import { MAX_TEXT, MAX_TRANSLATION } from "./lib/limits";
+import { MAX_PHRASES, MAX_TEXT, MAX_TRANSLATION } from "./lib/limits";
 import { type Lang, langOf, type Person, requirePerson } from "./lib/person";
 import { engine, lang, person } from "./schema";
 import { translateWith } from "./translators";
@@ -15,7 +15,6 @@ import type { EngineId } from "./translators/types";
 import { today } from "./usage";
 
 const EARLIER = { messages: 6, characters: 1500 };
-const MAX_PHRASES = 200;
 const JOB_LIFETIME = 10 * 60_000;
 
 const failure = v.union(
@@ -216,16 +215,21 @@ export const run = action({
 
 /** For `pnpm translate:try`. Only from the command line, never from a browser. */
 export const tryOut = internalAction({
-	args: { text: v.string(), source: lang, engine },
+	args: {
+		text: v.string(),
+		source: lang,
+		engine,
+		phrases: v.optional(phrases),
+	},
 	returns: v.object({ answer: v.string(), ok: v.boolean(), ms: v.number() }),
-	handler: async (_ctx, { text, source, engine }) => {
+	handler: async (_ctx, { text, source, engine, phrases }) => {
 		const from = Date.now();
 		const output = await translateWith(engine, {
 			text,
 			source,
 			target: source === "tr" ? "de" : "tr",
 			earlier: [],
-			phrases: [],
+			phrases: phrases ?? [],
 		});
 		return {
 			ok: output.ok,

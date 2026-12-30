@@ -1,8 +1,19 @@
-import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
+import {
+	createFileRoute,
+	Outlet,
+	redirect,
+	useLocation,
+} from "@tanstack/react-router";
+import { useRef } from "react";
 import { Logo } from "#/components/logo";
 import { Toaster } from "#/components/toaster";
 import { ConvexWithAuth } from "#/features/auth/convex";
 import { useKeepViewer } from "#/features/auth/viewer";
+import { Chat } from "#/features/chat/chat";
+import { SideMenu } from "#/features/chat/side-menu";
+import { useVisibleArea } from "#/features/dock/viewport";
+import { AvatarProvider } from "#/features/profile/avatar";
+import { SpeechEngineProvider } from "#/features/speech/speech-engine";
 
 // Private and live, so only the browser draws it. The server still checks who
 // it is and sends strangers to the sign-in page at once.
@@ -19,10 +30,23 @@ export const Route = createFileRoute("/_app")({
 
 function App() {
 	useKeepViewer();
+	const page = useRef<HTMLDivElement>(null);
+	useVisibleArea(page);
+	const inChat = useLocation({ select: ({ pathname }) => pathname === "/" });
 	return (
 		<ConvexWithAuth>
-			<Outlet />
-			<Toaster />
+			<AvatarProvider>
+				<SpeechEngineProvider>
+					<div ref={page} className="fixed inset-x-0 top-0 flex h-dvh">
+						<SideMenu />
+						<div className="relative min-w-0 flex-1">
+							<Chat active={inChat} />
+							<Outlet />
+						</div>
+					</div>
+					<Toaster />
+				</SpeechEngineProvider>
+			</AvatarProvider>
 		</ConvexWithAuth>
 	);
 }

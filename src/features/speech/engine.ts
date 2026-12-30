@@ -11,8 +11,14 @@ const MAX_PAGES = 4096;
 const STACK = 1 << 20;
 /** Checks before sleeping, because the next step usually comes at once. */
 export const SPIN = 2000;
-/** 1 is the fastest search. */
+/** How widely it searches. 1 is the fastest, but then names have no effect. */
 const BEAM = 1;
+const BEAM_WITH_NAMES = 4;
+/**
+ * How much the names count. On recorded sentences they never won with the
+ * library's own weight, and with 10 it heard names that nobody said.
+ */
+const NAME_SCORE = 3;
 
 type Fn = (...args: number[]) => number;
 interface Exports {
@@ -180,12 +186,18 @@ export async function createEngine(
 		listen(lang: Lang, names: readonly string[] = []) {
 			const file = lendText(lang, (code) =>
 				check((error, length) =>
-					x.tinyasr_file_new(models, code, BEAM, error, length),
+					x.tinyasr_file_new(
+						models,
+						code,
+						names.length > 0 ? BEAM_WITH_NAMES : BEAM,
+						error,
+						length,
+					),
 				),
 			);
 			if (names.length > 0) {
 				lendText(names.join(", "), (title) =>
-					x.tinyasr_file_set_context(file, title, 0, 0, 0),
+					x.tinyasr_file_set_context(file, title, 0, 0, NAME_SCORE),
 				);
 			}
 			let text = "";

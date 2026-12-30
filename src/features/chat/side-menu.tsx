@@ -1,12 +1,18 @@
+import { Link } from "@tanstack/react-router";
 import { Brand } from "#/components/brand";
-import { ChatIcon, SignOutIcon } from "#/components/icons";
+import {
+	ChatIcon,
+	SettingsIcon,
+	SignOutIcon,
+	WordsIcon,
+} from "#/components/icons";
 import { useSignOut } from "#/features/auth/sign-out";
 import { useCopy } from "#/features/auth/viewer";
 
 const ITEM =
-	"flex min-h-11.5 cursor-pointer items-center gap-3 rounded-sm px-3 text-left font-semibold transition-colors duration-150";
+	"flex min-h-11.5 cursor-pointer items-center gap-3 rounded-sm px-3 text-left font-semibold transition-colors duration-150 not-aria-[current=page]:hover:bg-muted aria-[current=page]:bg-primary-tint aria-[current=page]:text-primary";
 
-/** From 1024 px. Names and settings join in M5. */
+/** From 1024 px. */
 export function SideMenu() {
 	const t = useCopy();
 	const { busy, signOut } = useSignOut();
@@ -15,18 +21,23 @@ export function SideMenu() {
 			<div className="px-2 pb-4">
 				<Brand size={34} />
 			</div>
-			<span
-				aria-current="page"
-				className={`${ITEM} cursor-default bg-primary-tint text-primary`}
-			>
+			<Link to="/" activeOptions={{ exact: true }} className={ITEM}>
 				<ChatIcon />
 				{t.chat}
-			</span>
+			</Link>
+			<Link to="/names" className={ITEM}>
+				<WordsIcon />
+				{t.names}
+			</Link>
+			<Link to="/settings" className={ITEM}>
+				<SettingsIcon />
+				{t.settings}
+			</Link>
 			<button
 				type="button"
 				aria-disabled={busy}
 				onClick={signOut}
-				className={`${ITEM} mt-auto hover:bg-muted`}
+				className={`${ITEM} mt-auto`}
 			>
 				<SignOutIcon />
 				{t.signOut}

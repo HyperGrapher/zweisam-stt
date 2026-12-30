@@ -1,5 +1,6 @@
 // Translates docs/plan/sentences.json with both engines and prints the answers.
 //   pnpm translate:try          the twelve sentences
+//   pnpm translate:try --names  one sentence without and with a pet name in the list
 //   pnpm translate:try --long   one text of about 5,000 characters
 // Uses the keys of your Convex development deployment, and some of the allowance.
 import { execFileSync } from "node:child_process";
@@ -25,8 +26,11 @@ function checkNumbers(answer) {
 	return `missing: ${missing.join(" ") || "none"}, doubled: ${doubled.join(" ") || "none"}`;
 }
 
-/** @param {string} text @param {string} source @param {string} engine */
-function translate(text, source, engine) {
+/**
+ * @param {string} text @param {string} source @param {string} engine
+ * @param {{ tr: string, de: string }[]} [phrases]
+ */
+function translate(text, source, engine, phrases) {
 	const output = execFileSync(
 		"pnpm",
 		[
@@ -34,11 +38,25 @@ function translate(text, source, engine) {
 			"convex",
 			"run",
 			"translate:tryOut",
-			JSON.stringify({ text, source, engine }),
+			JSON.stringify({ text, source, engine, phrases }),
 		],
 		{ encoding: "utf8", stdio: ["ignore", "pipe", "inherit"] },
 	);
 	return JSON.parse(output.slice(output.indexOf("{")));
+}
+
+if (process.argv.includes("--names")) {
+	const text = "Günaydın Pıtırcık, iyi uyudun mu?";
+	console.log(`\ntr             ${text}`);
+	for (const engine of ["gemma", "deepl"]) {
+		for (const phrases of [[], [{ tr: "Pıtırcık", de: "Mäuschen" }]]) {
+			const { answer } = translate(text, "tr", engine, phrases);
+			console.log(
+				`${engine} ${phrases.length ? "with   " : "without"}  ${answer}`,
+			);
+		}
+	}
+	process.exit();
 }
 
 const texts = long

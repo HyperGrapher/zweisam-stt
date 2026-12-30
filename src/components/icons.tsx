@@ -44,6 +44,17 @@ export const OddIcon = icon(
 		<path d="M8 16c2-2 6 1 8-1M9 9h.01M15 9h.01" />
 	</>,
 );
+export const SettingsIcon = icon(
+	<>
+		<path d="M4 7h9M17 7h3M4 17h3M11 17h9" />
+		<circle cx="15" cy="7" r="2" />
+		<circle cx="9" cy="17" r="2" />
+	</>,
+);
+export const BackIcon = icon(<path d="m15 5-7 7 7 7" />);
+export const NextIcon = icon(<path d="m9 5 7 7-7 7" />);
+export const PlusIcon = icon(<path d="M12 5v14M5 12h14" />);
+export const WordsIcon = icon(<path d="M4 6h16M4 12h16M4 18h9" />);
 export const CheckIcon = icon(<path d="m5 13 4 4L19 7" />);
 export const PenIcon = icon(<path d="M4 20h4L19 9l-4-4L4 16z" />);
 export const ChatIcon = icon(<path d="M4 5h16v11H9l-5 4z" />);

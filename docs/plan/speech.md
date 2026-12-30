@@ -46,7 +46,7 @@ type FromWorker =
 - **Work while the person speaks.** Send one second of sound at a time to the worker during the recording and call `_push` and `_next` right away. The engine writes in blocks of about 20 seconds, so after a 3-minute recording only the last block is left instead of all three minutes. Don't show this text while recording.
 - If the phone is slower than speech, the rest waits in a queue. Show how much is written, as in `m4/transcribing-long`.
 - Join the words with a space unless `join` is true.
-- Give `_set_context` the names and pet names from the phrase list in the person's own language, as the title argument.
+- Give `_set_context` (weight 3, with `beam` 4, see `progress.md`) the names and pet names from the phrase list in the person's own language, as the title argument.
 
 **`recorder.ts`** opens the microphone when the person taps, records at the device's own rate, turns it into 16 kHz mono in an AudioWorklet and reports the loudness for the bars. Create or resume the `AudioContext` inside the tap, or iPhones stay silent. Ask for sound without echo cancellation, noise suppression and automatic gain, as the example does. Stop the tracks as soon as recording ends, so the phone's microphone sign goes off. Longest recording: 5 minutes (`MAX_RECORDING`). Show the time left for the last 30 seconds, then stop and keep everything. Keep the screen on with a wake lock while recording, because a phone that locks itself ends the recording.
 

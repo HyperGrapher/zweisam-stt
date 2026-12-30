@@ -6,10 +6,11 @@ export const failure = (reason: TranslateFailure): TranslateOutput => ({
 });
 
 /**
- * Sends JSON and waits for the whole answer, at most `ms`. Gives the status and
+ * Sends JSON, or only asks if there is no `body`, and waits for the whole
+ * answer, at most `ms`. Gives the status and
  * the parsed body, or why there is none. Never logs what was sent or received.
  */
-export async function postJson(
+export async function askJson(
 	url: string,
 	authorization: string,
 	body: unknown,
@@ -28,12 +29,12 @@ export async function postJson(
 	const answer = (async () => {
 		try {
 			const response = await fetch(url, {
-				method: "POST",
+				method: body === undefined ? "GET" : "POST",
 				headers: {
 					Authorization: authorization,
 					"Content-Type": "application/json",
 				},
-				body: JSON.stringify(body),
+				body: body === undefined ? undefined : JSON.stringify(body),
 				signal: abort.signal,
 			});
 			const text = await response.text();

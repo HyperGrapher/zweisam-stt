@@ -83,4 +83,12 @@ test("Turkish endings of the time", () => {
 	expect(written("2:40", "3:10")).toBe("3:10 sürenin 2:40'ı yazıldı");
 	expect(written("0:20", "0:50")).toBe("0:50 sürenin 0:20'si yazıldı");
 	expect(written("1:36", "2:00")).toBe("2:00 sürenin 1:36'sı yazıldı");
+	expect(written("3:00", "3:10")).toBe("3:10 sürenin 3:00'ı yazıldı");
+	const { quota } = copy.tr;
+	expect(quota(12_480, 1_000_000)).toBe(
+		"DeepL hakkı: 1.000.000 karakterin 12.480'i kullanıldı",
+	);
+	expect(quota(500, 1000)).toContain("500'ü");
+	expect(quota(20_000, 1000)).toContain("20.000'i");
+	expect(quota(70, 1000)).toContain("70'i");
 });

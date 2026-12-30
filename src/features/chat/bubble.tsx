@@ -9,6 +9,7 @@ import {
 } from "react";
 import { MicIcon } from "#/components/icons";
 import { useCopy, useViewer } from "#/features/auth/viewer";
+import { Avatar } from "#/features/profile/avatar";
 import { cn } from "#/lib/utils";
 import type { Doc } from "../../../convex/_generated/dataModel";
 import type { Person } from "../../../convex/lib/person";
@@ -18,6 +19,9 @@ import type { Unsent } from "./outbox";
 export type Message = Doc<"messages"> | Unsent;
 export const timeOf = (message: Message) =>
 	"at" in message ? message.at : message._creationTime;
+
+export const authorOf = (message: Message, me: Person): Person =>
+	"at" in message ? me : message.author;
 
 /** Which messages are open. Only while the app is open. */
 const opened = new Set<string>();
@@ -36,6 +40,7 @@ export type Pick = (key: string, y: number | undefined) => void;
 export const Bubble = memo(function Bubble({
 	message,
 	me,
+	last,
 	waiting,
 	picked,
 	focusable,
@@ -45,6 +50,8 @@ export const Bubble = memo(function Bubble({
 }: {
 	message: Message;
 	me: Person;
+	/** The last one in a row by the same person, with the picture. */
+	last: boolean;
 	waiting: boolean;
 	picked: boolean;
 	focusable: boolean;
@@ -54,7 +61,8 @@ export const Bubble = memo(function Bubble({
 }) {
 	const t = useCopy();
 	const { lang } = useViewer();
-	const mine = "at" in message || message.author === me;
+	const author = authorOf(message, me);
+	const mine = author === me;
 	const own = mine ? message.original : message.translated;
 	const other = mine ? message.translated : message.original;
 	const otherLang = lang === "tr" ? "de" : "tr";
@@ -81,8 +89,8 @@ export const Bubble = memo(function Bubble({
 			className={cn(
 				"relative max-w-[86%] rounded-xl px-3.5 pt-2.5 pb-2 [overflow-wrap:anywhere] transition-[background-color,color,outline-color] duration-200 [-webkit-touch-callout:none] lg:max-w-[70%] pointer-coarse:select-none",
 				mine
-					? "self-end rounded-br-[5px]"
-					: "self-start rounded-bl-[5px] bg-partner-tint",
+					? "mr-10 self-end rounded-br-[5px]"
+					: "ml-10 self-start rounded-bl-[5px] bg-partner-tint",
 				mine &&
 					(waiting
 						? "border border-dashed border-primary bg-card"
@@ -101,6 +109,16 @@ export const Bubble = memo(function Bubble({
 				{message.input === "voice" && <MicIcon size={14} />}
 				{waiting ? t.waiting : timeLabel(timeOf(message), lang)}
 			</p>
+			{last && (
+				<Avatar
+					person={author}
+					size={32}
+					className={cn(
+						"absolute bottom-0",
+						mine ? "left-[calc(100%+8px)]" : "right-[calc(100%+8px)]",
+					)}
+				/>
+			)}
 			{children}
 		</div>
 	);

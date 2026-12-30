@@ -15,7 +15,7 @@ import { Skeleton } from "#/components/ui/skeleton";
 import { useCopy, useViewer } from "#/features/auth/viewer";
 import { api } from "../../../convex/_generated/api";
 import type { Person } from "../../../convex/lib/person";
-import { Bubble, type Message, type Pick, timeOf } from "./bubble";
+import { authorOf, Bubble, type Message, type Pick, timeOf } from "./bubble";
 import { dayLabel, dayOf } from "./days";
 import { MessageMenu } from "./message-menu";
 import type { Unsent } from "./outbox";
@@ -23,16 +23,20 @@ import { usePlace } from "./use-place";
 import { useRead } from "./use-read";
 
 const PAGE = 30;
+const NOTHING: readonly string[] = [];
 /** Older messages load before the top is reached. */
 const EARLY = 1200;
 const LIST =
 	"min-h-0 flex-1 overflow-x-hidden overflow-y-auto overscroll-contain [overflow-anchor:none] outline-none";
 
 export function MessageList({
+	active,
 	me,
 	unsent,
 	waiting,
 }: {
+	/** Whether the conversation is on screen. */
+	active: boolean;
 	me: Person;
 	unsent: readonly Unsent[];
 	waiting: boolean;
@@ -56,6 +60,7 @@ export function MessageList({
 	if (messages.length > 0) {
 		return (
 			<Messages
+				active={active}
 				me={me}
 				messages={messages}
 				waiting={waiting}
@@ -68,12 +73,14 @@ export function MessageList({
 }
 
 function Messages({
+	active,
 	me,
 	messages,
 	waiting,
 	more,
 	loadOlder,
 }: {
+	active: boolean;
 	me: Person;
 	messages: readonly Message[];
 	waiting: boolean;
@@ -106,7 +113,7 @@ function Messages({
 		toggle,
 		below,
 	} = usePlace(ref, keys, unread[0]);
-	useRead(ref, unread);
+	useRead(ref, active ? unread : NOTHING);
 
 	const older = useRef(loadOlder);
 	older.current = loadOlder;
@@ -150,6 +157,12 @@ function Messages({
 						const itsDay = dayOf(timeOf(message));
 						const first = itsDay !== day;
 						day = itsDay;
+						const next = messages[index + 1];
+						// One picture for messages in a row, beside the last one.
+						const last =
+							!next ||
+							authorOf(next, me) !== authorOf(message, me) ||
+							dayOf(timeOf(next)) !== itsDay;
 						const isPicked = picked?.key === message.clientId;
 						return (
 							<Fragment key={message.clientId}>
@@ -161,6 +174,7 @@ function Messages({
 								<Bubble
 									message={message}
 									me={me}
+									last={last}
 									waiting={waiting && "at" in message}
 									picked={isPicked}
 									focusable={index === messages.length - 1}

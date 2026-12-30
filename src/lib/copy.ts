@@ -14,9 +14,25 @@ const TURKISH_ENDING = [
 	"u",
 ] as const;
 // 10, 20, 30 ... by the word for the ten.
-const TURKISH_TENS = ["ı", "u", "si", "u", "ı", "si"] as const;
-const turkishEnding = (number: number) =>
-	number % 10 === 0 ? TURKISH_TENS[number / 10] : TURKISH_ENDING[number % 10];
+const TURKISH_TENS = [
+	"ı",
+	"u",
+	"si",
+	"u",
+	"ı",
+	"si",
+	"ı",
+	"i",
+	"i",
+	"ı",
+] as const;
+/** By the last word of the number when it is spoken. */
+function turkishEnding(number: number): string {
+	if (number % 10 !== 0 || number === 0) return TURKISH_ENDING[number % 10];
+	if (number % 100 !== 0) return TURKISH_TENS[(number / 10) % 10];
+	if (number % 1000 !== 0) return "ü"; // yüz
+	return number % 1_000_000 === 0 ? "u" : "i"; // milyon, bin
+}
 
 /** All text on screen, in both languages. The wording comes from the mockups. */
 const tr = {
@@ -79,7 +95,7 @@ const tr = {
 
 	translating: "Almancaya çevriliyor",
 	parts: (done: number, total: number) =>
-		`${total} bölümden ${done}'${TURKISH_ENDING[done % 10]} çevrildi`,
+		`${total} bölümden ${done}'${turkishEnding(done)} çevrildi`,
 
 	willRead: "Susi bunu okuyacak",
 	engine: "Çevirmen",
@@ -113,6 +129,41 @@ const tr = {
 		gemma: "Gemma'nın bugünkü ücretsiz hakkı doldu. Şimdi DeepL çeviriyor.",
 		deepl: "DeepL'in ücretsiz hakkı doldu. Şimdi Gemma çeviriyor.",
 	},
+
+	settings: "Ayarlar",
+	back: "Geri",
+	names: "İsimler ve sözler",
+	namesIntro: "Konuşma tanıma ve çeviri bu sözleri tanır.",
+	add: "Ekle",
+	turkish: "Türkçe",
+	german: "Almanca",
+	note: "Not (isteğe bağlı)",
+	save: "Kaydet",
+	delete: "Sil",
+	wordDeleted: "Söz silindi",
+	listFull: "Liste dolu. En fazla 200 söz olabilir.",
+	notSaved: "Kaydedilemedi",
+	noNames: "Henüz söz yok",
+	noNamesText:
+		"Birbirinize taktığınız isimleri ekle, çeviri onları doğru yazsın.",
+	whoTranslates: "Mesajlarımı kim çevirsin?",
+	whoIsBetter: "Hangisi daha iyi çeviriyor?",
+	score: (good: number, odd: number) => `${good} güzel, ${odd} tuhaf`,
+	quota: (used: number, limit: number) =>
+		`DeepL hakkı: ${limit.toLocaleString("tr")} karakterin ${used.toLocaleString("tr")}'${turkishEnding(used)} kullanıldı`,
+	speech: "Konuşma tanıma",
+	speedTest: "Hız testi",
+	speed: (seconds: string) =>
+		`10 saniyelik konuşma ${seconds} saniyede yazıldı`,
+	testing: "Test ediliyor",
+	speechMissing: "Önce sohbette mikrofona dokun.",
+	myPhoto: "Fotoğrafım",
+	choosePhoto: "Fotoğraf seç",
+	changePhoto: "Değiştir",
+	removePhoto: "Kaldır",
+	adjustPhoto: "Fotoğrafı ayarla",
+	zoom: "Yakınlaştır",
+	photoFailed: "Fotoğraf kaydedilemedi",
 };
 
 /** Every language has exactly the Turkish keys, checked by the compiler. */
@@ -213,6 +264,41 @@ const de: Copy = {
 			"Gemmas Gratis-Kontingent ist für heute aufgebraucht. Jetzt übersetzt DeepL.",
 		deepl: "DeepLs Gratis-Kontingent ist aufgebraucht. Jetzt übersetzt Gemma.",
 	},
+
+	settings: "Einstellungen",
+	back: "Zurück",
+	names: "Namen und Wörter",
+	namesIntro: "Spracherkennung und Übersetzung kennen diese Wörter.",
+	add: "Hinzufügen",
+	turkish: "Türkisch",
+	german: "Deutsch",
+	note: "Notiz (optional)",
+	save: "Speichern",
+	delete: "Löschen",
+	wordDeleted: "Eintrag gelöscht",
+	listFull: "Die Liste ist voll. Mehr als 200 Wörter gehen nicht.",
+	notSaved: "Konnte nicht gespeichert werden",
+	noNames: "Noch keine Wörter",
+	noNamesText:
+		"Trag eure Kosenamen ein, damit die Übersetzung sie richtig schreibt.",
+	whoTranslates: "Wer übersetzt meine Nachrichten?",
+	whoIsBetter: "Wer übersetzt besser?",
+	score: (good, odd) => `${good} gut, ${odd} komisch`,
+	quota: (used, limit) =>
+		`DeepL: ${used.toLocaleString("de")} von ${limit.toLocaleString("de")} Zeichen verbraucht`,
+	speech: "Spracherkennung",
+	speedTest: "Tempo testen",
+	speed: (seconds) =>
+		`10 Sekunden Sprache in ${seconds} Sekunden aufgeschrieben`,
+	testing: "Wird getestet",
+	speechMissing: "Tipp zuerst im Chat aufs Mikrofon.",
+	myPhoto: "Mein Foto",
+	choosePhoto: "Foto auswählen",
+	changePhoto: "Ändern",
+	removePhoto: "Entfernen",
+	adjustPhoto: "Foto anpassen",
+	zoom: "Vergrößern",
+	photoFailed: "Das Foto konnte nicht gespeichert werden",
 };
 
 export const copy: Readonly<Record<Lang, Copy>> = { tr, de };

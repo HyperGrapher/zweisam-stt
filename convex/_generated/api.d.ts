@@ -8,9 +8,12 @@
  * @module
  */
 
+import type * as avatars from "../avatars.js";
 import type * as lib_limits from "../lib/limits.js";
 import type * as lib_person from "../lib/person.js";
+import type * as lib_scores from "../lib/scores.js";
 import type * as messages from "../messages.js";
+import type * as phrases from "../phrases.js";
 import type * as settings from "../settings.js";
 import type * as signIn from "../signIn.js";
 import type * as translate from "../translate.js";
@@ -29,9 +32,12 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  avatars: typeof avatars;
   "lib/limits": typeof lib_limits;
   "lib/person": typeof lib_person;
+  "lib/scores": typeof lib_scores;
   messages: typeof messages;
+  phrases: typeof phrases;
   settings: typeof settings;
   signIn: typeof signIn;
   translate: typeof translate;

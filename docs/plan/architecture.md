@@ -100,6 +100,8 @@ The author always comes from the token, never from an argument. `sourceLang` fol
 | `phrases.list/save/remove` | query, mutations | up to 200 rows, 80 characters per field |
 | `settings.get/setEngine` | query, mutation | default engine is `gemma` |
 | `usage.summary` | query | scores per engine, characters used at DeepL |
+| `usage.refresh` | mutation | asks DeepL for its number, at most once an hour |
+| `avatars.get/upload/remove` | query, action, mutation | profile pictures in Convex file storage, small JPEGs |
 | `signIn.*` | internal use by our server | see [sign-in.md](sign-in.md) |
 
 `direction: "check"` translates the finished text back into the writer's own language with the same engine. That's the "Ne diyor?" / "Was steht da?" button.
