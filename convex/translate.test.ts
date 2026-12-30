@@ -3,7 +3,7 @@ import { convexTest } from "convex-test";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { api } from "./_generated/api";
 import schema from "./schema";
-import { stripQuotes } from "./translators/gemma";
+import { dropNewEmoji, stripQuotes } from "./translators/gemma";
 import type { EngineId } from "./translators/types";
 
 const modules = import.meta.glob("./**/*.ts");
@@ -297,6 +297,14 @@ test("quotation marks around the answer go, the writer's own stay", () => {
 	expect(stripQuotes("Merhaba", '"Hallo"')).toBe("Hallo");
 	expect(stripQuotes('"Merhaba"', '"Hallo"')).toBe('"Hallo"');
 	expect(stripQuotes("Merhaba", 'Er sagte "Hallo"')).toBe('Er sagte "Hallo"');
+});
+
+test("emoji that nobody wrote go, the writer's own stay", () => {
+	expect(dropNewEmoji("Canım", "Schatz. ❤️\nBis dann! 😋👩‍❤️‍👨👍🏽")).toBe(
+		"Schatz.\nBis dann!",
+	);
+	expect(dropNewEmoji("Canım 😘", "Schatz 😘")).toBe("Schatz 😘");
+	expect(dropNewEmoji("Saat 8", "Um 8 Uhr, #1")).toBe("Um 8 Uhr, #1");
 });
 
 test("each of us has an own default engine", async () => {
