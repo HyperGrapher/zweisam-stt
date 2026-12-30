@@ -1,21 +1,27 @@
-import { defineConfig } from 'vite'
-import { devtools } from '@tanstack/devtools-vite'
+import tailwindcss from "@tailwindcss/vite";
+import { devtools } from "@tanstack/devtools-vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import viteReact from "@vitejs/plugin-react";
+import { nitro } from "nitro/vite";
+import { defineConfig } from "vite";
 
-import { tanstackStart } from '@tanstack/react-start/plugin/vite'
+// Threads for the speech recognition need both, on every page and file.
+const crossOriginIsolation = {
+	"Cross-Origin-Opener-Policy": "same-origin",
+	"Cross-Origin-Embedder-Policy": "require-corp",
+};
 
-import viteReact from '@vitejs/plugin-react'
-import tailwindcss from '@tailwindcss/vite'
-import { nitro } from 'nitro/vite'
-
-const config = defineConfig({
-  resolve: { tsconfigPaths: true },
-  plugins: [
-    devtools(),
-    nitro({ rollupConfig: { external: [/^@sentry\//] } }),
-    tailwindcss(),
-    tanstackStart(),
-    viteReact(),
-  ],
-})
-
-export default config
+export default defineConfig({
+	resolve: { tsconfigPaths: true },
+	// In development Vite serves the files itself, without Nitro's rules.
+	server: { headers: crossOriginIsolation },
+	plugins: [
+		devtools(),
+		nitro({
+			routeRules: { "/**": { headers: crossOriginIsolation } },
+		}),
+		tailwindcss(),
+		tanstackStart(),
+		viteReact(),
+	],
+});
