@@ -1,7 +1,8 @@
-import { type RefObject, useEffect, useRef } from "react";
+import { type RefObject, useEffect, useMemo, useRef } from "react";
 import { MicIcon } from "#/components/icons";
 import { Button } from "#/components/ui/button";
 import { useCopy, useViewer } from "#/features/auth/viewer";
+import { usePhrases } from "#/features/names/use-phrases";
 import { SpeechPanel } from "#/features/speech/speech-panel";
 import { type Speech, useSpeech } from "#/features/speech/use-speech";
 import { Compare, Failed, Preview, Translating } from "./panels";
@@ -18,20 +19,33 @@ const PANELS = {
 };
 
 /** Everything between writing and copying happens here, without a new page. */
-export function Dock({ onSend }: { onSend: (message: Draft) => void }) {
-	const person = useViewer().person ?? "burak";
+export function Dock({
+	active,
+	onSend,
+}: {
+	active: boolean;
+	onSend: (message: Draft) => void;
+}) {
+	const viewer = useViewer();
+	const person = viewer.person ?? "burak";
+	const phrases = usePhrases();
 	const dock = useDock(person, onSend);
 	const { mode, text } = dock.state;
 	/** Where the cursor goes when the text box opens. At the end without one. */
 	const cursor = useRef<number>(undefined);
 	const target = useRef<Selection>(undefined);
-	const speech = useSpeech((spoken) => {
+	const names = useMemo(
+		() => phrases?.map((phrase) => phrase[viewer.lang]) ?? [],
+		[phrases, viewer.lang],
+	);
+	const speech = useSpeech({ active, names, onText });
+	function onText(spoken: string) {
 		const at = target.current;
 		// A long text is read from its beginning.
 		if (at) cursor.current = insert(text, spoken, at).cursor;
 		else cursor.current = isLong(spoken) ? 0 : undefined;
 		dock.dispatch({ type: "heard", text: spoken, at });
-	});
+	}
 	const talk = (at?: Selection) => {
 		target.current = at;
 		cursor.current = at?.end;
@@ -59,6 +73,7 @@ export function Dock({ onSend }: { onSend: (message: Draft) => void }) {
 	}, [view]);
 
 	useEffect(() => {
+		if (!active) return;
 		const onKey = (event: KeyboardEvent) => {
 			if (event.key !== "Escape") return;
 			// What is being said right now is never thrown away by a key.
@@ -67,7 +82,7 @@ export function Dock({ onSend }: { onSend: (message: Draft) => void }) {
 		};
 		window.addEventListener("keydown", onKey);
 		return () => window.removeEventListener("keydown", onKey);
-	}, [dock, speech, view, mode]);
+	}, [active, dock, speech, view, mode]);
 
 	if (speech.state.phase !== "off") {
 		return (

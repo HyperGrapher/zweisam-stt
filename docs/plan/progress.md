@@ -8,8 +8,8 @@ Update this in every milestone PR: the date, the PR, anything done differently f
 | M1 Sign-in | done and live, 30 December 2026 | [#3](https://github.com/HyperGrapher/zweisam-stt/pull/3) | Sign-in, session, Convex token, limits, motion |
 | M2 Write, translate, copy | done, 30 December 2026 | [#5](https://github.com/HyperGrapher/zweisam-stt/pull/5) | Dock, editor, both translators, compare, check back, copy |
 | M3 Conversation | done, 30 December 2026 | [#7](https://github.com/HyperGrapher/zweisam-stt/pull/7) | Messages, outbox, long texts, menu, ratings |
-| M4 Voice | built, 30 December 2026. Times on both phones are open | [#8](https://github.com/HyperGrapher/zweisam-stt/pull/8) | Speech engine on the phone, recorder, speed test |
-| M5 Names and settings | not started | | |
+| M4 Voice | done, 30 December 2026. Times on both phones are open | [#8](https://github.com/HyperGrapher/zweisam-stt/pull/8) | Speech engine on the phone, recorder, speed test |
+| M5 Names and settings | built, 30 December 2026 | [#9](https://github.com/HyperGrapher/zweisam-stt/pull/9) | Name list, settings, scores, speed test, profile pictures |
 | M6 Install and notifications | not started | | |
 
 ## Differences from the plan
@@ -95,7 +95,27 @@ Waiting time after the tap on "Bitir" / "Fertig":
 | S7 Edge | | |
 | Susi's iPhone | | |
 
+**M5**
+
+- **Profile pictures**, asked for by Burak on 30 December 2026. There is one beside the last message in a row, for both people, and the first letter in the person's colour until there is a photo. It is chosen in the settings, moved and zoomed there, and only a 320-pixel JPEG goes to Convex file storage. Drawing it again on the phone also removes where and when the photo was taken. The old file is deleted when a new one comes.
+- The upload is an action (`avatars.upload`), not Convex's upload address. So the server checks who it is, the size and that it is a JPEG before anything is stored.
+- A stored picture has an address that nobody can guess, but whoever has the address can open it without signing in. That is how Convex file storage works.
+- Names had no effect on the speech recognition with the settings from M4. With names in the list it now searches wider (`beam` 4 instead of 1) and gives names a weight of 3. Tried first on 3 recorded sentences: with the library's own weight no name won, with 10 it heard names nobody said. Then 2, 3 and 4 on 24 sentences and on noise: none of them added a name nobody said, and 3 changed the fewest other words while still finding the names. It takes about 18% longer, no matter how long the list is. An empty list costs nothing.
+- DeepL gets a pair also when Turkish adds an ending ("aşkımın"), and with Turkish capitals ("AŞKIM").
+- The scores are kept as numbers in a small table, so nobody has to read all messages to count them. Ratings from before M5 are counted in.
+- The conversation stays in place underneath the names and the settings, so unfinished text, a translation or a download isn't lost. Messages count as read only while the conversation is on screen. A recording ends when another page opens, and what was said is kept.
+- The default translator is now one and the same setting in the dock and in the settings page.
+- Not in the mockups, so worded by us: "Sil" / "Löschen", "Söz silindi" / "Eintrag gelöscht", "Kaydedilemedi" / "Konnte nicht gespeichert werden", the note about a full list, "Test ediliyor" / "Wird getestet", "Önce sohbette mikrofona dokun." / "Tipp zuerst im Chat aufs Mikrofon.", and everything about the photo.
+- The switch for notifications comes with M6.
+
+One example for each kind of name:
+
+- Speech, with a real recording: "Es ist Martellis fünftes CEP" without a list, "Martellys fünftes CEP" with "Martellys" in it. `engine.test.ts` checks this.
+- Translation: `pnpm translate:try --names` shows a sentence without and with a pet name. It needs the real keys, so Burak runs it.
+
 ## Open for Burak
+
+- M5: add your pet names together with Susi, choose a photo on each phone, and run `pnpm translate:try --names`.
 
 - M2: let Susi judge the German, and check the editor with the keyboard open on both phones.
 - M3: send a few messages between both phones, and turn on flight mode once.

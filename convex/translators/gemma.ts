@@ -1,4 +1,4 @@
-import { checkAnswer, failure, postJson } from "./request";
+import { askJson, checkAnswer, failure } from "./request";
 import type { TranslateInput, Translator } from "./types";
 
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -90,7 +90,7 @@ export const gemma: Translator = async (input) => {
 		return failure("unavailable");
 	}
 
-	const answer = await postJson(
+	const answer = await askJson(
 		`https://api.cloudflare.com/client/v4/accounts/${account}/ai/v1/chat/completions`,
 		`Bearer ${token}`,
 		{

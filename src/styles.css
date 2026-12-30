@@ -233,6 +233,14 @@
 		}
 	}
 
+	.page-in {
+		animation: page-in 220ms var(--ease-soft) backwards;
+	}
+
+	.veil {
+		animation: veil 200ms ease-out backwards;
+	}
+
 	.editor-in {
 		animation: editor-in 220ms var(--ease-soft) backwards;
 	}
@@ -369,6 +377,19 @@
 	from {
 		opacity: 0;
 		transform: scale(0.92);
+	}
+}
+
+@keyframes page-in {
+	from {
+		opacity: 0;
+		transform: translateX(18px);
+	}
+}
+
+@keyframes veil {
+	from {
+		opacity: 0;
 	}
 }
 

@@ -9,12 +9,8 @@ import {
 	record,
 	stayAwake,
 } from "./recorder";
-import { readSpeed } from "./speed";
-import {
-	createTranscriber,
-	type Progress,
-	type Transcriber,
-} from "./transcriber";
+import { useSpeechEngine } from "./speech-engine";
+import type { Progress, Transcriber } from "./transcriber";
 
 export type SpeechState =
 	| { phase: "off" }
@@ -23,18 +19,18 @@ export type SpeechState =
 	| ({ phase: "writing" } & Progress)
 	| { phase: "problem"; what: "nothing" | "blocked" | "broken" | "failed" };
 
-/** Pet names join in M5. */
-const NAMES: readonly string[] = [];
-/** The first screen comes first, then the engine. */
-const CALM_MS = 1500;
-
-const later = (work: () => void) => {
-	const timer = setTimeout(work, CALM_MS);
-	return () => clearTimeout(timer);
-};
-
 /** From the tap on the microphone to the text. */
-export function useSpeech(onText: (text: string) => void) {
+export function useSpeech({
+	active,
+	names,
+	onText,
+}: {
+	/** Whether the conversation is on screen. */
+	active: boolean;
+	/** In the person's own language. */
+	names: readonly string[];
+	onText: (text: string) => void;
+}) {
 	const { lang } = useViewer();
 	const [state, setState] = useState<SpeechState>({ phase: "off" });
 	const [opening, setOpening] = useState(false);
@@ -43,37 +39,21 @@ export function useSpeech(onText: (text: string) => void) {
 	const heard = useRef(onText);
 	heard.current = onText;
 
-	const transcriber = useRef<Transcriber>(undefined);
-	const downloaded = useRef<Promise<boolean>>(undefined);
+	const { transcriber, downloaded, busy } = useSpeechEngine();
+	const known = useRef(names);
+	known.current = names;
 	const downloading = useRef(false);
-	const busy = useRef(false);
 	const session = useRef<{ finish: () => void; cancel: () => void }>(undefined);
 	/** Moves the bars, without drawing the page again each time. */
 	const onLevel = useRef<(level: number) => void>(undefined);
 
+	useEffect(() => () => session.current?.cancel(), []);
+	// On another page nobody sees that it listens. What was said is kept.
+	const onScreen = useRef(active);
+	onScreen.current = active;
 	useEffect(() => {
-		const mine = createTranscriber(lang);
-		transcriber.current = mine;
-		downloaded.current = isDownloaded(lang).catch(() => false);
-		let gone = false;
-		let stopWaiting = () => {};
-		downloaded.current.then((there) => {
-			if (!there || gone) return;
-			stopWaiting = later(() => {
-				void tidyUp();
-				if (busy.current) return;
-				if (readSpeed()) void mine.prepare();
-				else void mine.testSpeed();
-			});
-		});
-		return () => {
-			gone = true;
-			stopWaiting();
-			session.current?.cancel();
-			mine.end();
-			transcriber.current = undefined;
-		};
-	}, [lang]);
+		if (!active) session.current?.finish();
+	}, [active]);
 
 	const download = useCallback(async () => {
 		setState({ phase: "download", step: "loading" });
@@ -102,7 +82,7 @@ export function useSpeech(onText: (text: string) => void) {
 		} finally {
 			downloading.current = false;
 		}
-	}, [lang]);
+	}, [lang, downloaded, transcriber]);
 
 	/** Call it inside the tap. */
 	const talk = useCallback(async () => {
@@ -178,10 +158,15 @@ export function useSpeech(onText: (text: string) => void) {
 			return;
 		}
 		if (!transcriber.current) return recording.cancel(); // signed out
+		if (!onScreen.current) {
+			recording.cancel();
+			setOpening(false);
+			return over({ phase: "off" });
+		}
 		setOpening(false);
 		setSeconds(0);
 		letSleep = stayAwake();
-		take = transcriber.current.listen(NAMES, ({ writtenMs }) => {
+		take = transcriber.current.listen(known.current, ({ writtenMs }) => {
 			written = writtenMs;
 			setState((now) =>
 				now.phase === "writing"
@@ -199,7 +184,7 @@ export function useSpeech(onText: (text: string) => void) {
 			},
 		};
 		setState({ phase: "recording" });
-	}, [download]);
+	}, [download, downloaded, transcriber, busy]);
 
 	return {
 		state,

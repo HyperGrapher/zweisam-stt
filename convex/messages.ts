@@ -6,6 +6,7 @@ import { v } from "convex/values";
 import { mutation, query } from "./_generated/server";
 import { MAX_TEXT, MAX_TRANSLATION } from "./lib/limits";
 import { langOf, partnerOf, requirePerson } from "./lib/person";
+import { changeScore } from "./lib/scores";
 import schema, { engine } from "./schema";
 
 const MAX_UNREAD = 99;
@@ -112,9 +113,9 @@ export const rate = mutation({
 		if (!message || message.author === me) {
 			throw new Error("Not a message you received");
 		}
-		await ctx.db.patch(id, {
-			rating: message.rating === rating ? undefined : rating,
-		});
+		const next = message.rating === rating ? undefined : rating;
+		await changeScore(ctx, message.engine, message.rating, next);
+		await ctx.db.patch(id, { rating: next });
 		return null;
 	},
 });

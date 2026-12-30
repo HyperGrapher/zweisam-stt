@@ -58,6 +58,24 @@ const publicFunctions = [
 		allowed: people,
 	},
 	// `messages.rate` needs a real message, see messages.test.ts
+	{ kind: "query", fn: api.phrases.list, args: {}, allowed: people },
+	{
+		kind: "mutation",
+		fn: api.phrases.save,
+		args: { tr: "a", de: "b" },
+		allowed: people,
+	},
+	// `phrases.remove` needs a real row, see settings.test.ts
+	{ kind: "query", fn: api.avatars.get, args: {}, allowed: people },
+	{
+		kind: "action",
+		fn: api.avatars.upload,
+		args: { image: new Uint8Array([0xff, 0xd8, 0xff]).buffer },
+		allowed: people,
+	},
+	{ kind: "mutation", fn: api.avatars.remove, args: {}, allowed: people },
+	{ kind: "query", fn: api.usage.summary, args: {}, allowed: people },
+	{ kind: "mutation", fn: api.usage.refresh, args: {}, allowed: people },
 	{ kind: "query", fn: api.settings.get, args: {}, allowed: people },
 	{
 		kind: "mutation",
@@ -86,9 +104,10 @@ test("every public function is in the list above", () => {
 			.map(([name]) => `${path.slice(2, -3)}:${name}`),
 	);
 	const listed = publicFunctions.map(({ fn }) => getFunctionName(fn));
-	expect([...listed, getFunctionName(api.messages.rate)].sort()).toEqual(
-		found.sort(),
+	const elsewhere = [api.messages.rate, api.phrases.remove].map((fn) =>
+		getFunctionName(fn),
 	);
+	expect([...listed, ...elsewhere].sort()).toEqual(found.sort());
 });
 
 test.each(publicFunctions)("only $allowed may call function %#", async ({

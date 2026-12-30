@@ -19,7 +19,8 @@ export default defineSchema({
 	})
 		.index("by_client_id", ["clientId"])
 		// Unread messages of one author, oldest first.
-		.index("by_author_read", ["author", "readAt"]),
+		.index("by_author_read", ["author", "readAt"])
+		.index("by_engine_rating", ["engine", "rating"]),
 
 	phrases: defineTable({
 		tr: v.string(),
@@ -37,6 +38,24 @@ export default defineSchema({
 		characters: v.number(),
 		exhausted: v.boolean(),
 	}).index("by_engine_day", ["engine", "day"]),
+
+	// How often the receiver liked an engine's translation.
+	scores: defineTable({
+		engine,
+		good: v.number(),
+		odd: v.number(),
+	}).index("by_engine", ["engine"]),
+
+	// One row: what DeepL itself says is used, asked at most once an hour.
+	deeplUsage: defineTable({
+		askedAt: v.number(),
+		used: v.optional(v.number()),
+		limit: v.optional(v.number()),
+	}),
+
+	avatars: defineTable({ person, file: v.id("_storage") }).index("by_person", [
+		"person",
+	]),
 
 	// Progress of a long translation, deleted when it is done.
 	translationJobs: defineTable({

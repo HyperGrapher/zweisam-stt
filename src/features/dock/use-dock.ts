@@ -1,5 +1,5 @@
 import { useAction, useConvexAuth, useMutation, useQuery } from "convex/react";
-import { useCallback, useEffect, useReducer, useRef } from "react";
+import { useCallback, useEffect, useReducer } from "react";
 import { api } from "../../../convex/_generated/api";
 import type { Doc } from "../../../convex/_generated/dataModel";
 import type { EngineId } from "../../../convex/translators/types";
@@ -40,22 +40,18 @@ export function useDock(person: string, onSend: (message: Draft) => void) {
 		else localStorage.removeItem(draftKey);
 	}, [draftKey, text]);
 
-	// The saved engine counts once. After that the person's own taps do.
+	// Every tap on the switch is saved, and the settings change it as well.
 	const saved = settings?.engine;
-	const chosen = useRef(false);
 	useEffect(() => {
-		if (!saved || chosen.current) return;
-		chosen.current = true;
-		dispatch({ type: "prefer", engine: saved });
+		if (saved) dispatch({ type: "prefer", engine: saved });
 	}, [saved]);
 
 	const remember = useCallback(
 		(engine: EngineId) => {
-			if (chosen.current && engine === state.engine) return;
-			chosen.current = true;
+			if (engine === saved) return;
 			saveEngine({ engine }).catch(() => {}); // only a convenience
 		},
-		[saveEngine, state.engine],
+		[saveEngine, saved],
 	);
 
 	const ask = useCallback(
