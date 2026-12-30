@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en" data-who="b">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Zweisam M5 Names and settings</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Styles of the mockup pages themselves. Not part of the app. */
+:root{color-scheme:light;--pbg:#fff;--pink:#17202b;--psoft:#54606d;--pline:#dbe2e8;--band:#0b6e79}
+:root.dark{color-scheme:dark;--pbg:#0b1015;--pink:#edf2f6;--psoft:#a5b2be;--pline:#2c3844;--band:#0a434a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--pbg);color:var(--pink);font:16.5px/1.55 "Figtree Variable",Figtree,system-ui,sans-serif;overflow-x:clip}
+.pband{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.pin{max-width:1240px;margin:0 auto}
+.pband h1{font-size:clamp(32px,4.4vw,50px);line-height:1.06;margin:0 0 12px;font-weight:700;text-wrap:balance}
+.pband h2{font-size:clamp(25px,3vw,34px);line-height:1.15;margin:0 0 6px;font-weight:700}
+.pband p.lead{max-width:62ch;margin:0 0 10px}
+.live{background:var(--band);color:#fff}
+.live .pin{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:40px;align-items:center}
+.live a{color:#fff}
+.duo{display:flex;gap:26px;justify-content:center}
+.phone{width:min(360px,100%);height:720px;border-radius:30px;overflow:hidden;border:1px solid var(--pline);flex:none;background:var(--pbg)}
+.live .phone{border:8px solid #10181f;border-radius:38px;width:min(376px,100%);height:736px}
+.live figure{margin:0;min-width:0;max-width:100%;flex:0 1 376px}.live figcaption{font-weight:650;margin:0 0 10px;text-align:center}
+.pick{display:inline-flex;border:1px solid currentColor;border-radius:12px;padding:3px;margin:6px 8px 6px 0}
+.pick button,.pbtn{font:inherit;font-weight:650;font-size:15.5px;color:inherit;background:none;border:0;border-radius:9px;min-height:44px;padding:0 14px;cursor:pointer}
+.pick button[aria-pressed=true]{background:#fff;color:#0b4d55}
+.pbtn{border:1px solid var(--pline);min-height:44px;padding:0 14px}
+.live .pbtn{border-color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(360px,100%),1fr));gap:34px 26px;margin-top:22px}
+.shot{margin:0;min-width:0}.shot figcaption{margin:0 0 10px;font-size:15.5px;min-height:3.1em;max-width:360px}
+.shot figcaption b{display:block}
+.shot figcaption code{font-size:14px;color:var(--psoft)}
+.wide{overflow-x:auto;margin-top:28px}.deskframe{width:1120px;height:680px;border:1px solid var(--pline);border-radius:16px;overflow:hidden}
+.pband+.pband{border-top:1px solid var(--pline)}
+:root[data-who=b] .for-s,:root[data-who=s] .for-b{display:none}
+@media(max-width:1180px){.live .pin{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:800px){.duo figure{display:none;margin:0 auto}:root[data-who=b] .duo .f-b,:root[data-who=s] .duo .f-s{display:block}}
+/* Zweisam app styles for the mockups. Token names match shadcn/ui, so they copy into src/styles.css. */
+.app{
+  --background:#fbfcfd;--foreground:#17202b;--card:#fff;--muted:#eef2f5;--muted-foreground:#54606d;
+  --border:#dbe2e8;--destructive:#a92318;--destructive-tint:#fdeeec;--warn-tint:#fdf3dc;--warn-ink:#6b4a00;
+  --teal:#0b6e79;--teal-tint:#dcf0f1;--tulip:#bf3c2c;--tulip-tint:#fbe7e3;--on-me:#fff;
+  --radius:16px;
+  background:var(--background);color:var(--foreground);font:16px/1.45 "Figtree Variable",Figtree,system-ui,sans-serif;
+  display:flex;flex-direction:column;height:100%;position:relative;overflow:hidden;text-align:left}
+.burak{--primary:var(--teal);--primary-tint:var(--teal-tint);--partner-tint:var(--tulip-tint)}
+.susi{--primary:var(--tulip);--primary-tint:var(--tulip-tint);--partner-tint:var(--teal-tint)}
+.dark .app{
+  --background:#0f151b;--foreground:#edf2f6;--card:#182029;--muted:#1f2933;--muted-foreground:#a5b2be;
+  --border:#2c3844;--destructive:#ff9c8f;--destructive-tint:#3a1c19;--warn-tint:#352a10;--warn-ink:#f5d58c;
+  --teal:#5cc4ce;--teal-tint:#143a40;--tulip:#ff8f7d;--tulip-tint:#4a231d;--on-me:#0f151b}
+.app *{box-sizing:border-box;min-width:0}
+.app p,.app h1,.app h2,.app ul,.app ol{margin:0;padding:0}
+.app button,.app input,.app textarea{font:inherit;color:inherit}
+.app svg{flex:none;display:block}
+.app :focus-visible{outline:3px solid var(--primary);outline-offset:2px}
+
+/* buttons: shadcn Button. 48px high, 44px minimum */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 18px;border-radius:14px;border:1px solid transparent;font-weight:650;cursor:pointer;background:none;text-align:center;line-height:1.2}
+.btn.primary{background:var(--primary);color:var(--on-me)}
+.btn.outline{border-color:var(--border);background:var(--card)}
+.btn.ghost{min-height:44px;padding:0 10px;color:var(--primary);font-weight:600;font-size:15px}
+.btn.icon{width:44px;min-height:44px;padding:0;border-radius:12px}
+.btn.wide{width:100%}
+.btn[aria-disabled=true]{opacity:.65;cursor:default}
+
+/* header */
+.top{display:flex;align-items:center;gap:10px;padding:10px 8px 10px 16px;border-bottom:1px solid var(--border);background:var(--card);min-height:64px}
+.top h1,.top h2{font-size:18px;font-weight:700;line-height:1.2;flex:1}
+.top small{display:block;font-size:13.5px;font-weight:500;color:var(--muted-foreground)}
+.top.back{padding-left:6px}
+
+/* message list. The reader's own language is always the large text. */
+.list{flex:1;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:14px 14px 16px}
+.list>:first-child:not(.empty){margin-top:auto} /* sits at the bottom, still scrolls up */
+.app .day{align-self:center;font-size:13.5px;color:var(--muted-foreground);padding:2px 0 4px}
+.msg{max-width:86%;border-radius:18px;padding:10px 14px 9px;align-self:flex-start;background:var(--partner-tint);border-bottom-left-radius:5px}
+.msg.mine{align-self:flex-end;background:var(--primary);color:var(--on-me);border-radius:18px;border-bottom-right-radius:5px}
+.msg .big{font-size:16.5px;line-height:1.38}
+.msg .small{font-size:14px;line-height:1.38;margin-top:6px;padding-top:6px;border-top:1px solid color-mix(in srgb,currentColor 22%,transparent)}
+.msg .meta{display:flex;gap:6px;align-items:center;justify-content:flex-end;font-size:13px;margin-top:4px;opacity:.85}
+.msg.waiting{background:var(--card);color:var(--foreground);border:1px dashed var(--primary)}
+.msg.picked{outline:3px solid var(--primary);outline-offset:2px}
+.empty{margin:auto;text-align:center;max-width:270px;display:grid;gap:8px;justify-items:center}
+.empty b{font-size:20px;line-height:1.2}.empty p{color:var(--muted-foreground)}
+.sk{border-radius:18px;background:var(--muted);height:62px;width:68%}.sk.r{align-self:flex-end;width:58%}.sk.l{height:84px}
+
+/* the dock: everything between speaking and sending happens here */
+.dock{background:var(--card);border-top:1px solid var(--border);padding:12px 12px 14px;display:flex;flex-direction:column;gap:12px}
+.dock.up{border-radius:22px 22px 0 0;box-shadow:0 -10px 28px rgb(20 40 60/.12)}
+.row{display:flex;gap:10px;align-items:center}
+.row.end{align-items:flex-end}.grow{flex:1}
+.field{width:100%;border:1px solid var(--border);border-radius:16px;background:var(--background);padding:12px 14px;min-height:52px;font-size:16.5px;line-height:1.4;resize:none;display:block}
+.field.ph{color:var(--muted-foreground)}
+.field.on{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-tint)}
+.mic{width:56px;height:56px;border-radius:50%;background:var(--primary);color:var(--on-me);border:0;display:grid;place-items:center;cursor:pointer;flex:none}
+.lab{font-size:14px;font-weight:650;color:var(--muted-foreground)}
+.trans{font-size:19px;line-height:1.38;font-weight:500}
+.orig{font-size:15px;color:var(--muted-foreground);display:flex;gap:8px;align-items:center;justify-content:space-between}
+.tools{display:flex;flex-wrap:wrap;gap:0 4px;margin:-4px -8px}
+.backbox{background:var(--muted);border-radius:14px;padding:11px 14px;font-size:15.5px}
+.backbox .lab{display:block;margin-bottom:2px}
+
+/* engine switch: shadcn ToggleGroup */
+.seg{display:inline-flex;background:var(--muted);border-radius:12px;padding:3px}
+.seg button{border:0;background:none;border-radius:9px;min-height:38px;padding:0 13px;font-weight:600;font-size:14.5px;cursor:pointer;color:var(--muted-foreground)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--foreground);box-shadow:0 1px 3px rgb(0 0 0/.16)}
+.opt{border:1px solid var(--border);border-radius:16px;padding:12px 14px;display:grid;gap:8px}
+.opt .row{justify-content:space-between}
+
+/* recording */
+.wave{display:flex;align-items:center;gap:4px;height:64px;justify-content:center}
+.wave i{width:5px;border-radius:3px;background:var(--primary);height:calc(var(--h)*1%)}
+.time{font-size:32px;font-weight:700;text-align:center;font-variant-numeric:tabular-nums;line-height:1}
+.center{text-align:center}
+.bar{height:10px;border-radius:5px;background:var(--muted);overflow:hidden}.bar i{display:block;height:100%;width:var(--w);background:var(--primary);border-radius:5px}
+.spin{width:20px;height:20px;border-radius:50%;border:3px solid var(--primary-tint);border-top-color:var(--primary);animation:sp 1s linear infinite;flex:none}
+.btn .spin{border-color:color-mix(in srgb,currentColor 35%,transparent);border-top-color:currentColor}
+@keyframes sp{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.spin{animation-duration:4s}}
+
+/* notes, menus, sheets, toast */
+.app .note{border-radius:14px;padding:12px 14px;font-size:15px;background:var(--muted)}
+.note.bad{background:var(--destructive-tint);color:var(--destructive)}
+.note.warn{background:var(--warn-tint);color:var(--warn-ink)}
+.menu{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:6px;box-shadow:0 12px 32px rgb(20 40 60/.2);width:260px}
+.menu button{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:0 12px;border:0;background:none;border-radius:10px;font-weight:550;cursor:pointer;text-align:left}
+.menu button:hover{background:var(--muted)}.menu hr{border:0;border-top:1px solid var(--border);margin:6px 0}
+.toast{position:absolute;left:50%;transform:translateX(-50%);top:76px;background:var(--foreground);color:var(--background);border-radius:12px;padding:10px 16px;font-weight:600;font-size:15px;display:flex;gap:8px;align-items:center;white-space:nowrap;z-index:3}
+.veil{position:absolute;inset:0;background:rgb(10 20 30/.45);display:flex;align-items:flex-end;z-index:2}
+.sheet{background:var(--card);border-radius:22px 22px 0 0;padding:20px 16px 18px;width:100%;display:grid;gap:14px}
+.sheet h2{font-size:20px;font-weight:700}
+
+/* sign-in, names, settings */
+.sign{margin:auto;width:100%;max-width:360px;padding:24px 22px;display:grid;gap:16px}
+.sign h1{font-size:28px;line-height:1.1;font-weight:700}
+.sign label,.sheet label{display:grid;gap:6px;font-weight:600;font-size:15px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:21px}
+.page{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:18px}
+.page .intro{color:var(--muted-foreground)}
+.rows{border:1px solid var(--border);border-radius:var(--radius);background:var(--card);overflow:hidden}
+.rows>*{display:flex;align-items:center;gap:10px;min-height:56px;padding:8px 6px 8px 14px;border-top:1px solid var(--border);width:100%}
+.rows>*:first-child{border-top:0}
+.rows b{font-weight:600}.rows small{display:block;font-size:14px;color:var(--muted-foreground)}
+.rows>button{border-width:1px 0 0;background:none;cursor:pointer;text-align:left;padding-right:14px}
+.group{display:grid;gap:8px}.group h2{font-size:16px;font-weight:700}
+.switch{width:48px;height:28px;border-radius:14px;background:var(--primary);position:relative;flex:none;margin-right:8px}
+.switch::after{content:"";position:absolute;width:22px;height:22px;border-radius:50%;background:var(--on-me);top:3px;right:3px}
+.switch.off{background:var(--border)}.switch.off::after{right:auto;left:3px;background:var(--card)}
+.score{display:grid;gap:6px;padding:12px 14px!important}
+.score .row{justify-content:space-between;width:100%;font-size:15px}
+.steps{list-style:none;display:grid;gap:12px}.steps li{display:flex;gap:12px;align-items:center}
+.steps li span{width:36px;height:36px;border-radius:10px;background:var(--primary-tint);color:var(--primary);display:grid;place-items:center;flex:none}
+
+/* desktop, from 1024px */
+.desk{flex-direction:row}
+.side{width:268px;flex:none;border-right:1px solid var(--border);background:var(--card);padding:18px 12px;display:flex;flex-direction:column;gap:6px}
+.side .brand{padding:0 8px 16px}
+.side button{display:flex;align-items:center;gap:12px;min-height:46px;border:0;background:none;border-radius:12px;padding:0 12px;font-weight:600;cursor:pointer;text-align:left}
+.side button[aria-current=page]{background:var(--primary-tint);color:var(--primary)}
+.side .foot{margin-top:auto}
+.main{flex:1;display:flex;flex-direction:column}
+.main .list,.main .page{padding-inline:max(24px,calc(50% - 360px))}
+.main .dock{width:calc(100% - 48px);max-width:720px;margin:0 auto 20px;border:1px solid var(--border);border-radius:22px}
+.main .msg{max-width:70%}
+</style></head>
+<body>
+<section class="pband"><div class="pin"><h1>M5 Names and settings</h1><p class="lead">Build these screens to match. Phone frames are 360 px wide. Sample messages only.</p><div class="pick" role="group" aria-label="Whose phone"><button type="button" data-who-pick="b">Burak, Türkçe</button><button type="button" data-who-pick="s">Susi, Deutsch</button></div><button type="button" class="pbtn" data-theme>Light or dark</button>
+<div class="grid">
+<figure class="shot for-b"><figcaption><b>Settings, with the score of both translators.</b><code>m5/settings</code></figcaption>
+<div class="phone" data-s="settings" data-p="b" inert><div class="app burak" lang="tr"><header class="top back"><button type="button" class="btn icon" data-go="chat" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h1>Ayarlar</h1></header><main class="page"><section class="group"><h2>Mesajlarımı kim çevirsin?</h2><div><div class="seg" role="group" aria-label="Gemma / DeepL"><button type="button" aria-pressed="true" data-go="preview">Gemma</button><button type="button" aria-pressed="false" data-go="preview-deepl">DeepL</button></div></div></section>
+<section class="group"><h2>Hangisi daha iyi çeviriyor?</h2><div class="rows"><div class="score"><div class="row"><b>Gemma</b><span>18 güzel, 3 tuhaf</span></div><div class="bar" style="width:100%"><i style="--w:86%"></i></div></div><div class="score"><div class="row"><b>DeepL</b><span>15 güzel, 2 tuhaf</span></div><div class="bar" style="width:100%"><i style="--w:88%"></i></div></div></div><p class="intro" style="font-size:14px">DeepL hakkı: 1.000.000 karakterin 12.480'i kullanıldı</p></section>
+<div class="rows"><button type="button" data-go="names"><b class="grow">İsimler ve sözler</b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><div><b class="grow">Yeni mesaj bildirimi</b><span class="switch" role="switch" aria-checked="true" aria-label="Yeni mesaj bildirimi"></span></div><button type="button"><span class="grow"><b>Konuşma tanıma</b><small>10 saniyelik konuşma 4,2 saniyede yazıldı</small></span><span class="btn ghost" style="padding:0">Hız testi</span></button></div>
+<button type="button" class="btn outline wide" data-go="sign-in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>Çıkış yap</button></main></div></div></figure>
+<figure class="shot for-s"><figcaption><b>Settings, with the score of both translators.</b><code>m5/settings</code></figcaption>
+<div class="phone" data-s="settings" data-p="s" inert><div class="app susi" lang="de"><header class="top back"><button type="button" class="btn icon" data-go="chat" aria-label="Zurück"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h1>Einstellungen</h1></header><main class="page"><section class="group"><h2>Wer übersetzt meine Nachrichten?</h2><div><div class="seg" role="group" aria-label="Gemma / DeepL"><button type="button" aria-pressed="true" data-go="preview">Gemma</button><button type="button" aria-pressed="false" data-go="preview-deepl">DeepL</button></div></div></section>
+<section class="group"><h2>Wer übersetzt besser?</h2><div class="rows"><div class="score"><div class="row"><b>Gemma</b><span>18 gut, 3 komisch</span></div><div class="bar" style="width:100%"><i style="--w:86%"></i></div></div><div class="score"><div class="row"><b>DeepL</b><span>15 gut, 2 komisch</span></div><div class="bar" style="width:100%"><i style="--w:88%"></i></div></div></div><p class="intro" style="font-size:14px">DeepL: 12.480 von 1.000.000 Zeichen verbraucht</p></section>
+<div class="rows"><button type="button" data-go="names"><b class="grow">Namen und Wörter</b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><div><b class="grow">Bei neuer Nachricht melden</b><span class="switch" role="switch" aria-checked="true" aria-label="Bei neuer Nachricht melden"></span></div><button type="button"><span class="grow"><b>Spracherkennung</b><small>10 Sekunden Sprache in 1,1 Sekunden aufgeschrieben</small></span><span class="btn ghost" style="padding:0">Tempo testen</span></button></div>
+<button type="button" class="btn outline wide" data-go="sign-in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>Abmelden</button></main></div></div></figure>
+<figure class="shot for-b"><figcaption><b>Names and words.</b><code>m5/names</code></figcaption>
+<div class="phone" data-s="names" data-p="b" inert><div class="app burak" lang="tr"><header class="top back"><button type="button" class="btn icon" data-go="settings" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h1>İsimler ve sözler</h1><button type="button" class="btn icon" data-go="names-add" aria-label="Ekle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></header><main class="page"><p class="intro">Konuşma tanıma ve çeviri bu sözleri tanır.</p><div class="rows"><button type="button" data-go="names-add"><span class="grow"><b lang="tr">aşkım</b><small lang="de">mein Schatz · Sadece Susi için</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button type="button" data-go="names-add"><span class="grow"><b lang="tr">canım</b><small lang="de">Liebling</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button type="button" data-go="names-add"><span class="grow"><b lang="tr">Susi</b><small lang="de">Susi</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button type="button" data-go="names-add"><span class="grow"><b lang="tr">Çukurova</b><small lang="de">Çukurova</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div></main></div></div></figure>
+<figure class="shot for-s"><figcaption><b>Names and words.</b><code>m5/names</code></figcaption>
+<div class="phone" data-s="names" data-p="s" inert><div class="app susi" lang="de"><header class="top back"><button type="button" class="btn icon" data-go="settings" aria-label="Zurück"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h1>Namen und Wörter</h1><button type="button" class="btn icon" data-go="names-add" aria-label="Hinzufügen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></header><main class="page"><p class="intro">Spracherkennung und Übersetzung kennen diese Wörter.</p><div class="rows"><button type="button" data-go="names-add"><span class="grow"><b lang="tr">aşkım</b><small lang="de">mein Schatz · Nur für Susi</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button type="button" data-go="names-add"><span class="grow"><b lang="tr">canım</b><small lang="de">Liebling</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button type="button" data-go="names-add"><span class="grow"><b lang="tr">Susi</b><small lang="de">Susi</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button type="button" data-go="names-add"><span class="grow"><b lang="tr">Çukurova</b><small lang="de">Çukurova</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div></main></div></div></figure>
+<figure class="shot for-b"><figcaption><b>Add or edit a word.</b><code>m5/names-add</code></figcaption>
+<div class="phone" data-s="names-add" data-p="b" inert><div class="app burak" lang="tr"><header class="top back"><button type="button" class="btn icon" data-go="settings" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h1>İsimler ve sözler</h1><button type="button" class="btn icon" data-go="names-add" aria-label="Ekle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></header><main class="page"><p class="intro">Konuşma tanıma ve çeviri bu sözleri tanır.</p><div class="rows"><button type="button" data-go="names-add"><span class="grow"><b lang="tr">aşkım</b><small lang="de">mein Schatz · Sadece Susi için</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button type="button" data-go="names-add"><span class="grow"><b lang="tr">canım</b><small lang="de">Liebling</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button type="button" data-go="names-add"><span class="grow"><b lang="tr">Susi</b><small lang="de">Susi</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button type="button" data-go="names-add"><span class="grow"><b lang="tr">Çukurova</b><small lang="de">Çukurova</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div></main><div class="veil"><section class="sheet"><h2>İsimler ve sözler</h2><label>Türkçe<input class="field" lang="tr" value="aşkım"></label><label>Almanca<input class="field" lang="de" value="mein Schatz"></label><label>Not (isteğe bağlı)<input class="field" value="Sadece Susi için"></label><div class="row"><button type="button" class="btn outline" data-go="names">Vazgeç</button><button type="button" class="btn primary grow" data-go="names">Kaydet</button></div></section></div></div></div></figure>
+<figure class="shot for-s"><figcaption><b>Add or edit a word.</b><code>m5/names-add</code></figcaption>
+<div class="phone" data-s="names-add" data-p="s" inert><div class="app susi" lang="de"><header class="top back"><button type="button" class="btn icon" data-go="settings" aria-label="Zurück"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h1>Namen und Wörter</h1><button type="button" class="btn icon" data-go="names-add" aria-label="Hinzufügen"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button></header><main class="page"><p class="intro">Spracherkennung und Übersetzung kennen diese Wörter.</p><div class="rows"><button type="button" data-go="names-add"><span class="grow"><b lang="tr">aşkım</b><small lang="de">mein Schatz · Nur für Susi</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button type="button" data-go="names-add"><span class="grow"><b lang="tr">canım</b><small lang="de">Liebling</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button type="button" data-go="names-add"><span class="grow"><b lang="tr">Susi</b><small lang="de">Susi</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button><button type="button" data-go="names-add"><span class="grow"><b lang="tr">Çukurova</b><small lang="de">Çukurova</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></button></div></main><div class="veil"><section class="sheet"><h2>Namen und Wörter</h2><label>Türkisch<input class="field" lang="tr" value="aşkım"></label><label>Deutsch<input class="field" lang="de" value="mein Schatz"></label><label>Notiz (optional)<input class="field" value="Nur für Susi"></label><div class="row"><button type="button" class="btn outline" data-go="names">Abbrechen</button><button type="button" class="btn primary grow" data-go="names">Speichern</button></div></section></div></div></div></figure>
+<figure class="shot for-b"><figcaption><b>Empty.</b><code>m5/names-empty</code></figcaption>
+<div class="phone" data-s="names-empty" data-p="b" inert><div class="app burak" lang="tr"><header class="top back"><button type="button" class="btn icon" data-go="settings" aria-label="Geri"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h1>İsimler ve sözler</h1></header><main class="page"><div class="empty"><b>Henüz söz yok</b><p>Birbirinize taktığınız isimleri ekle, çeviri onları doğru yazsın.</p><button type="button" class="btn primary" data-go="names-add"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Ekle</button></div></main></div></div></figure>
+<figure class="shot for-s"><figcaption><b>Empty.</b><code>m5/names-empty</code></figcaption>
+<div class="phone" data-s="names-empty" data-p="s" inert><div class="app susi" lang="de"><header class="top back"><button type="button" class="btn icon" data-go="settings" aria-label="Zurück"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button><h1>Namen und Wörter</h1></header><main class="page"><div class="empty"><b>Noch keine Wörter</b><p>Trag eure Kosenamen ein, damit die Übersetzung sie richtig schreibt.</p><button type="button" class="btn primary" data-go="names-add"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Hinzufügen</button></div></main></div></div></figure>
+</div><div class="for-b"><p style="margin:28px 0 0"><b>Desktop settings.</b> <code>m5/desk-settings</code></p><div class="wide" style="margin-top:10px"><div class="deskframe" inert><div class="app desk burak" lang="tr"><nav class="side"><div class="brand"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 5a12 12 0 1 0-6 22.4L8 34l7-5a12 12 0 0 0 0-24z" fill="#0b6e79"/><path d="M25 9a12 12 0 1 1 6 22.4L32 38l-7-5a12 12 0 0 1 0-24z" fill="#bf3c2c" fill-opacity=".88"/></svg>Zweisam</div><button type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Sohbet</button><button type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h9"/></svg>İsimler ve sözler</button><button type="button" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Ayarlar</button><button type="button" class="foot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>Çıkış yap</button></nav><div class="main"><main class="page"><section class="group"><h2>Mesajlarımı kim çevirsin?</h2><div><div class="seg" role="group" aria-label="Gemma / DeepL"><button type="button" aria-pressed="true" data-go="preview">Gemma</button><button type="button" aria-pressed="false" data-go="preview-deepl">DeepL</button></div></div></section>
+<section class="group"><h2>Hangisi daha iyi çeviriyor?</h2><div class="rows"><div class="score"><div class="row"><b>Gemma</b><span>18 güzel, 3 tuhaf</span></div><div class="bar" style="width:100%"><i style="--w:86%"></i></div></div><div class="score"><div class="row"><b>DeepL</b><span>15 güzel, 2 tuhaf</span></div><div class="bar" style="width:100%"><i style="--w:88%"></i></div></div></div><p class="intro" style="font-size:14px">DeepL hakkı: 1.000.000 karakterin 12.480'i kullanıldı</p></section>
+<div class="rows"><button type="button" data-go="names"><b class="grow">İsimler ve sözler</b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><div><b class="grow">Yeni mesaj bildirimi</b><span class="switch" role="switch" aria-checked="true" aria-label="Yeni mesaj bildirimi"></span></div><button type="button"><span class="grow"><b>Konuşma tanıma</b><small>10 saniyelik konuşma 4,2 saniyede yazıldı</small></span><span class="btn ghost" style="padding:0">Hız testi</span></button></div>
+<button type="button" class="btn outline wide" data-go="sign-in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>Çıkış yap</button></main></div></div></div></div></div>
+<div class="for-s"><p style="margin:28px 0 0"><b>Desktop settings.</b> <code>m5/desk-settings</code></p><div class="wide" style="margin-top:10px"><div class="deskframe" inert><div class="app desk susi" lang="de"><nav class="side"><div class="brand"><svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true"><path d="M15 5a12 12 0 1 0-6 22.4L8 34l7-5a12 12 0 0 0 0-24z" fill="#0b6e79"/><path d="M25 9a12 12 0 1 1 6 22.4L32 38l-7-5a12 12 0 0 1 0-24z" fill="#bf3c2c" fill-opacity=".88"/></svg>Zweisam</div><button type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Chat</button><button type="button"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h9"/></svg>Namen und Wörter</button><button type="button" aria-current="page"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>Einstellungen</button><button type="button" class="foot"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>Abmelden</button></nav><div class="main"><main class="page"><section class="group"><h2>Wer übersetzt meine Nachrichten?</h2><div><div class="seg" role="group" aria-label="Gemma / DeepL"><button type="button" aria-pressed="true" data-go="preview">Gemma</button><button type="button" aria-pressed="false" data-go="preview-deepl">DeepL</button></div></div></section>
+<section class="group"><h2>Wer übersetzt besser?</h2><div class="rows"><div class="score"><div class="row"><b>Gemma</b><span>18 gut, 3 komisch</span></div><div class="bar" style="width:100%"><i style="--w:86%"></i></div></div><div class="score"><div class="row"><b>DeepL</b><span>15 gut, 2 komisch</span></div><div class="bar" style="width:100%"><i style="--w:88%"></i></div></div></div><p class="intro" style="font-size:14px">DeepL: 12.480 von 1.000.000 Zeichen verbraucht</p></section>
+<div class="rows"><button type="button" data-go="names"><b class="grow">Namen und Wörter</b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button><div><b class="grow">Bei neuer Nachricht melden</b><span class="switch" role="switch" aria-checked="true" aria-label="Bei neuer Nachricht melden"></span></div><button type="button"><span class="grow"><b>Spracherkennung</b><small>10 Sekunden Sprache in 1,1 Sekunden aufgeschrieben</small></span><span class="btn ghost" style="padding:0">Tempo testen</span></button></div>
+<button type="button" class="btn outline wide" data-go="sign-in"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>Abmelden</button></main></div></div></div></div></div></div></section>
+<script>
+{
+  const root = document.documentElement, store = {};
+  for (const t of document.querySelectorAll('template[data-s]')) store[t.dataset.p + t.dataset.s] = t.innerHTML;
+  for (const f of document.querySelectorAll('.shot .phone[data-s]')) store[f.dataset.p + f.dataset.s] ??= f.innerHTML;
+  const now = { b: 'preview', s: 'chat' }, timer = {};
+  const next = { translating: ['preview', 1300], transcribing: ['edit-heard', 1500], copied: ['preview', 1600] };
+  const draw = (p, s, focus) => {
+    const el = document.getElementById('live-' + p);
+    if (!el || !store[p + s]) return;
+    clearTimeout(timer[p]); now[p] = s; el.innerHTML = store[p + s];
+    for (const l of el.querySelectorAll('.list')) l.scrollTop = l.scrollHeight;
+    if (focus) el.querySelector('.dock .btn.primary, .dock .field, .btn, button')?.focus({ preventScroll: true });
+    if (next[s]) timer[p] = setTimeout(() => draw(p, next[s][0]), next[s][1]);
+    const o = p === 'b' ? 's' : 'b';
+    if (s === 'sent') setTimeout(() => { if (['chat', 'received', 'sent', 'empty'].includes(now[o])) draw(o, 'received'); }, 700);
+  };
+  const who = p => {
+    root.dataset.who = p;
+    for (const b of document.querySelectorAll('[data-who-pick]')) b.setAttribute('aria-pressed', b.dataset.whoPick === p);
+  };
+  document.addEventListener('click', e => {
+    const b = e.target.closest('button,[data-go]'); if (!b) return;
+    const live = b.closest('[id^=live-]');
+    if (live) { if (b.dataset.go) { e.preventDefault(); draw(live.id.slice(5), b.dataset.go, true); } return; }
+    if (b.dataset.whoPick) who(b.dataset.whoPick);
+    if (b.dataset.theme !== undefined) root.classList.toggle('dark');
+    if (b.dataset.open) { const p = root.dataset.who; draw(p, b.dataset.open); document.getElementById('live-' + p).scrollIntoView({ block: 'center' }); }
+  });
+  document.addEventListener('submit', e => e.preventDefault());
+  if (root.dataset.theme === 'dark' || (!root.dataset.theme && matchMedia('(prefers-color-scheme:dark)').matches)) root.classList.add('dark');
+  who('b'); draw('b', now.b); draw('s', now.s);
+}
+</script>
+</body></html>
