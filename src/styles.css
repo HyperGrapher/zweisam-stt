@@ -204,6 +204,65 @@
 		visibility: visible;
 	}
 
+	/* Everything between writing and copying. */
+	.dock {
+		display: flex;
+		flex-direction: column;
+		gap: 12px;
+		width: 100%;
+		padding: 12px 12px calc(14px + env(safe-area-inset-bottom));
+		border-top: 1px solid var(--border);
+		background: var(--card);
+	}
+
+	.dock-up {
+		max-height: 86%;
+		border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+		box-shadow: 0 -10px 28px rgb(20 40 60 / 0.12);
+		animation: dock-up 200ms var(--ease-soft) backwards;
+	}
+
+	@media (width >= 1024px) {
+		.dock {
+			width: calc(100% - 48px);
+			max-width: 720px;
+			margin: 0 auto 20px;
+			padding-bottom: 14px;
+			border: 1px solid var(--border);
+			border-radius: var(--radius-2xl);
+		}
+	}
+
+	.editor-in {
+		animation: editor-in 220ms var(--ease-soft) backwards;
+	}
+
+	/* A new text: rises a little while it fades in. */
+	.reveal {
+		animation: rise 320ms var(--ease-soft) backwards;
+	}
+
+	/* The original, while its translation is on the way. */
+	.reading {
+		animation: reading 1600ms ease-in-out infinite;
+	}
+
+	.dots i {
+		width: 7px;
+		height: 7px;
+		border-radius: 50%;
+		background: var(--primary);
+		animation: dot 1100ms ease-in-out infinite;
+	}
+
+	.dots i:nth-child(2) {
+		animation-delay: 140ms;
+	}
+
+	.dots i:nth-child(3) {
+		animation-delay: 280ms;
+	}
+
 	.spinner {
 		animation: turn 1s linear infinite;
 	}
@@ -274,6 +333,39 @@
 	from {
 		opacity: 0;
 		transform: translateY(-10px);
+	}
+}
+
+@keyframes dock-up {
+	from {
+		opacity: 0.4;
+		transform: translateY(24px);
+	}
+}
+
+@keyframes editor-in {
+	from {
+		opacity: 0;
+		transform: translateY(5%);
+	}
+}
+
+@keyframes reading {
+	50% {
+		opacity: 0.55;
+	}
+}
+
+@keyframes dot {
+	0%,
+	60%,
+	100% {
+		opacity: 0.35;
+		transform: none;
+	}
+	30% {
+		opacity: 1;
+		transform: translateY(-4px);
 	}
 }
 

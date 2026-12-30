@@ -18,7 +18,8 @@
     "check": "biome check",
     "generate-routes": "vite build",
     "typecheck": "tsc --noEmit && tsc --noEmit -p convex",
-    "test": "vitest run"
+    "test": "vitest run",
+    "translate:try": "node scripts/translate-try.mjs"
   },
   "dependencies": {
     "@fontsource-variable/figtree": "^6.0.0",
@@ -36,6 +37,7 @@
     "radix-ui": "^1.10.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "sonner": "^2.0.8",
     "tailwindcss": "^4.1.18",
     "tw-animate-css": "^1.3.6",
     "zod": "^4.3.6"
