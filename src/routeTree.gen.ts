@@ -14,6 +14,8 @@ import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as AppIndexRouteImport } from './routes/_app/index'
 import { Route as AppNamesRouteImport } from './routes/_app/names'
 import { Route as AppSettingsRouteImport } from './routes/_app/settings'
+import { Route as ApiAppSignInRouteImport } from './routes/api/app/sign-in'
+import { Route as ApiAppTokenRouteImport } from './routes/api/app/token'
 
 const AppRoute = AppRouteImport.update({
   id: '/_app',
@@ -39,18 +41,32 @@ const AppSettingsRoute = AppSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => AppRoute,
 } as any)
+const ApiAppSignInRoute = ApiAppSignInRouteImport.update({
+  id: '/api/app/sign-in',
+  path: '/api/app/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAppTokenRoute = ApiAppTokenRouteImport.update({
+  id: '/api/app/token',
+  path: '/api/app/token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AppIndexRoute
   '/sign-in': typeof SignInRoute
   '/names': typeof AppNamesRoute
   '/settings': typeof AppSettingsRoute
+  '/api/app/sign-in': typeof ApiAppSignInRoute
+  '/api/app/token': typeof ApiAppTokenRoute
 }
 export interface FileRoutesByTo {
   '/sign-in': typeof SignInRoute
   '/names': typeof AppNamesRoute
   '/settings': typeof AppSettingsRoute
   '/': typeof AppIndexRoute
+  '/api/app/sign-in': typeof ApiAppSignInRoute
+  '/api/app/token': typeof ApiAppTokenRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -59,12 +75,26 @@ export interface FileRoutesById {
   '/_app/names': typeof AppNamesRoute
   '/_app/settings': typeof AppSettingsRoute
   '/_app/': typeof AppIndexRoute
+  '/api/app/sign-in': typeof ApiAppSignInRoute
+  '/api/app/token': typeof ApiAppTokenRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/sign-in' | '/names' | '/settings'
+  fullPaths:
+    | '/'
+    | '/sign-in'
+    | '/names'
+    | '/settings'
+    | '/api/app/sign-in'
+    | '/api/app/token'
   fileRoutesByTo: FileRoutesByTo
-  to: '/sign-in' | '/names' | '/settings' | '/'
+  to:
+    | '/sign-in'
+    | '/names'
+    | '/settings'
+    | '/'
+    | '/api/app/sign-in'
+    | '/api/app/token'
   id:
     | '__root__'
     | '/_app'
@@ -72,11 +102,15 @@ export interface FileRouteTypes {
     | '/_app/names'
     | '/_app/settings'
     | '/_app/'
+    | '/api/app/sign-in'
+    | '/api/app/token'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   AppRoute: typeof AppRouteWithChildren
   SignInRoute: typeof SignInRoute
+  ApiAppSignInRoute: typeof ApiAppSignInRoute
+  ApiAppTokenRoute: typeof ApiAppTokenRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -116,6 +150,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSettingsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/api/app/sign-in': {
+      id: '/api/app/sign-in'
+      path: '/api/app/sign-in'
+      fullPath: '/api/app/sign-in'
+      preLoaderRoute: typeof ApiAppSignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/app/token': {
+      id: '/api/app/token'
+      path: '/api/app/token'
+      fullPath: '/api/app/token'
+      preLoaderRoute: typeof ApiAppTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -136,6 +184,8 @@ const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   AppRoute: AppRouteWithChildren,
   SignInRoute: SignInRoute,
+  ApiAppSignInRoute: ApiAppSignInRoute,
+  ApiAppTokenRoute: ApiAppTokenRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

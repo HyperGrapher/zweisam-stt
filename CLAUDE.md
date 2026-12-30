@@ -18,6 +18,7 @@ A private web app for two people. Burak speaks and reads Turkish on a Galaxy S7 
 - Secrets never go into the repository, a `VITE_` variable, a log line or an error message. Message text doesn't go into logs either.
 - Text on screen lives in `src/lib/copy.ts`, in Turkish and German. Take the wording from the mockups. No English text in the app.
 - The recording stays on the phone. Nothing uploads or stores sound in this version.
+- An installed Android app uses this backend and can't be updated at the same moment. Don't rename or remove a Convex function it calls, or add a required argument or a new value to an answer it reads, without a change there first. The list is in docs/plan/backend.md of HyperGrapher/zweisam-android. It also loads public/asr/c2e03f2/ and public/asr/clips/. Keep them, also when the web app moves to a newer model.
 - Convex rules in `.cursorrules` apply. Add shadcn components with `pnpm dlx shadcn@latest add <name>`.
 
 ## Checks before a PR

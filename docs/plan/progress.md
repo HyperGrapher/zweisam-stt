@@ -11,6 +11,7 @@ Update this in every milestone PR: the date, the PR, anything done differently f
 | M4 Voice | done, 30 December 2026. Times on both phones are open | [#8](https://github.com/HyperGrapher/zweisam-stt/pull/8) | Speech engine on the phone, recorder, speed test |
 | M5 Names and settings | done, 30 December 2026 | [#9](https://github.com/HyperGrapher/zweisam-stt/pull/9) | Name list, settings, scores, speed test, profile pictures |
 | M6 Install and notifications | built, 30 December 2026. Keys and the test on both phones are open | [#10](https://github.com/HyperGrapher/zweisam-stt/pull/10) | Manifest, service worker, hints, notifications, switch |
+| For the Android app | built, 30 December 2026 | [#11](https://github.com/HyperGrapher/zweisam-stt/pull/11) | Two addresses to sign in and to get tokens, see [sign-in.md](sign-in.md#android-app) |
 
 ## Differences from the plan
 
