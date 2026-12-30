@@ -7,7 +7,7 @@ Update this in every milestone PR: the date, the PR, anything done differently f
 | M0 Foundation | done, 30 December 2026 | [#2](https://github.com/HyperGrapher/zweisam-stt/pull/2) | Clean starter, checks, CI, colours, font, logo and icons |
 | M1 Sign-in | done and live, 30 December 2026 | [#3](https://github.com/HyperGrapher/zweisam-stt/pull/3) | Sign-in, session, Convex token, limits, motion |
 | M2 Write, translate, copy | done, 30 December 2026 | [#5](https://github.com/HyperGrapher/zweisam-stt/pull/5) | Dock, editor, both translators, compare, check back, copy |
-| M3 Conversation | not started | | |
+| M3 Conversation | done, 30 December 2026 | [#7](https://github.com/HyperGrapher/zweisam-stt/pull/7) | Messages, outbox, long texts, menu, ratings |
 | M4 Voice | not started | | |
 | M5 Names and settings | not started | | |
 | M6 Install and notifications | not started | | |
@@ -61,6 +61,19 @@ Times with real keys, measured by Burak on 30 December 2026 with `pnpm translate
 
 In the first run Gemma added hearts, wrote "sie/ihn" and took two idioms literally. Its instructions got stricter, and emoji that nobody wrote are now removed in code. In the second run all of that was gone, and a long text with numbered sentences came back with none missing or doubled.
 
+**M3**
+
+- Unsent messages wait in an outbox in `localStorage`. A message goes there first and is shown from there, so it appears at once, and it leaves only when the server has it. `clientId` stops doubles.
+- The notice about the connection comes after 3 seconds without one, or at once when the phone itself says it is offline.
+- Until the app is installable (M6), it can't be opened without a connection. Messages that wait are sent the next time it opens.
+- The translation of a message may have 16,000 characters. With 8,000 for both, a long Turkish text could be translated but not sent, because German is longer.
+- `messages` has one more index, `by_author_read`, to count unread messages. `messages.unread` is a new query for the page title.
+- The list keeps its place with our own code (`use-place.ts`), because iPhones don't do it themselves.
+- When a message arrives while you read older ones, a button "Yeni mesaj" / "Neue Nachricht" leads to it. The mockups have the words but no screen for it.
+- On phones, text in a message can't be selected, because a long press opens the menu. Copying is in the menu.
+- Not in the mockups, so worded by us, and only read out by screen readers: "Gönderildi" / "Gesendet" and "Yükleniyor" / "Wird geladen".
+
 ## Open for Burak
 
 - M2: let Susi judge the German, and check the editor with the keyboard open on both phones.
+- M3: send a few messages between both phones, and turn on flight mode once.

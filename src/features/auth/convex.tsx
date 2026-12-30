@@ -5,7 +5,10 @@ import { env } from "#/env";
 import { getConvexToken } from "./functions";
 import { forgetViewer } from "./viewer";
 
-const client = new ConvexReactClient(env.VITE_CONVEX_URL);
+const client = new ConvexReactClient(env.VITE_CONVEX_URL, {
+	// Unsent messages are kept on the phone, so closing the page loses nothing.
+	unsavedChangesWarning: false,
+});
 
 /** Tries until there is an answer: having no signal isn't being signed out. */
 async function fetchToken(): Promise<string | null> {

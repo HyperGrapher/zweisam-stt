@@ -1,7 +1,7 @@
-import { useEffect, useRef } from "react";
+import { type RefObject, useEffect, useRef } from "react";
 import { useCopy, useViewer } from "#/features/auth/viewer";
 import { Compare, Failed, Preview, Translating } from "./panels";
-import { type Dock as DockType, useDock } from "./use-dock";
+import { type Dock as DockType, type Draft, useDock } from "./use-dock";
 import { Writer } from "./writer";
 
 const PANELS = {
@@ -12,12 +12,13 @@ const PANELS = {
 };
 
 /** Everything between writing and copying happens here, without a new page. */
-export function Dock() {
+export function Dock({ onSend }: { onSend: (message: Draft) => void }) {
 	const person = useViewer().person ?? "burak";
-	const dock = useDock(person);
+	const dock = useDock(person, onSend);
 	const { mode } = dock.state;
 	const field = useRef<HTMLTextAreaElement>(null);
 	const panel = useRef<HTMLElement>(null);
+	const box = useRef<HTMLButtonElement>(null);
 
 	// The focus follows, so a keyboard or a screen reader is never left behind.
 	const before = useRef(mode);
@@ -28,7 +29,9 @@ export function Dock() {
 			const end = field.current.value.length;
 			field.current.focus({ preventScroll: true });
 			field.current.setSelectionRange(end, end);
-		} else if (mode !== "idle") panel.current?.focus({ preventScroll: true });
+		} else {
+			(mode === "idle" ? box : panel).current?.focus({ preventScroll: true });
+		}
 	}, [mode]);
 
 	useEffect(() => {
@@ -39,7 +42,7 @@ export function Dock() {
 		return () => window.removeEventListener("keydown", onKey);
 	}, [dock]);
 
-	if (mode === "idle") return <Idle dock={dock} />;
+	if (mode === "idle") return <Idle dock={dock} box={box} />;
 	if (mode === "typing") return <Writer dock={dock} field={field} />;
 
 	const Panel = PANELS[mode];
@@ -64,12 +67,19 @@ function stepBack({ state, dispatch }: DockType) {
 	} else if (state.mode !== "idle") dispatch({ type: "write" });
 }
 
-function Idle({ dock }: { dock: DockType }) {
+function Idle({
+	dock,
+	box,
+}: {
+	dock: DockType;
+	box: RefObject<HTMLButtonElement | null>;
+}) {
 	const t = useCopy();
 	const { text } = dock.state;
 	return (
 		<section className="dock">
 			<button
+				ref={box}
 				type="button"
 				onClick={() => dock.dispatch({ type: "open" })}
 				className="min-h-13 w-full cursor-text truncate rounded-lg border border-input bg-background px-3.5 py-3 text-left text-[16.5px] leading-[1.4] text-muted-foreground transition-colors duration-150 hover:border-primary"

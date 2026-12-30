@@ -28,6 +28,22 @@ export const CopyIcon = icon(
 		<path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
 	</>,
 );
+export const MicIcon = icon(
+	<>
+		<rect x="9" y="2" width="6" height="12" rx="3" />
+		<path d="M5 11a7 7 0 0 0 14 0M12 18v4" />
+	</>,
+);
+export const SendIcon = icon(<path d="M21 3 10 14M21 3l-7 18-4-7-7-4z" />);
+export const GoodIcon = icon(
+	<path d="M7 11v9H3v-9zM7 11l4-8c2 0 3 1 3 3v4h5a2 2 0 0 1 2 2l-2 6a2 2 0 0 1-2 2H7" />,
+);
+export const OddIcon = icon(
+	<>
+		<circle cx="12" cy="12" r="9" />
+		<path d="M8 16c2-2 6 1 8-1M9 9h.01M15 9h.01" />
+	</>,
+);
 export const CheckIcon = icon(<path d="m5 13 4 4L19 7" />);
 export const PenIcon = icon(<path d="M4 20h4L19 9l-4-4L4 16z" />);
 export const ChatIcon = icon(<path d="M4 5h16v11H9l-5 4z" />);

@@ -32,6 +32,32 @@ const publicFunctions = [
 		args: { attempt: [] },
 		allowed: ["server"],
 	},
+	{
+		kind: "query",
+		fn: api.messages.list,
+		args: { paginationOpts: { numItems: 30, cursor: null } },
+		allowed: people,
+	},
+	{ kind: "query", fn: api.messages.unread, args: {}, allowed: people },
+	{
+		kind: "mutation",
+		fn: api.messages.send,
+		args: {
+			clientId: "a",
+			original: "a",
+			translated: "b",
+			engine: "gemma",
+			input: "typed",
+		},
+		allowed: people,
+	},
+	{
+		kind: "mutation",
+		fn: api.messages.markRead,
+		args: { ids: [] },
+		allowed: people,
+	},
+	// `messages.rate` needs a real message, see messages.test.ts
 	{ kind: "query", fn: api.settings.get, args: {}, allowed: people },
 	{
 		kind: "mutation",
@@ -59,7 +85,8 @@ test("every public function is in the list above", () => {
 			.filter(([, value]) => Object(value).isPublic === true)
 			.map(([name]) => `${path.slice(2, -3)}:${name}`),
 	);
-	expect(publicFunctions.map(({ fn }) => getFunctionName(fn)).sort()).toEqual(
+	const listed = publicFunctions.map(({ fn }) => getFunctionName(fn));
+	expect([...listed, getFunctionName(api.messages.rate)].sort()).toEqual(
 		found.sort(),
 	);
 });

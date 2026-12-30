@@ -5,7 +5,7 @@ import { Alert } from "#/components/ui/alert";
 import { Button } from "#/components/ui/button";
 import { useCopy, useViewer } from "#/features/auth/viewer";
 import { cn } from "#/lib/utils";
-import { MAX_TEXT } from "./limits";
+import { MAX_TEXT } from "../../../convex/lib/limits";
 import { useBackButton } from "./use-back-button";
 import type { Dock } from "./use-dock";
 import { showCursor } from "./viewport";

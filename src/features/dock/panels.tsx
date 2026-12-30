@@ -1,14 +1,14 @@
 import { useQuery } from "convex/react";
 import { useRef } from "react";
-import { CopyIcon, PenIcon } from "#/components/icons";
+import { CopyIcon, PenIcon, SendIcon } from "#/components/icons";
 import { Logo } from "#/components/logo";
 import { say, sayDone } from "#/components/toaster";
 import { Alert } from "#/components/ui/alert";
 import { Button } from "#/components/ui/button";
 import { useCopy, useViewer } from "#/features/auth/viewer";
+import { copyText } from "#/lib/copy-text";
 import { cn } from "#/lib/utils";
 import { api } from "../../../convex/_generated/api";
-import { copyText } from "./copy-text";
 import { ENGINE_NAME, EngineSwitch } from "./engine-switch";
 import { isLong, otherEngine } from "./reducer";
 import type { Dock } from "./use-dock";
@@ -159,10 +159,16 @@ export function Preview({ dock }: { dock: Dock }) {
 					</Button>
 				)}
 			</div>
-			<Button onClick={copy} className="w-full">
-				<CopyIcon size={20} />
-				{t.copy}
-			</Button>
+			<div className="flex items-center gap-2.5">
+				<Button variant="outline" onClick={copy}>
+					<CopyIcon size={20} />
+					{t.copy}
+				</Button>
+				<Button className="flex-1" onClick={dock.sendMessage}>
+					<SendIcon size={20} />
+					{t.send}
+				</Button>
+			</div>
 		</>
 	);
 }
