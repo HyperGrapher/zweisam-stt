@@ -7,13 +7,13 @@ import {
 	internalQuery,
 	query,
 } from "./_generated/server";
+import { MAX_TEXT, MAX_TRANSLATION } from "./lib/limits";
 import { type Lang, langOf, type Person, requirePerson } from "./lib/person";
 import { engine, lang, person } from "./schema";
 import { translateWith } from "./translators";
 import type { EngineId } from "./translators/types";
 import { today } from "./usage";
 
-export const MAX_TEXT = 8000;
 const EARLIER = { messages: 6, characters: 1500 };
 const MAX_PHRASES = 200;
 const JOB_LIFETIME = 10 * 60_000;
@@ -152,9 +152,12 @@ export const run = action({
 	handler: async (ctx, args): Promise<Infer<typeof result>> => {
 		const me = await requirePerson(ctx);
 		const text = args.text.trim();
-		// A translation may be longer than what was written.
-		const longest = args.direction === "send" ? MAX_TEXT : 2 * MAX_TEXT;
-		if (!text || text.length > longest || (args.avoid?.length ?? 0) > longest) {
+		const longest = args.direction === "send" ? MAX_TEXT : MAX_TRANSLATION;
+		if (
+			!text ||
+			text.length > longest ||
+			(args.avoid?.length ?? 0) > MAX_TRANSLATION
+		) {
 			throw new Error("The text is empty or too long");
 		}
 

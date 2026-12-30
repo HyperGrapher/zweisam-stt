@@ -1,16 +1,22 @@
 import { useAction, useConvexAuth, useMutation, useQuery } from "convex/react";
 import { useCallback, useEffect, useReducer, useRef } from "react";
 import { api } from "../../../convex/_generated/api";
+import type { Doc } from "../../../convex/_generated/dataModel";
 import type { EngineId } from "../../../convex/translators/types";
 import { otherEngine, reducer, startState } from "./reducer";
 
 /** Longer than the slowest answer, so waiting always ends. */
 const PATIENCE = 120_000;
 
+export type Draft = Pick<
+	Doc<"messages">,
+	"original" | "translated" | "engine" | "input"
+>;
+
 const newId = () => crypto.randomUUID();
 
 /** Everything between writing and copying: the state, and what talks to Convex. */
-export function useDock(person: string) {
+export function useDock(person: string, onSend: (message: Draft) => void) {
 	const draftKey = `zweisam:draft:${person}`;
 	const [state, dispatch] = useReducer(reducer, draftKey, (key) =>
 		startState(localStorage.getItem(key) ?? ""),
@@ -105,6 +111,17 @@ export function useDock(person: string) {
 						: state.engine;
 				request(engine);
 			} else dispatch({ type: "show", engine: state.engine });
+		},
+		sendMessage: () => {
+			const translated = state.results[state.engine];
+			if (translated === undefined) return;
+			onSend({
+				original: text.trim(),
+				translated,
+				engine: state.engine,
+				input: "typed",
+			});
+			dispatch({ type: "discard" });
 		},
 		again: () => request(state.engine),
 		// DeepL has no second wording, so Gemma looks for one.

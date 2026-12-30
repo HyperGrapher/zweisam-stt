@@ -237,6 +237,10 @@
 		animation: editor-in 220ms var(--ease-soft) backwards;
 	}
 
+	.menu-in {
+		animation: menu-in 160ms var(--ease-soft) backwards;
+	}
+
 	/* A new text: rises a little while it fades in. */
 	.reveal {
 		animation: rise 320ms var(--ease-soft) backwards;
@@ -340,6 +344,13 @@
 	from {
 		opacity: 0.4;
 		transform: translateY(24px);
+	}
+}
+
+@keyframes menu-in {
+	from {
+		opacity: 0;
+		transform: scale(0.92);
 	}
 }
 

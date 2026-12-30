@@ -16,7 +16,10 @@ export default defineSchema({
 		input: v.union(v.literal("voice"), v.literal("typed")),
 		readAt: v.optional(v.number()),
 		rating: v.optional(v.union(v.literal("good"), v.literal("odd"))), // by the receiver
-	}).index("by_client_id", ["clientId"]),
+	})
+		.index("by_client_id", ["clientId"])
+		// Unread messages of one author, oldest first.
+		.index("by_author_read", ["author", "readAt"]),
 
 	phrases: defineTable({
 		tr: v.string(),
