@@ -12,6 +12,12 @@ import {
 } from "./speed";
 import { readWav } from "./wav";
 
+/**
+ * Longer than the slowest single step on an old phone. A slow engine still
+ * reports each second of sound, only a stuck one says nothing for this long.
+ */
+export const SILENCE = 30_000;
+
 export interface Progress {
 	writtenMs: number;
 	audioMs: number;
@@ -37,11 +43,30 @@ export function createTranscriber(lang: Lang) {
 	/** The speed test that is running. Gone as soon as somebody speaks. */
 	let test: object | undefined;
 	let lastId = 0;
+	/** Pieces the worker has not answered yet. */
+	let owed = 0;
+	let watch: ReturnType<typeof setTimeout> | undefined;
+	let stuck = () => {};
 
-	const send = (message: ToWorker, transfer: Transferable[] = []) =>
+	const rest = () => {
+		clearTimeout(watch);
+		watch = undefined;
+	};
+	const wait = () => {
+		rest();
+		if (owed > 0 && job) watch = setTimeout(() => stuck(), SILENCE);
+	};
+	const send = (message: ToWorker, transfer: Transferable[] = []) => {
 		worker?.postMessage(message, transfer);
+		if (message.type === "audio" || message.type === "finish") {
+			owed++;
+			if (watch === undefined) wait();
+		}
+	};
 
 	function stop() {
+		rest();
+		owed = 0;
 		worker?.terminate();
 		worker = undefined;
 		ready = undefined;
@@ -60,6 +85,7 @@ export function createTranscriber(lang: Lang) {
 				stop();
 				retry();
 			};
+			stuck = crash;
 			mine.onerror = (event) => {
 				event.preventDefault();
 				crash();
@@ -68,10 +94,15 @@ export function createTranscriber(lang: Lang) {
 				if (data.type === "ready") resolve(data.threads);
 				else if (data.type === "failed") crash();
 				else if (job?.id !== data.id) return;
-				else if (data.type === "progress") job.onProgress(data);
-				else {
+				else if (data.type === "progress") {
+					owed = Math.max(0, owed - 1);
+					wait();
+					job.onProgress(data);
+				} else {
 					const { resolve } = job;
 					job = undefined;
+					owed = 0;
+					rest();
 					resolve(data);
 				}
 			};
@@ -128,6 +159,8 @@ export function createTranscriber(lang: Lang) {
 			reject,
 		};
 		job = mine;
+		owed = 0;
+		rest();
 		send({ type: "start", id, lang, names });
 		return {
 			push(pcm: Float32Array) {
@@ -140,7 +173,11 @@ export function createTranscriber(lang: Lang) {
 				return result;
 			},
 			cancel() {
-				if (job === mine) job = undefined;
+				if (job === mine) {
+					job = undefined;
+					owed = 0;
+					rest();
+				}
 				send({ type: "cancel", id });
 			},
 		};
