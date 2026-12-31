@@ -149,17 +149,17 @@ function Idle({
 	const t = useCopy();
 	const { text } = dock.state;
 	return (
-		<section className="dock !flex-row items-center !gap-2.5">
+		<section className="dock dock-idle !flex-row items-center !gap-2.5">
 			<button
 				ref={box}
 				type="button"
 				onClick={() => dock.dispatch({ type: "open" })}
-				className="min-h-13 min-w-0 flex-1 cursor-text truncate rounded-lg border border-input bg-background px-3.5 py-3 text-left text-[16.5px] leading-[1.4] text-muted-foreground transition-colors duration-150 hover:border-primary"
+				className="min-h-14 min-w-0 flex-1 cursor-text truncate rounded-full border border-input bg-card px-5 py-3 text-left text-[16.5px] leading-[1.4] text-muted-foreground shadow-(--shadow-float) transition-colors duration-150 hover:border-primary"
 			>
 				{text || t.write}
 			</button>
 			<Button
-				className="size-14 rounded-full"
+				className="size-14 rounded-full shadow-[0_12px_24px_-10px_var(--mine-to)]"
 				aria-label={t.speak}
 				title={t.speak}
 				aria-busy={speech.opening}

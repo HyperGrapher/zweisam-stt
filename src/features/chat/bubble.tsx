@@ -40,6 +40,7 @@ export type Pick = (key: string, y: number | undefined) => void;
 export const Bubble = memo(function Bubble({
 	message,
 	me,
+	first,
 	last,
 	waiting,
 	picked,
@@ -51,7 +52,9 @@ export const Bubble = memo(function Bubble({
 }: {
 	message: Message;
 	me: Person;
-	/** The last one in a row by the same person, with the picture. */
+	/** The first one in a row by the same person. */
+	first: boolean;
+	/** The last one in a row, with the tail and the other one's picture. */
 	last: boolean;
 	waiting: boolean;
 	picked: boolean;
@@ -91,25 +94,48 @@ export const Bubble = memo(function Bubble({
 			}}
 			{...press}
 			className={cn(
-				"relative max-w-[86%] rounded-xl px-3.5 pt-2.5 pb-2 [overflow-wrap:anywhere] transition-[background-color,color,outline-color] duration-200 [-webkit-touch-callout:none] lg:max-w-[70%] pointer-coarse:select-none",
+				"relative max-w-[84%] rounded-[20px] px-3 pt-2 pb-1.5 [overflow-wrap:anywhere] transition-[background-color,color,outline-color] duration-200 [-webkit-touch-callout:none] lg:max-w-[70%] pointer-coarse:select-none",
+				first && "mt-2.5",
 				mine
-					? "mr-10 self-end rounded-br-[5px]"
-					: "ringable ml-10 self-start rounded-bl-[5px] bg-partner-tint",
+					? "mr-1.5 self-end"
+					: "ringable ml-9.5 self-start bg-(--theirs) shadow-(--shadow-soft)",
+				// Bubbles in a row lean on each other on the speaker's side.
+				!first && (mine ? "rounded-tr-[7px]" : "rounded-tl-[7px]"),
+				mine ? "rounded-br-[7px]" : "rounded-bl-[7px]",
+				last && !(mine && waiting) && (mine ? "tail" : "tail tail-left"),
 				mine &&
 					(waiting
 						? "border border-dashed border-primary bg-card"
-						: "bg-primary text-primary-foreground"),
+						: "text-(--mine-ink) [background:var(--mine)] shadow-[0_10px_20px_-13px_var(--mine-to)]"),
+				"at" in message && "pop",
 				picked && "outline-3 outline-offset-2 outline-primary",
 			)}
 		>
 			<p
 				lang={lang}
-				className="text-[16.5px] leading-[1.38] whitespace-pre-line"
+				className="px-0.5 text-[16.5px] leading-[1.38] whitespace-pre-line"
 			>
 				{own}
 			</p>
-			<Other id={key} text={other} lang={otherLang} onToggle={onToggle} />
-			<p className="mt-1 flex items-center justify-end gap-1.5 text-[13px] tabular-nums opacity-85">
+			<Other
+				id={key}
+				text={other}
+				lang={otherLang}
+				tint={
+					!mine
+						? "bg-[color-mix(in_srgb,var(--partner)_10%,transparent)]"
+						: waiting
+							? "bg-muted"
+							: "bg-black/16"
+				}
+				onToggle={onToggle}
+			/>
+			<p
+				className={cn(
+					"mt-1 flex items-center justify-end gap-1.5 px-0.5 text-[13px] leading-[1.2] tabular-nums",
+					mine && !waiting ? "opacity-90" : "text-muted-foreground",
+				)}
+			>
 				{message.input === "voice" && <MicIcon size={14} />}
 				{waiting ? t.waiting : timeLabel(timeOf(message), lang)}
 				{/* One check mark once the server has it, two once it was seen. */}
@@ -117,7 +143,7 @@ export const Bubble = memo(function Bubble({
 					<span
 						role="img"
 						aria-label={message.readAt ? t.seen : t.sent}
-						className={cn(!message.readAt && "opacity-70")}
+						className={cn(!message.readAt && "opacity-75")}
 					>
 						{message.readAt ? (
 							<ChecksIcon size={17} />
@@ -127,14 +153,11 @@ export const Bubble = memo(function Bubble({
 					</span>
 				)}
 			</p>
-			{last && (
+			{last && !mine && (
 				<Avatar
 					person={author}
-					size={32}
-					className={cn(
-						"absolute bottom-0",
-						mine ? "left-[calc(100%+8px)]" : "right-[calc(100%+8px)]",
-					)}
+					size={28}
+					className="absolute right-[calc(100%+8px)] bottom-0"
 				/>
 			)}
 			{children}
@@ -147,11 +170,14 @@ function Other({
 	id,
 	text,
 	lang,
+	tint,
 	onToggle,
 }: {
 	id: string;
 	text: string;
 	lang: string;
+	/** The colour of the field the other language sits in. */
+	tint: string;
 	onToggle: Toggle;
 }) {
 	const t = useCopy();
@@ -179,13 +205,13 @@ function Other({
 
 	return (
 		<>
-			<div className="mt-1.5 border-t border-current/22 pt-1.5">
+			<div className={cn("mt-1.5 rounded-[12px] px-2.5 py-1.5", tint)}>
 				<p
 					ref={ref}
 					lang={lang}
 					data-other=""
 					className={cn(
-						"text-[14px] leading-[1.38] whitespace-pre-line",
+						"text-[14px] leading-[1.4] whitespace-pre-line",
 						!open && "line-clamp-2",
 					)}
 				>
@@ -197,7 +223,7 @@ function Other({
 					type="button"
 					aria-expanded={open}
 					onClick={toggle}
-					className="block min-h-11 cursor-pointer text-[15px] font-[650] underline underline-offset-3"
+					className="block min-h-11 cursor-pointer px-0.5 text-[15px] font-[650] underline underline-offset-3"
 				>
 					{open ? t.otherShort : t.otherWhole}
 				</button>

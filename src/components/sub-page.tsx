@@ -25,10 +25,10 @@ export function SubPage({
 	const navigate = useNavigate();
 	const canGoBack = useCanGoBack();
 	return (
-		<div className="page-in absolute inset-0 flex flex-col bg-background">
+		<div className="page-in wallpaper absolute inset-0 flex flex-col">
 			<header
 				className={cn(
-					"flex min-h-16 items-center gap-2.5 border-b bg-card pt-[calc(10px+env(safe-area-inset-top))] pr-2 pb-2.5 pl-1.5 lg:px-[max(24px,calc(50%-360px))]",
+					"flex min-h-16 items-center gap-2.5 rounded-b-[22px] bg-card pt-[calc(10px+env(safe-area-inset-top))] pr-2 pb-2.5 pl-1.5 shadow-(--shadow-soft) lg:px-[max(24px,calc(50%-360px))]",
 					className,
 				)}
 			>
@@ -59,7 +59,7 @@ export function SubPage({
 /** The bordered list on the settings and names pages. */
 export function Rows({ children }: { children: ReactNode }) {
 	return (
-		<div className="flex-none overflow-hidden rounded-lg border bg-card [&>*+*]:border-t">
+		<div className="flex-none overflow-hidden rounded-[22px] bg-card shadow-(--shadow-soft) [&>*+*]:border-t">
 			{children}
 		</div>
 	);

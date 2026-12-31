@@ -66,7 +66,7 @@ export function Writer({
 			}
 		>
 			{full && (
-				<header className="flex min-h-16 items-center gap-2.5 border-b bg-card pt-[calc(10px+env(safe-area-inset-top))] pr-2 pb-2.5 pl-1.5 lg:px-[max(14px,calc(50%-374px))]">
+				<header className="flex min-h-16 items-center gap-2.5 rounded-b-[22px] bg-card shadow-(--shadow-soft) pt-[calc(10px+env(safe-area-inset-top))] pr-2 pb-2.5 pl-1.5 lg:px-[max(14px,calc(50%-374px))]">
 					<Button
 						variant="ghost"
 						size="icon"

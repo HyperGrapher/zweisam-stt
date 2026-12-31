@@ -21,7 +21,10 @@ export function Chat({ active }: { active: boolean }) {
 	return (
 		<div
 			inert={!active}
-			className={cn("absolute inset-0 flex flex-col", !active && "invisible")}
+			className={cn(
+				"wallpaper absolute inset-0 flex flex-col",
+				!active && "invisible",
+			)}
 		>
 			<ChatHeader />
 			{offline && (

@@ -86,7 +86,7 @@ export function SignInForm() {
 			ref={form}
 			method="post"
 			onSubmit={submit}
-			className="rise-children grid w-full max-w-90 gap-4 px-5.5 py-6"
+			className="rise-children my-4 grid w-[calc(100%-32px)] max-w-90 gap-4 rounded-[28px] bg-card/90 px-5.5 py-7 shadow-(--shadow-float)"
 		>
 			<Brand motion={busy ? "talk" : tried ? undefined : "meet"} />
 			{unsent && <Alert variant="warning">{unsent}</Alert>}

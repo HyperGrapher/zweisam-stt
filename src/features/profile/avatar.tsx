@@ -20,8 +20,8 @@ export function AvatarProvider({ children }: { children: ReactNode }) {
 export const useAvatars = () => useContext(Context);
 
 const COLOUR = {
-	burak: "bg-(--turquoise-tint) text-(--turquoise)",
-	susi: "bg-(--tulip-tint) text-(--tulip)",
+	burak: "from-(--turquoise-from) to-(--turquoise-to)",
+	susi: "from-(--tulip-from) to-(--tulip-to)",
 };
 
 /** The picture, or the first letter until there is one. */
@@ -41,7 +41,7 @@ export function Avatar({
 			data-avatar={person}
 			style={{ width: size, height: size, fontSize: size * 0.45 }}
 			className={cn(
-				"grid flex-none place-items-center overflow-hidden rounded-full leading-none font-bold select-none *:col-start-1 *:row-start-1",
+				"grid flex-none place-items-center overflow-hidden rounded-full bg-linear-150 leading-none font-bold text-(--mine-ink) select-none *:col-start-1 *:row-start-1",
 				COLOUR[person],
 				className,
 			)}

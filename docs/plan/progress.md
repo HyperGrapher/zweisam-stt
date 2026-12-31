@@ -151,3 +151,7 @@ One example for each kind of name:
 ## Code review of 31 December
 
 Fixed the medium findings 1 to 5: a repeated translation is asked for once more and then taken, the chosen translator comes back for every new text, a message on its way for more than 2 seconds looks waiting, writing down and translating can be cancelled and a stuck speech engine is replaced after 30 seconds, and the checks also run on `master`. A Convex token now lasts 25 hours, so it is renewed about once a day. The low findings are open.
+
+## A new look (31 December 2026)
+
+Asked for by Burak: a wallpaper in both colours, gradient bubbles with tails, only the other one's picture, a floating field and microphone, and soft cards everywhere. `docs/plan/design.md` describes it and wins over the mockups. The server and the Android app are unchanged. Checked in a headless browser with made-up data, not on a phone.

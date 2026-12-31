@@ -6,53 +6,83 @@
 :root {
 	color-scheme: light dark;
 
-	--background: #fbfcfd;
-	--foreground: #17202b;
+	--background: #f7f3f1;
+	--foreground: #1c2031;
 	--card: #ffffff;
 	--card-foreground: var(--foreground);
 	--popover: #ffffff;
 	--popover-foreground: var(--foreground);
-	--muted: #eef2f5;
-	--muted-foreground: #54606d;
-	--secondary: #eef2f5;
+	--muted: #efebee;
+	--muted-foreground: #5a5e70;
+	--secondary: #efebee;
 	--secondary-foreground: var(--foreground);
 	--accent: var(--muted);
 	--accent-foreground: var(--foreground);
-	--border: #dbe2e8;
-	--input: #dbe2e8;
+	--border: #e5dfe3;
+	--input: #e5dfe3;
 	--destructive: #a92318;
 	--destructive-tint: #fdeeec;
 	--warn-tint: #fdf3dc;
 	--warn-ink: #6b4a00;
-	--turquoise: #0b6e79;
-	--turquoise-tint: #dcf0f1;
-	--tulip: #bf3c2c;
-	--tulip-tint: #fbe7e3;
+	--turquoise: #0a6c78;
+	--turquoise-tint: #d8eff0;
+	--tulip: #bd3049;
+	--tulip-tint: #fce4e8;
 	--primary-foreground: #ffffff;
 	--radius: 16px;
+
+	/* Solid surfaces of a person, always with white on them. */
+	--turquoise-from: #0d7f8b;
+	--turquoise-to: #0a5a75;
+	--tulip-from: #cf3f4f;
+	--tulip-to: #a32a66;
+	--mine-ink: #ffffff;
+
+	/* The wallpaper behind the conversation and the pages. */
+	--aura-turquoise: rgb(32 176 188 / 0.2);
+	--aura-tulip: rgb(236 92 116 / 0.17);
+	--aura-sun: rgb(246 176 92 / 0.14);
+	--doodle: rgb(96 62 96 / 0.085);
+
+	--shadow-soft:
+		0 1px 2px rgb(30 24 48 / 0.07), 0 10px 22px -14px rgb(30 24 48 / 0.3);
+	--shadow-float:
+		0 2px 6px rgb(30 24 48 / 0.08), 0 16px 36px -14px rgb(30 24 48 / 0.32);
 }
 
 /* Dark follows the phone's setting, and so does Tailwind's `dark:`. */
 @media (prefers-color-scheme: dark) {
 	:root {
-		--background: #0f151b;
-		--foreground: #edf2f6;
-		--card: #182029;
-		--popover: #182029;
-		--muted: #1f2933;
-		--muted-foreground: #a5b2be;
-		--secondary: #1f2933;
-		--border: #2c3844;
-		--input: #2c3844;
+		--background: #0c0f18;
+		--foreground: #eef1f8;
+		--card: #171c29;
+		--popover: #1b2130;
+		--muted: #232a3a;
+		--muted-foreground: #a6b0c6;
+		--secondary: #232a3a;
+		--border: #2b3346;
+		--input: #2b3346;
 		--destructive: #ff9c8f;
 		--destructive-tint: #3a1c19;
 		--warn-tint: #352a10;
 		--warn-ink: #f5d58c;
-		--turquoise: #5cc4ce;
-		--turquoise-tint: #143a40;
-		--tulip: #ff8f7d;
-		--tulip-tint: #4a231d;
-		--primary-foreground: #0f151b;
+		--turquoise: #5fd0d8;
+		--turquoise-tint: #12383f;
+		--tulip: #ff8fa0;
+		--tulip-tint: #45202c;
+		--primary-foreground: #0c0f18;
+		--turquoise-from: #10808c;
+		--turquoise-to: #0b536b;
+		--tulip-from: #c63d56;
+		--tulip-to: #8d2862;
+		--aura-turquoise: rgb(38 150 170 / 0.2);
+		--aura-tulip: rgb(190 60 110 / 0.18);
+		--aura-sun: rgb(120 90 200 / 0.12);
+		--doodle: rgb(200 210 255 / 0.065);
+		--shadow-soft:
+			0 1px 2px rgb(0 0 0 / 0.35), 0 10px 22px -14px rgb(0 0 0 / 0.8);
+		--shadow-float:
+			0 2px 6px rgb(0 0 0 / 0.35), 0 16px 36px -14px rgb(0 0 0 / 0.85);
 	}
 }
 
@@ -63,6 +93,8 @@
 	--primary-tint: var(--tulip-tint);
 	--partner-tint: var(--turquoise-tint);
 	--partner: var(--turquoise);
+	--mine-from: var(--tulip-from);
+	--mine-to: var(--tulip-to);
 	--ring: var(--primary);
 }
 
@@ -71,6 +103,20 @@
 	--primary-tint: var(--turquoise-tint);
 	--partner-tint: var(--tulip-tint);
 	--partner: var(--tulip);
+	--mine-from: var(--turquoise-from);
+	--mine-to: var(--turquoise-to);
+}
+
+/* The other one's bubbles: a card with a breath of their colour. */
+:root {
+	--theirs: color-mix(in srgb, var(--partner) 5%, var(--card));
+	--mine: linear-gradient(150deg, var(--mine-from), var(--mine-to));
+}
+
+@media (prefers-color-scheme: dark) {
+	:root {
+		--theirs: color-mix(in srgb, var(--partner) 10%, #1d2332);
+	}
 }
 
 @theme inline {
@@ -206,6 +252,31 @@
 		visibility: visible;
 	}
 
+	/*
+	 * Both our colours as soft light over paper, with small drawings of our
+	 * things. It stands still while the messages move, so it costs no frames.
+	 * The element has to be positioned.
+	 */
+	.wallpaper {
+		isolation: isolate;
+		background:
+			radial-gradient(120% 70% at 0% 0%, var(--aura-turquoise), transparent 62%),
+			radial-gradient(110% 65% at 100% 42%, var(--aura-tulip), transparent 62%),
+			radial-gradient(130% 60% at 10% 100%, var(--aura-sun), transparent 65%),
+			var(--background);
+	}
+
+	.wallpaper::before,
+	.doodles {
+		content: "";
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: var(--doodle);
+		mask: url("/wallpaper.svg") 0 0 / 300px 300px;
+		pointer-events: none;
+	}
+
 	/* Everything between writing and copying. */
 	.dock {
 		display: flex;
@@ -213,14 +284,22 @@
 		gap: 12px;
 		width: 100%;
 		padding: 12px 12px calc(14px + env(safe-area-inset-bottom));
-		border-top: 1px solid var(--border);
 		background: var(--card);
+		box-shadow: 0 -1px 0 var(--border);
+	}
+
+	/* At rest the field and the microphone float on the wallpaper. */
+	.dock-idle {
+		padding-top: 6px;
+		padding-bottom: calc(10px + env(safe-area-inset-bottom));
+		background: none;
+		box-shadow: none;
 	}
 
 	.dock-up {
 		max-height: 86%;
-		border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
-		box-shadow: 0 -10px 28px rgb(20 40 60 / 0.12);
+		border-radius: 28px 28px 0 0;
+		box-shadow: 0 -14px 40px -8px rgb(20 16 40 / 0.22);
 		animation: dock-up 200ms var(--ease-soft) backwards;
 	}
 
@@ -230,9 +309,40 @@
 			max-width: 720px;
 			margin: 0 auto 20px;
 			padding-bottom: 14px;
-			border: 1px solid var(--border);
 			border-radius: var(--radius-2xl);
+			box-shadow: var(--shadow-float);
 		}
+
+		.dock-idle {
+			padding-bottom: 0;
+			box-shadow: none;
+		}
+	}
+
+	/* The little hook of the last bubble in a row. */
+	.tail::before {
+		content: "";
+		position: absolute;
+		right: -6px;
+		bottom: 0;
+		width: 12px;
+		height: 18px;
+		background: var(--mine-to);
+		mask:
+			url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 18'%3E%3Cpath d='M0 0h6c0 8 2 13.5 6 16.6-2.6 1.9-7 1.6-12-.6z'/%3E%3C/svg%3E")
+			0 0 / 100% 100% no-repeat;
+	}
+
+	.tail-left::before {
+		right: auto;
+		left: -6px;
+		background: var(--theirs);
+		transform: scaleX(-1);
+	}
+
+	/* A message of mine that was just written. */
+	.pop {
+		animation: pop 320ms var(--spring) backwards;
 	}
 
 	.page-in {
@@ -379,6 +489,13 @@
 	}
 	30% {
 		transform: translateY(-2.5px) scale(1.05);
+	}
+}
+
+@keyframes pop {
+	from {
+		opacity: 0;
+		transform: translateY(10px) scale(0.94);
 	}
 }
 
