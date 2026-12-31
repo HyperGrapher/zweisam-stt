@@ -128,6 +128,21 @@ export function useDock(person: string, onSend: (message: Draft) => void) {
 			});
 			dispatch({ type: "discard" });
 		},
+		/**
+		 * Sends what is written, without a translation. The server wants one, so
+		 * it gets the same text twice, which is shown once.
+		 */
+		sendAsIs: () => {
+			const written = text.trim();
+			if (!written) return;
+			onSend({
+				original: written,
+				translated: written,
+				engine: state.engine,
+				input: voice ? "voice" : "typed",
+			});
+			dispatch({ type: "discard" });
+		},
 		again: () => request(state.engine),
 		// DeepL has no second wording, so Gemma looks for one.
 		differently: () => request("gemma", state.results[state.engine]),

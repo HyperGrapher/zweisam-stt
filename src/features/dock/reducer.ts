@@ -77,6 +77,9 @@ export const otherEngine = (engine: EngineId): EngineId =>
 export const isLong = (text: string) =>
 	text.length > 240 || text.split("\n").length > 6;
 
+/** Emoji, numbers and marks read the same in both languages. */
+export const hasWords = (text: string) => /\p{L}/u.test(text);
+
 /** Puts spoken text into a written one, with spaces where they belong. */
 export function insert(
 	text: string,

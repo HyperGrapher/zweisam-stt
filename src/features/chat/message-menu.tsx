@@ -15,7 +15,7 @@ import { useCopy } from "#/features/auth/viewer";
 import { copyText } from "#/lib/copy-text";
 import { api } from "../../../convex/_generated/api";
 import type { Person } from "../../../convex/lib/person";
-import type { Message } from "./bubble";
+import { type Message, sentAsIs } from "./bubble";
 
 /** Sits inside the bubble it belongs to. The two ratings only on received ones. */
 export function MessageMenu({
@@ -37,6 +37,7 @@ export function MessageMenu({
 	}, []);
 	const rate = useMutation(api.messages.rate);
 	const received = !("at" in message) && message.author !== me;
+	const asIs = sentAsIs(message);
 
 	async function copy(text: string, part = "") {
 		const result = await copyText(
@@ -66,21 +67,33 @@ export function MessageMenu({
 					bubble.current?.focus({ preventScroll: true });
 				}}
 			>
-				<DropdownMenuItem
-					onSelect={() =>
-						copy(message.translated, received ? "p" : "[data-other]")
-					}
-				>
-					<CopyIcon size={20} />
-					{t.copyTranslation}
-				</DropdownMenuItem>
-				<DropdownMenuItem
-					onSelect={() => copy(`${message.original}\n\n${message.translated}`)}
-				>
-					<CopyIcon size={20} />
-					{t.copyBoth}
-				</DropdownMenuItem>
-				{received && (
+				{asIs ? (
+					<DropdownMenuItem onSelect={() => copy(message.original, "p")}>
+						<CopyIcon size={20} />
+						{t.copy}
+					</DropdownMenuItem>
+				) : (
+					<>
+						<DropdownMenuItem
+							onSelect={() =>
+								copy(message.translated, received ? "p" : "[data-other]")
+							}
+						>
+							<CopyIcon size={20} />
+							{t.copyTranslation}
+						</DropdownMenuItem>
+						<DropdownMenuItem
+							onSelect={() =>
+								copy(`${message.original}\n\n${message.translated}`)
+							}
+						>
+							<CopyIcon size={20} />
+							{t.copyBoth}
+						</DropdownMenuItem>
+					</>
+				)}
+				{/* There is nothing to judge without a translation. */}
+				{received && !asIs && (
 					<>
 						<DropdownMenuSeparator />
 						{(["good", "odd"] as const).map((rating) => (

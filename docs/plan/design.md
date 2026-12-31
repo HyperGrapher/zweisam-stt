@@ -31,9 +31,13 @@ They are in `src/styles.css`, names follow shadcn/ui.
 | turquoise gradient | `#185d66` to `#114550` | `#175760` to `#103f4d` |
 | indigo gradient | `#494e85` to `#31356a` | `#444881` to `#2e3160` |
 
-`--primary`, `--ring`, `--primary-tint`, `--ring-soft` and `--mine` take the person's own colour, `--partner`, `--theirs` and `--theirs-field` the other's. Set them with `data-person="burak"` or `"susi"` on `<html>`. Before sign-in, a Turkish browser gets turquoise and any other browser gets indigo. Light or dark is chosen in the settings: automatic (the phone's setting, the default), light or dark. It is kept on the device, and `<html data-theme>` carries it. White on a gradient has to keep a contrast of 7, also at its lightest corner, so that small times and check marks stay readable. The voice orb reads `--primary` and `--partner`, so both stay hex colours.
+`--primary`, `--ring`, `--primary-tint`, `--ring-soft` and `--mine` take the person's own colour, `--partner`, `--theirs` and `--theirs-field` the other's. Set them with `data-person="burak"` or `"susi"` on `<html>`. Before sign-in, a Turkish browser gets turquoise and any other browser gets indigo. Light or dark is chosen in the settings: dark (the default), light or automatic (the phone's setting). It is kept on the device, and `<html data-theme>` carries it. White on a gradient has to keep a contrast of 7, also at its lightest corner, so that small times and check marks stay readable. The voice orb reads `--primary` and `--partner`, so both stay hex colours.
 
 ## Surfaces
+
+No bare `dvh` for something that has to fill the screen: an older browser drops it. Use `inset-0`, or `min-h-screen` with `min-h-dvh` behind `supports-`.
+
+**Starting up.** The installed app starts dark: the manifest's colour and the icons' background are the dark page's. Android takes one colour from the manifest and can't follow a theme. An iPhone takes a picture from `public/splash` by screen size and by the phone's light or dark setting, see `features/phone/splash.ts`.
 
 No `color-mix()`. Burak's phone has a browser without it, and the build's fallback is the colour at full strength, which made the other one's bubbles unreadable. Write the mixed colour out, as `--turquoise-card` and its neighbours do. The development server doesn't add the fallback, so only a built page shows such a mistake.
 
