@@ -143,7 +143,7 @@ export const Bubble = memo(function Bubble({
 					<span
 						role="img"
 						aria-label={message.readAt ? t.seen : t.sent}
-						className={cn(!message.readAt && "opacity-75")}
+						className={cn(!message.readAt && "opacity-85")}
 					>
 						{message.readAt ? (
 							<ChecksIcon size={17} />
