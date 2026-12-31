@@ -6,43 +6,43 @@
 :root {
 	color-scheme: light dark;
 
-	--background: #f7f3f1;
-	--foreground: #1c2031;
+	--background: #f3f3f7;
+	--foreground: #1b2032;
 	--card: #ffffff;
 	--card-foreground: var(--foreground);
 	--popover: #ffffff;
 	--popover-foreground: var(--foreground);
-	--muted: #efebee;
-	--muted-foreground: #5a5e70;
-	--secondary: #efebee;
+	--muted: #ebecf2;
+	--muted-foreground: #555b70;
+	--secondary: #ebecf2;
 	--secondary-foreground: var(--foreground);
 	--accent: var(--muted);
 	--accent-foreground: var(--foreground);
-	--border: #e5dfe3;
-	--input: #e5dfe3;
+	--border: #dfe1ea;
+	--input: #dfe1ea;
 	--destructive: #a92318;
 	--destructive-tint: #fdeeec;
 	--warn-tint: #fdf3dc;
 	--warn-ink: #6b4a00;
-	--turquoise: #0a6c78;
-	--turquoise-tint: #d8eff0;
-	--tulip: #bd3049;
-	--tulip-tint: #fce4e8;
+	--turquoise: #196570;
+	--turquoise-tint: #dcecee;
+	--indigo: #474c8c;
+	--indigo-tint: #e5e6f4;
 	--primary-foreground: #ffffff;
 	--radius: 16px;
 
 	/* Solid surfaces of a person, always with white on them. */
-	--turquoise-from: #0d7f8b;
-	--turquoise-to: #0a5a75;
-	--tulip-from: #cf3f4f;
-	--tulip-to: #a32a66;
+	--turquoise-from: #24717b;
+	--turquoise-to: #18505f;
+	--indigo-from: #5a5f99;
+	--indigo-to: #3d4174;
 	--mine-ink: #ffffff;
 
 	/* The wallpaper behind the conversation and the pages. */
-	--aura-turquoise: rgb(32 176 188 / 0.2);
-	--aura-tulip: rgb(236 92 116 / 0.17);
-	--aura-sun: rgb(246 176 92 / 0.14);
-	--doodle: rgb(96 62 96 / 0.085);
+	--aura-turquoise: rgb(60 156 170 / 0.17);
+	--aura-indigo: rgb(112 122 200 / 0.15);
+	--aura-sun: rgb(150 175 215 / 0.14);
+	--doodle: rgb(52 62 104 / 0.085);
 
 	--shadow-soft:
 		0 1px 2px rgb(30 24 48 / 0.07), 0 10px 22px -14px rgb(30 24 48 / 0.3);
@@ -66,18 +66,18 @@
 		--destructive-tint: #3a1c19;
 		--warn-tint: #352a10;
 		--warn-ink: #f5d58c;
-		--turquoise: #5fd0d8;
-		--turquoise-tint: #12383f;
-		--tulip: #ff8fa0;
-		--tulip-tint: #45202c;
+		--turquoise: #6cc3cb;
+		--turquoise-tint: #14343b;
+		--indigo: #adb3ea;
+		--indigo-tint: #272b4a;
 		--primary-foreground: #0c0f18;
-		--turquoise-from: #10808c;
-		--turquoise-to: #0b536b;
-		--tulip-from: #c63d56;
-		--tulip-to: #8d2862;
-		--aura-turquoise: rgb(38 150 170 / 0.2);
-		--aura-tulip: rgb(190 60 110 / 0.18);
-		--aura-sun: rgb(120 90 200 / 0.12);
+		--turquoise-from: #1f6a74;
+		--turquoise-to: #17475a;
+		--indigo-from: #545995;
+		--indigo-to: #383c6e;
+		--aura-turquoise: rgb(38 130 150 / 0.18);
+		--aura-indigo: rgb(96 104 190 / 0.18);
+		--aura-sun: rgb(70 90 160 / 0.12);
 		--doodle: rgb(200 210 255 / 0.065);
 		--shadow-soft:
 			0 1px 2px rgb(0 0 0 / 0.35), 0 10px 22px -14px rgb(0 0 0 / 0.8);
@@ -86,23 +86,23 @@
 	}
 }
 
-/* Colour says who speaks. Without a person it is tulip red. */
+/* Colour says who speaks. Without a person it is indigo. */
 :root,
 :root[data-person="susi"] {
-	--primary: var(--tulip);
-	--primary-tint: var(--tulip-tint);
+	--primary: var(--indigo);
+	--primary-tint: var(--indigo-tint);
 	--partner-tint: var(--turquoise-tint);
 	--partner: var(--turquoise);
-	--mine-from: var(--tulip-from);
-	--mine-to: var(--tulip-to);
+	--mine-from: var(--indigo-from);
+	--mine-to: var(--indigo-to);
 	--ring: var(--primary);
 }
 
 :root[data-person="burak"] {
 	--primary: var(--turquoise);
 	--primary-tint: var(--turquoise-tint);
-	--partner-tint: var(--tulip-tint);
-	--partner: var(--tulip);
+	--partner-tint: var(--indigo-tint);
+	--partner: var(--indigo);
 	--mine-from: var(--turquoise-from);
 	--mine-to: var(--turquoise-to);
 }
@@ -261,7 +261,7 @@
 		isolation: isolate;
 		background:
 			radial-gradient(120% 70% at 0% 0%, var(--aura-turquoise), transparent 62%),
-			radial-gradient(110% 65% at 100% 42%, var(--aura-tulip), transparent 62%),
+			radial-gradient(110% 65% at 100% 42%, var(--aura-indigo), transparent 62%),
 			radial-gradient(130% 60% at 10% 100%, var(--aura-sun), transparent 65%),
 			var(--background);
 	}
@@ -469,7 +469,7 @@
 	.glow::after {
 		right: -30vmin;
 		bottom: -22%;
-		background: radial-gradient(closest-side, var(--tulip-tint), transparent);
+		background: radial-gradient(closest-side, var(--indigo-tint), transparent);
 		animation-direction: alternate-reverse;
 	}
 }

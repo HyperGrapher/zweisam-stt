@@ -12,7 +12,7 @@ export interface Viewer {
 /**
  * Language and colour of the page. Until we know who it is, they follow the
  * browser: German for German, otherwise Turkish. Turquoise for Turkish,
- * otherwise tulip red.
+ * otherwise indigo.
  */
 export function viewerFor(person: Person | null, acceptLanguage = ""): Viewer {
 	if (person) return { person, lang: langOf(person), look: person };

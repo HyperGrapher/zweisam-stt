@@ -21,7 +21,7 @@ export const useAvatars = () => useContext(Context);
 
 const COLOUR = {
 	burak: "from-(--turquoise-from) to-(--turquoise-to)",
-	susi: "from-(--tulip-from) to-(--tulip-to)",
+	susi: "from-(--indigo-from) to-(--indigo-to)",
 };
 
 /** The picture, or the first letter until there is one. */
