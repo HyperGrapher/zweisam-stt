@@ -38,6 +38,18 @@
 	--indigo-to: #31356a;
 	--mine-ink: #ffffff;
 
+	/*
+	 * Cards with a breath of a colour, the field inside them and the soft edge
+	 * of the unread ring. Written out: a browser without color-mix gets the
+	 * colour at full strength from the build, and then nothing can be read.
+	 */
+	--turquoise-card: #f3f7f8;
+	--turquoise-field: #dde8ea;
+	--turquoise-soft: rgb(25 101 112 / 0.22);
+	--indigo-card: #f6f6f9;
+	--indigo-field: #e4e5ee;
+	--indigo-soft: rgb(71 76 140 / 0.22);
+
 	/* The wallpaper behind the conversation and the pages. */
 	--aura-turquoise: rgb(60 156 170 / 0.17);
 	--aura-indigo: rgb(112 122 200 / 0.15);
@@ -75,6 +87,12 @@
 		--turquoise-to: #103f4d;
 		--indigo-from: #444881;
 		--indigo-to: #2e3160;
+		--turquoise-card: #253341;
+		--turquoise-field: #2c414f;
+		--turquoise-soft: rgb(108 195 203 / 0.22);
+		--indigo-card: #2b3144;
+		--indigo-field: #383e55;
+		--indigo-soft: rgb(173 179 234 / 0.22);
 		--aura-turquoise: rgb(38 130 150 / 0.18);
 		--aura-indigo: rgb(96 104 190 / 0.18);
 		--aura-sun: rgb(70 90 160 / 0.12);
@@ -95,6 +113,9 @@
 	--partner: var(--turquoise);
 	--mine-from: var(--indigo-from);
 	--mine-to: var(--indigo-to);
+	--theirs: var(--turquoise-card);
+	--theirs-field: var(--turquoise-field);
+	--ring-soft: var(--indigo-soft);
 	--ring: var(--primary);
 }
 
@@ -105,18 +126,13 @@
 	--partner: var(--indigo);
 	--mine-from: var(--turquoise-from);
 	--mine-to: var(--turquoise-to);
+	--theirs: var(--indigo-card);
+	--theirs-field: var(--indigo-field);
+	--ring-soft: var(--turquoise-soft);
 }
 
-/* The other one's bubbles: a card with a breath of their colour. */
 :root {
-	--theirs: color-mix(in srgb, var(--partner) 5%, var(--card));
 	--mine: linear-gradient(150deg, var(--mine-from), var(--mine-to));
-}
-
-@media (prefers-color-scheme: dark) {
-	:root {
-		--theirs: color-mix(in srgb, var(--partner) 10%, #1d2332);
-	}
 }
 
 @theme inline {
@@ -427,7 +443,7 @@
 		border-radius: inherit;
 		box-shadow:
 			inset 0 0 0 2px var(--primary),
-			inset 0 0 0 6px color-mix(in srgb, var(--primary) 22%, transparent);
+			inset 0 0 0 6px var(--ring-soft);
 		opacity: 0;
 		pointer-events: none;
 		transition: opacity 900ms;
