@@ -28,10 +28,10 @@ They are in `src/styles.css`, names follow shadcn/ui.
 | `--warn-tint`, `--warn-ink` | `#fdf3dc`, `#6b4a00` | `#352a10`, `#f5d58c` |
 | turquoise (text), pale | `#196570`, `#dcecee` | `#6cc3cb`, `#14343b` |
 | indigo (text), pale | `#474c8c`, `#e5e6f4` | `#adb3ea`, `#272b4a` |
-| turquoise gradient | `#24717b` to `#18505f` | `#1f6a74` to `#17475a` |
-| indigo gradient | `#5a5f99` to `#3d4174` | `#545995` to `#383c6e` |
+| turquoise gradient | `#185d66` to `#114550` | `#175760` to `#103f4d` |
+| indigo gradient | `#494e85` to `#31356a` | `#444881` to `#2e3160` |
 
-`--primary`, `--ring`, `--primary-tint` and `--mine` take the person's own colour, `--partner` and `--theirs` the other's. Set them with `data-person="burak"` or `"susi"` on `<html>`. Before sign-in, a Turkish browser gets turquoise and any other browser gets indigo. Dark follows the phone's setting. White on a gradient has to keep a contrast of 4.5. The voice orb reads `--primary` and `--partner`, so both stay hex colours.
+`--primary`, `--ring`, `--primary-tint` and `--mine` take the person's own colour, `--partner` and `--theirs` the other's. Set them with `data-person="burak"` or `"susi"` on `<html>`. Before sign-in, a Turkish browser gets turquoise and any other browser gets indigo. Dark follows the phone's setting. White on a gradient has to keep a contrast of 7, also at its lightest corner, so that small times and check marks stay readable. The voice orb reads `--primary` and `--partner`, so both stay hex colours.
 
 ## Surfaces
 

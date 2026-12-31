@@ -32,10 +32,10 @@
 	--radius: 16px;
 
 	/* Solid surfaces of a person, always with white on them. */
-	--turquoise-from: #24717b;
-	--turquoise-to: #18505f;
-	--indigo-from: #5a5f99;
-	--indigo-to: #3d4174;
+	--turquoise-from: #185d66;
+	--turquoise-to: #114550;
+	--indigo-from: #494e85;
+	--indigo-to: #31356a;
 	--mine-ink: #ffffff;
 
 	/* The wallpaper behind the conversation and the pages. */
@@ -71,10 +71,10 @@
 		--indigo: #adb3ea;
 		--indigo-tint: #272b4a;
 		--primary-foreground: #0c0f18;
-		--turquoise-from: #1f6a74;
-		--turquoise-to: #17475a;
-		--indigo-from: #545995;
-		--indigo-to: #383c6e;
+		--turquoise-from: #175760;
+		--turquoise-to: #103f4d;
+		--indigo-from: #444881;
+		--indigo-to: #2e3160;
 		--aura-turquoise: rgb(38 130 150 / 0.18);
 		--aura-indigo: rgb(96 104 190 / 0.18);
 		--aura-sun: rgb(70 90 160 / 0.12);
