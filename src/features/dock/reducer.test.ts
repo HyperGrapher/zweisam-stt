@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 import {
 	type DockAction,
+	hasWords,
 	insert,
 	isLong,
 	reducer,
@@ -288,4 +289,9 @@ test("the saved translator is back for every new text", () => {
 	const edited = reducer(once, { type: "edit", text: "Merhaba canım" });
 	expect(edited.engine).toBe("deepl");
 	expect(reducer(once, { type: "heard", text: "Selam" }).engine).toBe("deepl");
+});
+
+test("emoji, numbers and marks need no translation", () => {
+	expect(["❤️", "😘😘", "👍 !", "18:30", "1️⃣"].map(hasWords)).not.toContain(true);
+	expect(["ok ❤️", "Tamam", "çok", "Ja."].map(hasWords)).not.toContain(false);
 });

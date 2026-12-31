@@ -20,6 +20,10 @@ export type Message = Doc<"messages"> | Unsent;
 export const timeOf = (message: Message) =>
 	"at" in message ? message.at : message._creationTime;
 
+/** Sent without a translation, or one that reads the same. Shown once. */
+export const sentAsIs = (message: Message) =>
+	message.original === message.translated;
+
 export const authorOf = (message: Message, me: Person): Person =>
 	"at" in message ? me : message.author;
 
@@ -72,6 +76,7 @@ export const Bubble = memo(function Bubble({
 	const own = mine ? message.original : message.translated;
 	const other = mine ? message.translated : message.original;
 	const otherLang = lang === "tr" ? "de" : "tr";
+	const asIs = sentAsIs(message);
 	const key = message.clientId;
 	const press = usePress((y) => onPick(key, y));
 
@@ -112,20 +117,22 @@ export const Bubble = memo(function Bubble({
 			)}
 		>
 			<p
-				lang={lang}
+				lang={asIs && !mine ? otherLang : lang}
 				className="px-0.5 text-[16.5px] leading-[1.38] whitespace-pre-line"
 			>
 				{own}
 			</p>
-			<Other
-				id={key}
-				text={other}
-				lang={otherLang}
-				tint={
-					!mine ? "bg-(--theirs-field)" : waiting ? "bg-muted" : "bg-black/16"
-				}
-				onToggle={onToggle}
-			/>
+			{!asIs && (
+				<Other
+					id={key}
+					text={other}
+					lang={otherLang}
+					tint={
+						!mine ? "bg-(--theirs-field)" : waiting ? "bg-muted" : "bg-black/16"
+					}
+					onToggle={onToggle}
+				/>
+			)}
 			<p
 				className={cn(
 					"mt-1 flex items-center justify-end gap-1.5 px-0.5 text-[13px] leading-[1.2] tabular-nums",

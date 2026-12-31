@@ -6,7 +6,7 @@ import { Button } from "#/components/ui/button";
 import { useCopy, useViewer } from "#/features/auth/viewer";
 import { cn } from "#/lib/utils";
 import { MAX_TEXT } from "../../../convex/lib/limits";
-import type { Selection } from "./reducer";
+import { hasWords, type Selection } from "./reducer";
 import { useBackButton } from "./use-back-button";
 import type { Dock } from "./use-dock";
 import { showCursor } from "./viewport";
@@ -33,6 +33,9 @@ export function Writer({
 	const { text, full, voice } = state;
 	const tooLong = text.trim().length > MAX_TEXT;
 	const ready = text.trim() !== "" && !tooLong;
+	/** Without words there is nothing to translate, and it is just sent. */
+	const words = hasWords(text) || !text.trim();
+	const submit = () => (words ? dock.translate() : dock.sendAsIs());
 
 	useBackButton(full, () => dispatch({ type: "full", full: false }));
 
@@ -108,7 +111,7 @@ export function Writer({
 					onKeyDown={(event) => {
 						if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
 							event.preventDefault();
-							if (ready) dock.translate();
+							if (ready) submit();
 						}
 					}}
 					className={cn(
@@ -144,10 +147,11 @@ export function Writer({
 						{t.tooLong}
 					</Alert>
 				)}
-				<div className="flex items-center justify-between gap-2.5">
+				<div className="flex flex-wrap items-center justify-end gap-x-1.5 gap-y-2.5">
 					{full ? (
 						<Button
 							variant="ghost"
+							className="mr-auto px-2"
 							onClick={() => {
 								const box = field.current;
 								onTalk({
@@ -160,15 +164,32 @@ export function Writer({
 							{t.speakMore}
 						</Button>
 					) : (
-						<Button variant="ghost" size="sm" onClick={discard}>
+						<Button
+							variant="ghost"
+							size="sm"
+							className="mr-auto px-2"
+							onClick={discard}
+						>
 							{t.cancel}
 						</Button>
 					)}
+					{words && ready && (
+						<Button
+							variant="ghost"
+							size="sm"
+							className="px-2"
+							onClick={dock.sendAsIs}
+						>
+							{t.sendAsIs}
+						</Button>
+					)}
 					<Button
+						// Over the full height there is no room for all three in a row.
+						className={full && words && ready ? "w-full" : "px-4.5"}
 						aria-disabled={!ready}
-						onClick={() => ready && dock.translate()}
+						onClick={() => ready && submit()}
 					>
-						{t.translate}
+						{words ? t.translate : t.send}
 					</Button>
 				</div>
 			</div>

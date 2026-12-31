@@ -66,6 +66,7 @@ const tr = {
 	unsentStay:
 		"Gönderilmeyen mesajlar bu cihazda kaldı. Tekrar girince gönderilecek.",
 	translate: "Çevir",
+	sendAsIs: "Çevirmeden gönder",
 	fullScreen: "Tam ekran düzenle",
 	shrink: "Küçült",
 	editText: "Metni düzenle",
@@ -231,6 +232,7 @@ const de: Copy = {
 	unsentStay:
 		"Nicht gesendete Nachrichten bleiben auf diesem Gerät. Sie gehen raus, wenn du dich wieder anmeldest.",
 	translate: "Übersetzen",
+	sendAsIs: "So senden",
 	fullScreen: "In voller Höhe bearbeiten",
 	shrink: "Verkleinern",
 	editText: "Text bearbeiten",
