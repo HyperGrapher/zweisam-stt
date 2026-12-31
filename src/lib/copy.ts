@@ -60,6 +60,11 @@ const tr = {
 
 	write: "Türkçe yaz",
 	cancel: "Vazgeç",
+	dropRecording: "Kayıt silinsin mi?",
+	drop: "Sil",
+	keep: "Devam et",
+	unsentStay:
+		"Gönderilmeyen mesajlar bu cihazda kaldı. Tekrar girince gönderilecek.",
 	translate: "Çevir",
 	fullScreen: "Tam ekran düzenle",
 	shrink: "Küçült",
@@ -215,6 +220,11 @@ const de: Copy = {
 
 	write: "Schreib auf Deutsch",
 	cancel: "Abbrechen",
+	dropRecording: "Aufnahme verwerfen?",
+	drop: "Verwerfen",
+	keep: "Weiter",
+	unsentStay:
+		"Nicht gesendete Nachrichten bleiben auf diesem Gerät. Sie gehen raus, wenn du dich wieder anmeldest.",
 	translate: "Übersetzen",
 	fullScreen: "In voller Höhe bearbeiten",
 	shrink: "Verkleinern",

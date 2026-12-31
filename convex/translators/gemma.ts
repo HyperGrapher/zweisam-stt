@@ -1,4 +1,4 @@
-import { askJson, checkAnswer, failure } from "./request";
+import { askJson, askTwice, checkAnswer, failure } from "./request";
 import type { TranslateInput, Translator } from "./types";
 
 const MODEL = "@cf/google/gemma-4-26b-a4b-it";
@@ -82,7 +82,7 @@ interface Answer {
 	errors?: { code?: number }[];
 }
 
-export const gemma: Translator = async (input) => {
+const once: Translator = async (input) => {
 	const account = process.env.CLOUDFLARE_ACCOUNT_ID;
 	const token = process.env.WORKERS_AI_API_TOKEN;
 	if (!account || !token) {
@@ -129,3 +129,6 @@ export const gemma: Translator = async (input) => {
 		stripQuotes(input.text, dropNewEmoji(input.text, content)),
 	);
 };
+
+export const gemma: Translator = (input) =>
+	askTwice(input.text, () => once(input));

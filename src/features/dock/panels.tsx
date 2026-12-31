@@ -60,6 +60,13 @@ export function Translating({ dock }: { dock: Dock }) {
 					{text}
 				</p>
 			)}
+			<Button
+				variant="ghost"
+				className="justify-self-start"
+				onClick={() => dock.dispatch({ type: "write" })}
+			>
+				{t.cancel}
+			</Button>
 		</>
 	);
 }

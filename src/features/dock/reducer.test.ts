@@ -274,3 +274,18 @@ test("a text counts as spoken until the box is empty", () => {
 	expect(after(heard, { type: "discard" }).voice).toBe(false);
 	expect(startState("Merhaba", true).voice).toBe(true);
 });
+
+test("the saved translator is back for every new text", () => {
+	const deepl = reducer(startState(""), { type: "prefer", engine: "deepl" });
+	// Gemma was asked for one message.
+	const once = reducer(reducer(deepl, { type: "edit", text: "Merhaba" }), {
+		type: "request",
+		engine: "gemma",
+		id: "1",
+	});
+	expect(once.engine).toBe("gemma");
+	expect(reducer(once, { type: "discard" }).engine).toBe("deepl");
+	const edited = reducer(once, { type: "edit", text: "Merhaba canım" });
+	expect(edited.engine).toBe("deepl");
+	expect(reducer(once, { type: "heard", text: "Selam" }).engine).toBe("deepl");
+});

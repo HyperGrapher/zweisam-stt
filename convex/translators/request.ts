@@ -56,9 +56,30 @@ export async function askJson(
 	}
 }
 
+/** Web and mail addresses stay as they are in every language. */
+const ADDRESS = /\b(?:https?:\/\/|www\.)\S+|\S+@\S+\.\p{L}+/giu;
+
+/** The text came back as it was. */
+export const UNCHANGED = failure("bad_answer");
+
 /**
- * An empty answer is no translation, and neither is the original itself. One or
- * two words may stay the same, such as a name, "Okay" or an emoji.
+ * A model that only repeats the text is asked once more. If it comes back the
+ * same again, it is taken as it is, such as a name or a text that already is in
+ * the other language. The person sees it before sending.
+ */
+export async function askTwice(
+	original: string,
+	ask: () => Promise<TranslateOutput>,
+): Promise<TranslateOutput> {
+	const first = await ask();
+	if (first !== UNCHANGED) return first;
+	const second = await ask();
+	return second === UNCHANGED ? { ok: true, text: original.trim() } : second;
+}
+
+/**
+ * An empty answer is no translation. One or two words may stay the same, such
+ * as a name, "Okay" or an emoji, and so may addresses.
  */
 export function checkAnswer(
 	original: string,
@@ -68,7 +89,7 @@ export function checkAnswer(
 		return failure("bad_answer");
 	}
 	const text = answer.trim();
-	const words = text.match(/\p{L}+/gu)?.length ?? 0;
-	if (words > 2 && text === original.trim()) return failure("bad_answer");
+	const words = text.replace(ADDRESS, " ").match(/\p{L}+/gu)?.length ?? 0;
+	if (words > 2 && text === original.trim()) return UNCHANGED;
 	return { ok: true, text };
 }

@@ -33,7 +33,7 @@ export function SpeechPanel({
 		case "recording":
 			return <Listening speech={speech} />;
 		case "writing":
-			return <Writing {...state} />;
+			return <Writing {...state} onDrop={speech.cancel} />;
 		case "problem":
 			return <Problem speech={speech} what={state.what} onWrite={onWrite} />;
 	}
@@ -201,11 +201,15 @@ function Wave({ speech: { onLevel } }: { speech: Speech }) {
 function Writing({
 	writtenMs,
 	audioMs,
+	onDrop,
 }: {
 	writtenMs: number;
 	audioMs: number;
+	onDrop: () => void;
 }) {
 	const t = useCopy();
+	/** The recording is gone for good, so it asks first. */
+	const [asking, setAsking] = useState(false);
 	const long = audioMs >= LONG_MS;
 	const text = t.written(clock(writtenMs / 1000), clock(audioMs / 1000));
 	return (
@@ -223,6 +227,29 @@ function Writing({
 				/>
 			)}
 			<p className="tabular-nums">{long ? text : t.voiceStays}</p>
+			{asking ? (
+				<div className="reveal grid gap-2.5">
+					<p role="alert" className="font-bold">
+						{t.dropRecording}
+					</p>
+					<div className="flex items-center gap-2.5">
+						<Button variant="outline" onClick={onDrop}>
+							{t.drop}
+						</Button>
+						<Button className="flex-1" onClick={() => setAsking(false)}>
+							{t.keep}
+						</Button>
+					</div>
+				</div>
+			) : (
+				<Button
+					variant="ghost"
+					className="justify-self-start"
+					onClick={() => setAsking(true)}
+				>
+					{t.cancel}
+				</Button>
+			)}
 		</>
 	);
 }

@@ -7,7 +7,7 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 import { api } from "../../../convex/_generated/api";
 import type { Person } from "../../../convex/lib/person";
 import type { Draft } from "../dock/use-dock";
-import { createOutbox } from "./outbox";
+import { createOutbox, type Unsent } from "./outbox";
 
 const outboxes = new Map<Person, ReturnType<typeof createOutbox>>();
 
@@ -62,6 +62,22 @@ export function useOutbox(person: Person) {
 		[outbox],
 	);
 	return { unsent, send, stuck: failures > 0 };
+}
+
+/** A message that is on its way for longer doesn't look sent. */
+const LATE_AFTER = 2000;
+
+/** Draws again when the next unsent message gets old, and says which ones are. */
+export function useLate(unsent: readonly Unsent[]) {
+	const [now, setNow] = useState(Date.now);
+	useEffect(() => {
+		const next = unsent.find(({ at }) => at + LATE_AFTER > now);
+		if (!next) return;
+		const wait = Math.max(0, next.at + LATE_AFTER - Date.now());
+		const timer = setTimeout(() => setNow(Date.now()), wait);
+		return () => clearTimeout(timer);
+	}, [unsent, now]);
+	return (at: number) => at + LATE_AFTER <= now;
 }
 
 const NOTICE_AFTER = 3000;

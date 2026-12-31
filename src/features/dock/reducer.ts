@@ -25,6 +25,8 @@ export interface DockState {
 	full: boolean;
 	/** Whose translation is shown or asked for. */
 	engine: EngineId;
+	/** The one chosen in the settings. Every new text starts with it. */
+	saved: EngineId;
 	/** Finished translations of exactly this text. */
 	results: PerEngine<string>;
 	/** Requests we still want an answer to. Any other answer is ignored. */
@@ -106,6 +108,7 @@ export const startState = (draft: string, voice = false): DockState => ({
 	voice: voice && draft !== "",
 	full: false,
 	engine: "gemma",
+	saved: "gemma",
 	...nothing,
 });
 
@@ -123,7 +126,7 @@ export function reducer(state: DockState, action: DockAction): DockState {
 			return { ...state, mode: "idle", full: false };
 
 		case "discard":
-			return { ...startState(""), engine: state.engine };
+			return { ...startState(""), engine: state.saved, saved: state.saved };
 
 		case "restore":
 			// Something new may have been written in the meantime.
@@ -143,6 +146,7 @@ export function reducer(state: DockState, action: DockAction): DockState {
 			return {
 				...state,
 				...nothing,
+				engine: state.saved,
 				mode: "typing",
 				text,
 				voice: true,
@@ -156,6 +160,7 @@ export function reducer(state: DockState, action: DockAction): DockState {
 				: {
 						...state,
 						...nothing,
+						engine: state.saved,
 						text: action.text,
 						// An emptied box starts from the beginning.
 						voice: state.voice && action.text !== "",
@@ -174,10 +179,10 @@ export function reducer(state: DockState, action: DockAction): DockState {
 			};
 
 		case "prefer":
-			// Only before there is something to look at.
+			// What is shown only changes before there is something to look at.
 			return state.mode === "idle" || state.mode === "typing"
-				? { ...state, engine: action.engine }
-				: state;
+				? { ...state, engine: action.engine, saved: action.engine }
+				: { ...state, saved: action.engine };
 
 		case "request":
 			return {

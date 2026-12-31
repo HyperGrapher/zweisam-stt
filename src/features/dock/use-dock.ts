@@ -48,6 +48,7 @@ export function useDock(person: string, onSend: (message: Draft) => void) {
 
 	const remember = useCallback(
 		(engine: EngineId) => {
+			dispatch({ type: "prefer", engine });
 			if (engine === saved) return;
 			saveEngine({ engine }).catch(() => {}); // only a convenience
 		},

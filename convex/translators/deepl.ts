@@ -1,5 +1,5 @@
 import type { Lang } from "../lib/person";
-import { askJson, checkAnswer, failure } from "./request";
+import { askJson, askTwice, checkAnswer, failure } from "./request";
 import { LONG } from "./split";
 import type { TranslateInput, Translator } from "./types";
 
@@ -54,7 +54,7 @@ export async function deeplUsage() {
 		: null;
 }
 
-export const deepl: Translator = async (input) => {
+const once: Translator = async (input) => {
 	const key = process.env.DEEPL_API_KEY;
 	if (!key) {
 		console.error("DEEPL_API_KEY is not set");
@@ -90,3 +90,6 @@ export const deepl: Translator = async (input) => {
 	const body = answer.body as { translations?: { text?: string }[] } | null;
 	return checkAnswer(input.text, body?.translations?.[0]?.text);
 };
+
+export const deepl: Translator = (input) =>
+	askTwice(input.text, () => once(input));

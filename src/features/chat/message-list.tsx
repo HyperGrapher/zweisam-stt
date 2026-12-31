@@ -22,6 +22,7 @@ import { dayLabel, dayOf } from "./days";
 import { MessageMenu } from "./message-menu";
 import type { Unsent } from "./outbox";
 import { useFresh } from "./use-fresh";
+import { useLate } from "./use-outbox";
 import { usePlace } from "./use-place";
 import { useRead } from "./use-read";
 
@@ -67,6 +68,7 @@ export function MessageList({
 				active={active}
 				me={me}
 				messages={messages}
+				unsent={unsent}
 				waiting={waiting}
 				more={status !== "Exhausted"}
 				loadOlder={status === "CanLoadMore" ? () => loadMore(PAGE) : undefined}
@@ -80,6 +82,7 @@ function Messages({
 	active,
 	me,
 	messages,
+	unsent,
 	waiting,
 	more,
 	loadOlder,
@@ -87,6 +90,7 @@ function Messages({
 	active: boolean;
 	me: Person;
 	messages: readonly Message[];
+	unsent: readonly Unsent[];
 	waiting: boolean;
 	more: boolean;
 	loadOlder: (() => void) | undefined;
@@ -95,6 +99,7 @@ function Messages({
 	const { lang } = useViewer();
 	const today = useToday();
 	const ref = useRef<HTMLElement>(null);
+	const late = useLate(unsent);
 	const [picked, setPicked] = useState<{ key: string; y?: number }>();
 	const pick = useCallback<Pick>((key, y) => setPicked({ key, y }), []);
 
@@ -180,7 +185,7 @@ function Messages({
 									message={message}
 									me={me}
 									last={last}
-									waiting={waiting && "at" in message}
+									waiting={"at" in message && (waiting || late(message.at))}
 									picked={isPicked}
 									fresh={fresh.has(message.clientId)}
 									focusable={index === messages.length - 1}
