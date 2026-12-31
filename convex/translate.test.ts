@@ -166,7 +166,6 @@ test.each<[string, EngineId, Answer, string]>([
 	["Gemma cut off", "gemma", gemma("So geg", "length"), "bad_answer"],
 	["Gemma empty", "gemma", gemma(""), "bad_answer"],
 	["Gemma only thinking", "gemma", gemma(null), "bad_answer"],
-	["Gemma repeats the original", "gemma", gemma(TEXT), "bad_answer"],
 	["Gemma refuses the key", "gemma", cloudflareError(401, 1), "unavailable"],
 	["Gemma out of reach", "gemma", "offline", "unavailable"],
 	["DeepL busy", "deepl", { status: 429, body: null }, "busy"],
@@ -179,6 +178,23 @@ test.each<[string, EngineId, Answer, string]>([
 	expect(await run(engine)).toEqual({ error });
 	expect(sent).toHaveLength(error === "busy" ? 2 : 1); // only "busy" is tried again
 	expect(JSON.stringify(log.mock.calls)).not.toMatch(/ararım|token|key/);
+});
+
+test("a repeated text is asked for once more, then taken", async () => {
+	reply.gemma = (_request, count) => gemma(count === 1 ? TEXT : "Ich rufe an.");
+	expect(await run("gemma")).toMatchObject({ text: "Ich rufe an." });
+	expect(sent).toHaveLength(2);
+
+	reply.deepl = () => deepl(TEXT);
+	expect(await run("deepl")).toEqual({ text: TEXT, engine: "deepl" });
+	expect(sent).toHaveLength(4);
+});
+
+test("an address alone is not asked for again", async () => {
+	const link = "https://example.com/bir/iki/uc";
+	reply.gemma = () => gemma(link);
+	expect(await run("gemma", { text: link })).toMatchObject({ text: link });
+	expect(sent).toHaveLength(1);
 });
 
 test.each<[EngineId, number]>([
