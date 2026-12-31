@@ -155,3 +155,5 @@ Fixed the medium findings 1 to 5: a repeated translation is asked for once more 
 ## A new look (31 December 2026)
 
 Asked for by Burak: a wallpaper in both colours, gradient bubbles with tails, only the other one's picture, a floating field and microphone, and soft cards everywhere. `docs/plan/design.md` describes it and wins over the mockups. The server and the Android app are unchanged. Checked in a headless browser with made-up data, not on a phone.
+
+The same day Burak found the pink too bright. Susi's colour is now a calm indigo instead of tulip red, the turquoise is deeper, and the background and greys are cooler.

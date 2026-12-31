@@ -6,7 +6,7 @@ Burak asked on 31 December 2026 for a more appealing look, with free choice of c
 
 ## Ideas to keep
 
-- **Colour says who speaks.** Burak is turquoise, Susi is tulip red, on both phones. Your own messages are a deep gradient with white text, the other person's are cards with a breath of their colour.
+- **Colour says who speaks.** Burak is turquoise, Susi is indigo, in the web app. The Android app and the logo still use tulip red. Your own messages are a deep gradient with white text, the other person's are cards with a breath of their colour.
 - **Your language is always the large text**, in every bubble. The other language is small underneath.
 - **One dock.** Speaking, fixing, translating and sending all happen at the bottom of the conversation. No page changes in between.
 - **One main button per state**, in the person's colour.
@@ -17,21 +17,21 @@ They are in `src/styles.css`, names follow shadcn/ui.
 
 | Token | Light | Dark |
 |---|---|---|
-| `--background` | `#f7f3f1` | `#0c0f18` |
-| `--foreground` | `#1c2031` | `#eef1f8` |
+| `--background` | `#f3f3f7` | `#0c0f18` |
+| `--foreground` | `#1b2032` | `#eef1f8` |
 | `--card` | `#ffffff` | `#171c29` |
-| `--muted`, `--secondary` | `#efebee` | `#232a3a` |
-| `--muted-foreground` | `#5a5e70` | `#a6b0c6` |
-| `--border`, `--input` | `#e5dfe3` | `#2b3346` |
+| `--muted`, `--secondary` | `#ebecf2` | `#232a3a` |
+| `--muted-foreground` | `#555b70` | `#a6b0c6` |
+| `--border`, `--input` | `#dfe1ea` | `#2b3346` |
 | `--destructive` | `#a92318` | `#ff9c8f` |
 | `--destructive-tint` | `#fdeeec` | `#3a1c19` |
 | `--warn-tint`, `--warn-ink` | `#fdf3dc`, `#6b4a00` | `#352a10`, `#f5d58c` |
-| turquoise (text), pale | `#0a6c78`, `#d8eff0` | `#5fd0d8`, `#12383f` |
-| tulip (text), pale | `#bd3049`, `#fce4e8` | `#ff8fa0`, `#45202c` |
-| turquoise gradient | `#0d7f8b` to `#0a5a75` | `#10808c` to `#0b536b` |
-| tulip gradient | `#cf3f4f` to `#a32a66` | `#c63d56` to `#8d2862` |
+| turquoise (text), pale | `#196570`, `#dcecee` | `#6cc3cb`, `#14343b` |
+| indigo (text), pale | `#474c8c`, `#e5e6f4` | `#adb3ea`, `#272b4a` |
+| turquoise gradient | `#24717b` to `#18505f` | `#1f6a74` to `#17475a` |
+| indigo gradient | `#5a5f99` to `#3d4174` | `#545995` to `#383c6e` |
 
-`--primary`, `--ring`, `--primary-tint` and `--mine` take the person's own colour, `--partner` and `--theirs` the other's. Set them with `data-person="burak"` or `"susi"` on `<html>`. Before sign-in, a Turkish browser gets turquoise and any other browser gets tulip red. Dark follows the phone's setting. White on a gradient has to keep a contrast of 4.5. The voice orb reads `--primary` and `--partner`, so both stay hex colours.
+`--primary`, `--ring`, `--primary-tint` and `--mine` take the person's own colour, `--partner` and `--theirs` the other's. Set them with `data-person="burak"` or `"susi"` on `<html>`. Before sign-in, a Turkish browser gets turquoise and any other browser gets indigo. Dark follows the phone's setting. White on a gradient has to keep a contrast of 4.5. The voice orb reads `--primary` and `--partner`, so both stay hex colours.
 
 ## Surfaces
 
