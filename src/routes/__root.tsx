@@ -7,6 +7,7 @@ import {
 import { lazy, type ReactNode } from "react";
 import { loadViewer, useViewer } from "#/features/auth/viewer";
 import "#/features/phone/device"; // listens for the install offer early
+import themeScript from "#/features/settings/theme-script.js?raw";
 import { copy } from "#/lib/copy";
 import appCss from "../styles.css?url";
 
@@ -24,16 +25,6 @@ export const Route = createRootRoute({
 				content:
 					"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content",
 			},
-			{
-				name: "theme-color",
-				content: "#ffffff",
-				media: "(prefers-color-scheme: light)",
-			},
-			{
-				name: "theme-color",
-				content: "#171c29",
-				media: "(prefers-color-scheme: dark)",
-			},
 			{ title: copy.de.appName },
 		],
 		links: [
@@ -42,6 +33,7 @@ export const Route = createRootRoute({
 			{ rel: "icon", type: "image/svg+xml", href: "/icon.svg" },
 			{ rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
 		],
+		scripts: [{ children: themeScript }],
 	}),
 	shellComponent: RootDocument,
 });
@@ -49,7 +41,8 @@ export const Route = createRootRoute({
 function RootDocument({ children }: { children: ReactNode }) {
 	const { lang, look } = useViewer();
 	return (
-		<html lang={lang} data-person={look}>
+		// The theme script adds data-theme before React gets here.
+		<html lang={lang} data-person={look} suppressHydrationWarning>
 			<head>
 				<HeadContent />
 			</head>

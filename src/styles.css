@@ -4,7 +4,7 @@
 
 /* The tokens of docs/plan/design.md. Names follow shadcn/ui. */
 :root {
-	color-scheme: light dark;
+	color-scheme: light;
 
 	--background: #f3f3f7;
 	--foreground: #1b2032;
@@ -62,46 +62,49 @@
 		0 2px 6px rgb(30 24 48 / 0.08), 0 16px 36px -14px rgb(30 24 48 / 0.32);
 }
 
-/* Dark follows the phone's setting, and so does Tailwind's `dark:`. */
-@media (prefers-color-scheme: dark) {
-	:root {
-		--background: #0c0f18;
-		--foreground: #eef1f8;
-		--card: #171c29;
-		--popover: #1b2130;
-		--muted: #232a3a;
-		--muted-foreground: #a6b0c6;
-		--secondary: #232a3a;
-		--border: #2b3346;
-		--input: #2b3346;
-		--destructive: #ff9c8f;
-		--destructive-tint: #3a1c19;
-		--warn-tint: #352a10;
-		--warn-ink: #f5d58c;
-		--turquoise: #6cc3cb;
-		--turquoise-tint: #14343b;
-		--indigo: #adb3ea;
-		--indigo-tint: #272b4a;
-		--primary-foreground: #0c0f18;
-		--turquoise-from: #175760;
-		--turquoise-to: #103f4d;
-		--indigo-from: #444881;
-		--indigo-to: #2e3160;
-		--turquoise-card: #253341;
-		--turquoise-field: #2c414f;
-		--turquoise-soft: rgb(108 195 203 / 0.22);
-		--indigo-card: #2b3144;
-		--indigo-field: #383e55;
-		--indigo-soft: rgb(173 179 234 / 0.22);
-		--aura-turquoise: rgb(38 130 150 / 0.18);
-		--aura-indigo: rgb(96 104 190 / 0.18);
-		--aura-sun: rgb(70 90 160 / 0.12);
-		--doodle: rgb(200 210 255 / 0.065);
-		--shadow-soft:
-			0 1px 2px rgb(0 0 0 / 0.35), 0 10px 22px -14px rgb(0 0 0 / 0.8);
-		--shadow-float:
-			0 2px 6px rgb(0 0 0 / 0.35), 0 16px 36px -14px rgb(0 0 0 / 0.85);
-	}
+/*
+ * Set on <html> before the first paint: the choice in the settings, or else the
+ * phone's setting. See features/settings/theme-script.js.
+ */
+:root[data-theme="dark"] {
+	color-scheme: dark;
+
+	--background: #0c0f18;
+	--foreground: #eef1f8;
+	--card: #171c29;
+	--popover: #1b2130;
+	--muted: #232a3a;
+	--muted-foreground: #a6b0c6;
+	--secondary: #232a3a;
+	--border: #2b3346;
+	--input: #2b3346;
+	--destructive: #ff9c8f;
+	--destructive-tint: #3a1c19;
+	--warn-tint: #352a10;
+	--warn-ink: #f5d58c;
+	--turquoise: #6cc3cb;
+	--turquoise-tint: #14343b;
+	--indigo: #adb3ea;
+	--indigo-tint: #272b4a;
+	--primary-foreground: #0c0f18;
+	--turquoise-from: #175760;
+	--turquoise-to: #103f4d;
+	--indigo-from: #444881;
+	--indigo-to: #2e3160;
+	--turquoise-card: #253341;
+	--turquoise-field: #2c414f;
+	--turquoise-soft: rgb(108 195 203 / 0.22);
+	--indigo-card: #2b3144;
+	--indigo-field: #383e55;
+	--indigo-soft: rgb(173 179 234 / 0.22);
+	--aura-turquoise: rgb(38 130 150 / 0.18);
+	--aura-indigo: rgb(96 104 190 / 0.18);
+	--aura-sun: rgb(70 90 160 / 0.12);
+	--doodle: rgb(200 210 255 / 0.065);
+	--shadow-soft:
+		0 1px 2px rgb(0 0 0 / 0.35), 0 10px 22px -14px rgb(0 0 0 / 0.8);
+	--shadow-float:
+		0 2px 6px rgb(0 0 0 / 0.35), 0 16px 36px -14px rgb(0 0 0 / 0.85);
 }
 
 /* Colour says who speaks. Without a person it is indigo. */
