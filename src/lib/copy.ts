@@ -116,6 +116,7 @@ const tr = {
 	copyByHand: "Metin seçili, şimdi elle kopyala",
 	send: "Gönder",
 	sent: "Gönderildi",
+	seen: "Okundu",
 
 	loading: "Yükleniyor",
 	offline: "Bağlantı yok. Bağlantı gelince gönderilecek.",
@@ -276,6 +277,7 @@ const de: Copy = {
 	copyByHand: "Text ist markiert, jetzt von Hand kopieren",
 	send: "Senden",
 	sent: "Gesendet",
+	seen: "Gelesen",
 
 	loading: "Wird geladen",
 	offline: "Keine Verbindung. Wird gesendet, sobald du online bist.",

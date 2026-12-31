@@ -66,6 +66,7 @@ export const NextIcon = icon(<path d="m9 5 7 7-7 7" />);
 export const PlusIcon = icon(<path d="M12 5v14M5 12h14" />);
 export const WordsIcon = icon(<path d="M4 6h16M4 12h16M4 18h9" />);
 export const CheckIcon = icon(<path d="m5 13 4 4L19 7" />);
+export const ChecksIcon = icon(<path d="m2 12 5 5L17 7M12 16l1 1L23 7" />);
 export const PenIcon = icon(<path d="M4 20h4L19 9l-4-4L4 16z" />);
 export const ChatIcon = icon(<path d="M4 5h16v11H9l-5 4z" />);
 export const GrowIcon = icon(
