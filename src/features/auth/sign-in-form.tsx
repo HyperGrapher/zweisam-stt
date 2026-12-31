@@ -8,6 +8,7 @@ import { Button } from "#/components/ui/button";
 import { Input } from "#/components/ui/input";
 import type { Copy } from "#/lib/copy";
 import { signIn } from "./functions";
+import { UNSENT_NOTE } from "./sign-out";
 import { forgetViewer, useCopy } from "./viewer";
 
 type Problem = "wrong" | "locked" | "failed";
@@ -28,6 +29,12 @@ export function SignInForm() {
 	const form = useRef<HTMLFormElement>(null);
 	const password = useRef<HTMLInputElement>(null);
 	const locked = problem === "locked";
+	/** Set by a sign-out with messages that were still waiting. */
+	const [unsent, setUnsent] = useState<string | null>(null);
+
+	useEffect(() => {
+		setUnsent(sessionStorage.getItem(UNSENT_NOTE));
+	}, []);
 
 	useEffect(() => {
 		if (!locked) return;
@@ -65,6 +72,7 @@ export function SignInForm() {
 				},
 			});
 			if (!result.ok) return show(result.reason);
+			sessionStorage.removeItem(UNSENT_NOTE);
 			forgetViewer();
 			await router.invalidate();
 			await navigate({ to: "/", replace: true, viewTransition: true });
@@ -81,6 +89,7 @@ export function SignInForm() {
 			className="rise-children grid w-full max-w-90 gap-4 px-5.5 py-6"
 		>
 			<Brand motion={busy ? "talk" : tried ? undefined : "meet"} />
+			{unsent && <Alert variant="warning">{unsent}</Alert>}
 			<div>
 				<h1 className="text-[28px] leading-[1.1] font-bold">{t.signInTitle}</h1>
 				<div role="alert" data-open={problem !== null} className="fold">
