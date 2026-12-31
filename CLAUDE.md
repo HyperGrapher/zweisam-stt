@@ -7,13 +7,13 @@ A private web app for two people. Burak speaks and reads Turkish on a Galaxy S7 
 ## Where things are
 
 - `docs/plan/README.md`: decisions, milestones and how to work. Read it first, then only the milestone you are on and the files it names.
-- `docs/mockups/*.html`: every screen, one file per milestone. The app has to look like them.
+- `docs/mockups/*.html`: every screen, one file per milestone. They say what is on each screen. For the look, `docs/plan/design.md` wins.
 - `docs/plan/progress.md`: what is done. Update it in every milestone PR.
 
 ## Rules
 
 - One milestone, one branch, one pull request. Burak merges. Don't start the next milestone in the same PR.
-- Build each screen to match its mockup in the milestone that names it. No later milestone redoes the design, so a plain default look counts as unfinished.
+- Build each screen to match its mockup and `docs/plan/design.md` in the milestone that names it. No later milestone redoes the design, so a plain default look counts as unfinished.
 - Every Convex function that the browser can call starts with `requirePerson(ctx)`. The browser talks to Convex directly, so the cookie on the website protects nothing there.
 - Secrets never go into the repository, a `VITE_` variable, a log line or an error message. Message text doesn't go into logs either.
 - Text on screen lives in `src/lib/copy.ts`, in Turkish and German. Take the wording from the mockups. No English text in the app.

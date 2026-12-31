@@ -43,7 +43,7 @@ export function NamesPage() {
 			}
 		>
 			{sorted?.length === 0 ? (
-				<div className="rise-children m-auto grid max-w-67.5 justify-items-center gap-2 text-center">
+				<div className="rise-children m-auto grid max-w-75 justify-items-center gap-2 rounded-[28px] bg-card/90 px-6 py-7 text-center shadow-(--shadow-float)">
 					<b className="text-[20px] leading-[1.2]">{t.noNames}</b>
 					<p className="text-muted-foreground">{t.noNamesText}</p>
 					<Button className="mt-1" onClick={() => setOpen("new")}>
@@ -53,7 +53,7 @@ export function NamesPage() {
 				</div>
 			) : (
 				<>
-					<p className="text-muted-foreground">{t.namesIntro}</p>
+					<p className="px-1 text-muted-foreground">{t.namesIntro}</p>
 					{full && <Alert variant="warning">{t.listFull}</Alert>}
 					{sorted ? (
 						<Rows>

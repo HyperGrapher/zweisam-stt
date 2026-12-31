@@ -1,41 +1,50 @@
 # Design
 
-The mockups are the reference: open `docs/mockups/index.html` to click through, or the file of your milestone to see its screens. Each frame has a name such as `m2/preview`. Use those names in PRs.
+Burak asked on 31 December 2026 for a more appealing look, with free choice of colours. **This file describes that look and wins over the mockups.** The mockups still show what is on each screen and in which order: open `docs/mockups/index.html` to click through, or the file of your milestone. Each frame has a name such as `m2/preview`.
 
 `docs/mockups/src/` holds the source. `node docs/mockups/src/build.mjs` rebuilds the HTML. Don't change mockups to fit the code.
 
 ## Ideas to keep
 
-- **Colour says who speaks.** Burak is turquoise, Susi is tulip red, on both phones. Your own messages are solid, the other person's are pale.
+- **Colour says who speaks.** Burak is turquoise, Susi is tulip red, on both phones. Your own messages are a deep gradient with white text, the other person's are cards with a breath of their colour.
 - **Your language is always the large text**, in every bubble. The other language is small underneath.
 - **One dock.** Speaking, fixing, translating and sending all happen at the bottom of the conversation. No page changes in between.
 - **One main button per state**, in the person's colour.
 
 ## Tokens
 
-Put these into `src/styles.css` in place of the starter's colours. Names follow shadcn/ui.
+They are in `src/styles.css`, names follow shadcn/ui.
 
 | Token | Light | Dark |
 |---|---|---|
-| `--background` | `#fbfcfd` | `#0f151b` |
-| `--foreground` | `#17202b` | `#edf2f6` |
-| `--card`, `--popover` | `#ffffff` | `#182029` |
-| `--muted`, `--secondary` | `#eef2f5` | `#1f2933` |
-| `--muted-foreground` | `#54606d` | `#a5b2be` |
-| `--border`, `--input` | `#dbe2e8` | `#2c3844` |
+| `--background` | `#f7f3f1` | `#0c0f18` |
+| `--foreground` | `#1c2031` | `#eef1f8` |
+| `--card` | `#ffffff` | `#171c29` |
+| `--muted`, `--secondary` | `#efebee` | `#232a3a` |
+| `--muted-foreground` | `#5a5e70` | `#a6b0c6` |
+| `--border`, `--input` | `#e5dfe3` | `#2b3346` |
 | `--destructive` | `#a92318` | `#ff9c8f` |
 | `--destructive-tint` | `#fdeeec` | `#3a1c19` |
 | `--warn-tint`, `--warn-ink` | `#fdf3dc`, `#6b4a00` | `#352a10`, `#f5d58c` |
-| turquoise, pale | `#0b6e79`, `#dcf0f1` | `#5cc4ce`, `#143a40` |
-| tulip, pale | `#bf3c2c`, `#fbe7e3` | `#ff8f7d`, `#4a231d` |
-| `--primary-foreground` | `#ffffff` | `#0f151b` |
+| turquoise (text), pale | `#0a6c78`, `#d8eff0` | `#5fd0d8`, `#12383f` |
+| tulip (text), pale | `#bd3049`, `#fce4e8` | `#ff8fa0`, `#45202c` |
+| turquoise gradient | `#0d7f8b` to `#0a5a75` | `#10808c` to `#0b536b` |
+| tulip gradient | `#cf3f4f` to `#a32a66` | `#c63d56` to `#8d2862` |
 
-`--primary`, `--ring` and `--primary-tint` take the person's own colour, `--partner-tint` the other's pale one. Set them with `data-person="burak"` or `"susi"` on `<html>`. Before sign-in, a Turkish browser gets turquoise and any other browser gets tulip red. Dark follows the phone's setting.
+`--primary`, `--ring`, `--primary-tint` and `--mine` take the person's own colour, `--partner` and `--theirs` the other's. Set them with `data-person="burak"` or `"susi"` on `<html>`. Before sign-in, a Turkish browser gets turquoise and any other browser gets tulip red. Dark follows the phone's setting. White on a gradient has to keep a contrast of 4.5. The voice orb reads `--primary` and `--partner`, so both stay hex colours.
+
+## Surfaces
+
+- **Wallpaper** (`.wallpaper`): soft light in both colours, and small drawings from `public/wallpaper.svg`. It stands still behind the list, so scrolling costs nothing extra.
+- **Bubbles:** 20 px corners, 7 px where they touch the next one in a row. The last one in a row has a tail (`.tail`). 3 px between bubbles of a row, more between speakers. The other language sits in its own field.
+- **Pictures:** only the other one's, beside their last bubble and in the header. Your own is in the settings.
+- **Header and panels:** cards with a soft shadow (`--shadow-soft`, `--shadow-float`), no hard lines. At rest the field and the microphone float on the wallpaper.
+- **Buttons:** pills. The main one has your gradient.
 
 - **Logo:** `src/components/logo.tsx`. The mockups still show an older drawing.
 - **Font:** Figtree, from the package `@fontsource-variable/figtree`, including `latin-ext` for Turkish letters. Remove the Google Fonts import.
 - **Sizes:** body 16, message 16.5, translation in the preview 19, page title 18, sign-in title 28. Nothing under 13. Text fields at least 16, or iPhones zoom in.
-- **Corners:** buttons 14, fields and cards 16, bubbles 18 with one 5 px corner towards the speaker, dock and sheets 22.
+- **Corners:** buttons are pills, fields 16, cards 22, bubbles 20, dock and sheets 28.
 - **Touch:** at least 44 px high. Main buttons 48, microphone 56.
 
 ## Components

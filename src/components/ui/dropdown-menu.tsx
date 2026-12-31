@@ -17,7 +17,7 @@ function DropdownMenuContent({
 				sideOffset={sideOffset}
 				collisionPadding={12}
 				className={cn(
-					"menu-in z-50 max-h-(--radix-dropdown-menu-content-available-height) w-65 origin-(--radix-dropdown-menu-content-transform-origin) overflow-y-auto rounded-lg border bg-popover p-1.5 text-popover-foreground shadow-[0_12px_32px_rgb(20_40_60/.2)]",
+					"menu-in z-50 max-h-(--radix-dropdown-menu-content-available-height) w-65 origin-(--radix-dropdown-menu-content-transform-origin) overflow-y-auto rounded-[20px] border bg-popover p-1.5 text-popover-foreground shadow-(--shadow-float)",
 					className,
 				)}
 				{...props}
@@ -27,7 +27,7 @@ function DropdownMenuContent({
 }
 
 const ITEM =
-	"flex min-h-11.5 cursor-pointer items-center gap-3 rounded-[10px] px-3 font-[550] outline-hidden select-none focus:bg-muted [&_svg]:shrink-0";
+	"flex min-h-11.5 cursor-pointer items-center gap-3 rounded-[14px] px-3 font-[550] outline-hidden select-none focus:bg-muted [&_svg]:shrink-0";
 
 function DropdownMenuItem({
 	className,

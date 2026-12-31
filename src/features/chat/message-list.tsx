@@ -157,7 +157,7 @@ function Messages({
 				onKeyDown={onKeyDown}
 				className={LIST}
 			>
-				<div className="flex min-h-full flex-col justify-end gap-2.5 px-3.5 pt-3.5 pb-4 lg:px-[max(24px,calc(50%-360px))]">
+				<div className="flex min-h-full flex-col justify-end gap-[3px] px-2.5 pt-3.5 pb-4 lg:px-[max(24px,calc(50%-360px))]">
 					{more && (
 						<span className="self-center text-primary">
 							<Spinner />
@@ -165,9 +165,14 @@ function Messages({
 					)}
 					{messages.map((message, index) => {
 						const itsDay = dayOf(timeOf(message));
-						const first = itsDay !== day;
+						const newDay = itsDay !== day;
 						day = itsDay;
+						const previous = messages[index - 1];
 						const next = messages[index + 1];
+						const first =
+							newDay ||
+							!previous ||
+							authorOf(previous, me) !== authorOf(message, me);
 						// One picture for messages in a row, beside the last one.
 						const last =
 							!next ||
@@ -176,14 +181,15 @@ function Messages({
 						const isPicked = picked?.key === message.clientId;
 						return (
 							<Fragment key={message.clientId}>
-								{first && (
-									<p className="self-center pt-0.5 pb-1 text-[13.5px] text-muted-foreground">
+								{newDay && (
+									<p className="mt-2 self-center rounded-full bg-card/85 px-3 py-1 text-[13px] font-semibold text-muted-foreground shadow-(--shadow-soft)">
 										{dayLabel(itsDay, today, lang)}
 									</p>
 								)}
 								<Bubble
 									message={message}
 									me={me}
+									first={first}
 									last={last}
 									waiting={"at" in message && (waiting || late(message.at))}
 									picked={isPicked}
@@ -250,10 +256,10 @@ function Loading() {
 			aria-label={t.loading}
 			className={`${LIST} flex flex-col justify-end gap-2.5 px-3.5 pt-3.5 pb-4 lg:px-[max(24px,calc(50%-360px))]`}
 		>
-			<Skeleton className="h-15.5 w-[68%]" />
-			<Skeleton className="h-15.5 w-[58%] self-end" />
-			<Skeleton className="h-21 w-[68%]" />
-			<Skeleton className="h-15.5 w-[58%] self-end" />
+			<Skeleton className="h-15.5 w-[68%] rounded-[20px]" />
+			<Skeleton className="h-15.5 w-[58%] self-end rounded-[20px]" />
+			<Skeleton className="h-21 w-[68%] rounded-[20px]" />
+			<Skeleton className="h-15.5 w-[58%] self-end rounded-[20px]" />
 		</main>
 	);
 }
@@ -262,7 +268,7 @@ function Empty() {
 	const t = useCopy();
 	return (
 		<main className="flex min-h-0 flex-1 overflow-auto p-4">
-			<div className="rise-children m-auto grid max-w-67.5 justify-items-center gap-2 text-center">
+			<div className="rise-children m-auto grid max-w-75 justify-items-center gap-2 rounded-[28px] bg-card/90 px-6 py-7 text-center shadow-(--shadow-float)">
 				<Logo size={56} motion="meet" />
 				<b className="text-[20px] leading-[1.2]">{t.emptyTitle}</b>
 				<p className="text-muted-foreground">{t.emptyText}</p>

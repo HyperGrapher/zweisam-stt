@@ -15,7 +15,7 @@ import { useSpeedTest } from "#/features/speech/speech-engine";
 import { api } from "../../../convex/_generated/api";
 import type { EngineId } from "../../../convex/translators/types";
 
-const HEADING = "text-[16px] leading-[1.45] font-bold";
+const HEADING = "px-1 text-[16px] leading-[1.45] font-bold";
 
 export function SettingsPage() {
 	const t = useCopy();
@@ -52,7 +52,7 @@ export function SettingsPage() {
 					<Score engine="deepl" score={summary?.deepl} />
 				</Rows>
 				{summary?.characters && (
-					<p className="text-[14px] text-muted-foreground">
+					<p className="px-1 text-[14px] text-muted-foreground">
 						{t.quota(summary.characters.used, summary.characters.limit)}
 					</p>
 				)}
@@ -72,7 +72,7 @@ export function SettingsPage() {
 			)}
 			<Button
 				variant="outline"
-				className="w-full flex-none"
+				className="w-full flex-none shadow-(--shadow-soft)"
 				aria-disabled={busy}
 				onClick={signOut}
 			>
@@ -105,7 +105,7 @@ function Score({
 				className="h-2.5 overflow-hidden rounded-[5px] bg-muted"
 			>
 				<div
-					className="h-full origin-left rounded-[5px] bg-primary transition-transform duration-500 ease-(--ease-soft)"
+					className="h-full origin-left rounded-[5px] transition-transform duration-500 ease-(--ease-soft) [background:var(--mine)]"
 					style={{ transform: `scaleX(${all ? (score?.good ?? 0) / all : 0})` }}
 				/>
 			</div>
