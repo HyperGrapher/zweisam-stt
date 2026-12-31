@@ -170,8 +170,8 @@ test("Convex tokens fit the public key and expire", async () => {
 		const { iat = 0, exp = 0 } = decodeJwt(jwt);
 		return exp - iat;
 	};
-	expect(life(token)).toBe(600);
+	expect(life(token)).toBe(25 * 60 * 60);
 	expect(life(await createServerToken(env))).toBe(60);
-	later(601);
+	later(25 * 60 * 60 + 1);
 	await expect(check(token)).rejects.toThrow(/exp/);
 });

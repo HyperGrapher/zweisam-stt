@@ -54,7 +54,7 @@ TanStack Start checks that server function calls come from our own site as long 
 `getConvexToken` is a server function that reads the cookie and returns a token, or `null`:
 
 - signed with `AUTH_PRIVATE_KEY`, `alg: "ES256"`, header with `kid` and `typ: "JWT"`
-- `sub` is `burak` or `susi`, `iss` is `https://zweisam-stt`, `aud` is `zweisam-convex`, with `iat`, valid for 10 minutes
+- `sub` is `burak` or `susi`, `iss` is `https://zweisam-stt`, `aud` is `zweisam-convex`, with `iat`, valid for 25 hours, so that it is renewed about once a day. After a new password a device that is connected stays in for up to that long
 
 `iss` is only a fixed name. Nothing has to exist at that address.
 

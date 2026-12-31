@@ -23,9 +23,13 @@ const sign = (env: ServerEnv, subject: Person | "server", lifetime: string) =>
 			}),
 		);
 
-/** What a phone uses to talk to Convex. */
+/**
+ * What a phone uses to talk to Convex. Both apps renew it about once a day. It
+ * can't be taken back, so after a new password a device stays in for up to this
+ * long.
+ */
 export const createPersonToken = (env: ServerEnv, person: Person) =>
-	sign(env, person, "10m");
+	sign(env, person, "25h");
 
 /** What our own server uses. Never send this one to a browser. */
 export const createServerToken = (env: ServerEnv) => sign(env, "server", "1m");
