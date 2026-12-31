@@ -14,6 +14,7 @@ import { PhotoRow } from "#/features/profile/photo-row";
 import { useSpeedTest } from "#/features/speech/speech-engine";
 import { api } from "../../../convex/_generated/api";
 import type { EngineId } from "../../../convex/translators/types";
+import { ThemeSwitch } from "./theme-switch";
 
 const HEADING = "px-1 text-[16px] leading-[1.45] font-bold";
 
@@ -36,6 +37,10 @@ export function SettingsPage() {
 	return (
 		<SubPage title={t.settings} parent="/" className="lg:hidden">
 			<PhotoRow />
+			<section className="grid flex-none gap-2">
+				<h2 className={HEADING}>{t.theme}</h2>
+				<ThemeSwitch />
+			</section>
 			<section className="grid flex-none justify-items-start gap-2">
 				<h2 className={HEADING}>{t.whoTranslates}</h2>
 				<EngineSwitch

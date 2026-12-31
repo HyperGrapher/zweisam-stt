@@ -122,11 +122,7 @@ export const Bubble = memo(function Bubble({
 				text={other}
 				lang={otherLang}
 				tint={
-					!mine
-						? "bg-[color-mix(in_srgb,var(--partner)_10%,transparent)]"
-						: waiting
-							? "bg-muted"
-							: "bg-black/16"
+					!mine ? "bg-(--theirs-field)" : waiting ? "bg-muted" : "bg-black/16"
 				}
 				onToggle={onToggle}
 			/>

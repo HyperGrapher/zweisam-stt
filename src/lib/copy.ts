@@ -152,6 +152,10 @@ const tr = {
 	noNames: "Henüz söz yok",
 	noNamesText:
 		"Birbirinize taktığınız isimleri ekle, çeviri onları doğru yazsın.",
+	theme: "Görünüm",
+	themeAuto: "Otomatik",
+	themeLight: "Açık",
+	themeDark: "Koyu",
 	whoTranslates: "Mesajlarımı kim çevirsin?",
 	whoIsBetter: "Hangisi daha iyi çeviriyor?",
 	score: (good: number, odd: number) => `${good} güzel, ${odd} tuhaf`,
@@ -314,6 +318,10 @@ const de: Copy = {
 	noNames: "Noch keine Wörter",
 	noNamesText:
 		"Trag eure Kosenamen ein, damit die Übersetzung sie richtig schreibt.",
+	theme: "Aussehen",
+	themeAuto: "Automatisch",
+	themeLight: "Hell",
+	themeDark: "Dunkel",
 	whoTranslates: "Wer übersetzt meine Nachrichten?",
 	whoIsBetter: "Wer übersetzt besser?",
 	score: (good, odd) => `${good} gut, ${odd} komisch`,
