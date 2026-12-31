@@ -7,7 +7,7 @@ import {
 	useRef,
 	useState,
 } from "react";
-import { MicIcon } from "#/components/icons";
+import { CheckIcon, ChecksIcon, MicIcon } from "#/components/icons";
 import { useCopy, useViewer } from "#/features/auth/viewer";
 import { Avatar } from "#/features/profile/avatar";
 import { cn } from "#/lib/utils";
@@ -112,6 +112,20 @@ export const Bubble = memo(function Bubble({
 			<p className="mt-1 flex items-center justify-end gap-1.5 text-[13px] tabular-nums opacity-85">
 				{message.input === "voice" && <MicIcon size={14} />}
 				{waiting ? t.waiting : timeLabel(timeOf(message), lang)}
+				{/* One check mark once the server has it, two once it was seen. */}
+				{mine && !("at" in message) && (
+					<span
+						role="img"
+						aria-label={message.readAt ? t.seen : t.sent}
+						className={cn(!message.readAt && "opacity-70")}
+					>
+						{message.readAt ? (
+							<ChecksIcon size={17} />
+						) : (
+							<CheckIcon size={15} />
+						)}
+					</span>
+				)}
 			</p>
 			{last && (
 				<Avatar
