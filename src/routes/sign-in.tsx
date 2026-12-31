@@ -10,7 +10,7 @@ export const Route = createFileRoute("/sign-in")({
 
 function SignIn() {
 	return (
-		<main className="glow grid min-h-dvh place-items-center pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
+		<main className="glow grid min-h-screen supports-[min-height:100dvh]:min-h-dvh place-items-center pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]">
 			<span aria-hidden="true" className="doodles" />
 			<SignInForm />
 		</main>

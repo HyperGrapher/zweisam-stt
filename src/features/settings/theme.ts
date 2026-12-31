@@ -8,7 +8,7 @@ const KEY = "zweisam:theme";
 
 function read(): Theme {
 	const choice = localStorage.getItem(KEY);
-	return choice === "light" || choice === "dark" ? choice : "auto";
+	return choice === "light" || choice === "auto" ? choice : "dark";
 }
 
 function subscribe(listener: () => void) {
@@ -22,10 +22,9 @@ function subscribe(listener: () => void) {
 
 /** Kept on this device only, each phone has its own. */
 export function chooseTheme(theme: Theme) {
-	if (theme === "auto") localStorage.removeItem(KEY);
-	else localStorage.setItem(KEY, theme);
+	localStorage.setItem(KEY, theme);
 	window.dispatchEvent(new Event(KEY));
 }
 
 export const useTheme = () =>
-	useSyncExternalStore<Theme>(subscribe, read, () => "auto");
+	useSyncExternalStore<Theme>(subscribe, read, () => "dark");

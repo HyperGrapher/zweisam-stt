@@ -28,10 +28,11 @@ function shown(choice: string | null | Error, phoneIsDark: boolean) {
 test("a choice wins over the phone", () => {
 	expect(shown("light", true)).toBe("light");
 	expect(shown("dark", false)).toBe("dark");
+	expect(shown("auto", true)).toBe("dark");
+	expect(shown("auto", false)).toBe("light");
 });
 
-test("without a choice the phone decides, also if storage is closed", () => {
-	expect(shown(null, true)).toBe("dark");
-	expect(shown(null, false)).toBe("light");
-	expect(shown(new Error("closed"), true)).toBe("dark");
+test("without a choice it is dark, also if storage is closed", () => {
+	expect(shown(null, false)).toBe("dark");
+	expect(shown(new Error("closed"), false)).toBe("dark");
 });

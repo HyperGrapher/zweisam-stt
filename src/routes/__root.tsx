@@ -7,6 +7,7 @@ import {
 import { lazy, type ReactNode } from "react";
 import { loadViewer, useViewer } from "#/features/auth/viewer";
 import "#/features/phone/device"; // listens for the install offer early
+import { splashLinks } from "#/features/phone/splash";
 import themeScript from "#/features/settings/theme-script.js?raw";
 import { copy } from "#/lib/copy";
 import appCss from "../styles.css?url";
@@ -25,6 +26,8 @@ export const Route = createRootRoute({
 				content:
 					"width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content",
 			},
+			// An iPhone shows its splash picture only with this.
+			{ name: "apple-mobile-web-app-capable", content: "yes" },
 			{ title: copy.de.appName },
 		],
 		links: [
@@ -32,6 +35,7 @@ export const Route = createRootRoute({
 			{ rel: "manifest", href: "/manifest.webmanifest" },
 			{ rel: "icon", type: "image/svg+xml", href: "/icon.svg" },
 			{ rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+			...splashLinks,
 		],
 		scripts: [{ children: themeScript }],
 	}),

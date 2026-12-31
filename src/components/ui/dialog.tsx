@@ -52,7 +52,7 @@ function Veil({ children }: { children: ReactNode }) {
 	return (
 		<Primitive.Overlay
 			ref={ref}
-			className="veil fixed inset-x-0 top-0 z-50 flex h-dvh items-end justify-center bg-[rgb(10_20_30/.45)] lg:items-center"
+			className="veil fixed inset-0 z-50 flex h-dvh items-end justify-center bg-[rgb(10_20_30/.45)] lg:items-center"
 		>
 			{children}
 		</Primitive.Overlay>

@@ -38,7 +38,7 @@ function App() {
 		<ConvexWithAuth>
 			<AvatarProvider>
 				<SpeechEngineProvider>
-					<div ref={page} className="fixed inset-x-0 top-0 flex h-dvh">
+					<div ref={page} className="fixed inset-0 flex h-dvh">
 						<SideMenu />
 						<div className="relative min-w-0 flex-1">
 							<Chat active={inChat} />
@@ -55,7 +55,8 @@ function App() {
 
 function Opening() {
 	return (
-		<main className="grid min-h-dvh place-items-center">
+		// `inset-0`, because an older browser knows no `dvh` and the logo sat at the top.
+		<main className="fixed inset-0 grid place-items-center">
 			<Logo size={56} motion="talk" />
 		</main>
 	);
